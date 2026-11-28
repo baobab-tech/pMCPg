@@ -1,0 +1,49 @@
+{
+  "name": "com.googleapis.mapstools/mcp",
+  "title": "Google Maps",
+  "description": "Searches places, plans routes, finds places along a route and looks up weather from Google Maps. Read-only; needs a Google Cloud API key with billing on.",
+  "version": "1.0.0",
+  "websiteUrl": "https://developers.google.com/maps/ai/grounding-lite",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mapstools.googleapis.com/mcp",
+      "headers": [
+        {
+          "name": "X-Goog-Api-Key",
+          "description": "Google Cloud API key with Maps Experience agent tools enabled",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.pmcpg/curation": {
+      "tier": "approved",
+      "reviewedAt": "2026-11-28",
+      "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+      "source": "https://developers.google.com/maps/ai/grounding-lite",
+      "auth": {
+        "type": "header",
+        "credentials": [
+          "X-Goog-Api-Key"
+        ]
+      },
+      "trust": [
+        "external-content"
+      ],
+      "privacy": "standard",
+      "audience": [
+        "social-impact",
+        "general"
+      ],
+      "categories": [
+        "maps"
+      ],
+      "samplePrompt": "Using Google Maps, list pharmacies within 2 km of our Nairobi office.",
+      "dataRetention": "unknown",
+      "regions": []
+    }
+  }
+}

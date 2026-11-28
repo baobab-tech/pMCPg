@@ -1,0 +1,70 @@
+{
+  "name": "io.github.datacommonsorg/datacommons-mcp",
+  "title": "Google Data Commons",
+  "description": "Looks up public statistics from Data Commons: population, health, economy, climate and the UN SDG indicators, by place and year. Read-only; runs on your computer and needs a free Data Commons API key.",
+  "version": "1.4.0",
+  "repository": {
+    "url": "https://github.com/datacommonsorg/agent-toolkit",
+    "source": "github"
+  },
+  "websiteUrl": "https://docs.datacommons.org/mcp",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "datacommons-mcp",
+      "version": "1.4.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "serve"
+        },
+        {
+          "type": "positional",
+          "value": "stdio"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "DC_API_KEY",
+          "description": "Data Commons API key from apikeys.datacommons.org",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.pmcpg/curation": {
+      "tier": "approved",
+      "reviewedAt": "2026-11-28",
+      "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+      "source": "https://github.com/datacommonsorg/agent-toolkit/blob/main/packages/datacommons-mcp/README.md",
+      "auth": {
+        "type": "header",
+        "credentials": [
+          "DC_API_KEY"
+        ]
+      },
+      "trust": [
+        "local",
+        "external-content"
+      ],
+      "privacy": "standard",
+      "audience": [
+        "social-impact",
+        "general"
+      ],
+      "categories": [
+        "open-data",
+        "research"
+      ],
+      "samplePrompt": "Using Data Commons, compare under-5 mortality in Kenya, Uganda and Tanzania since 2010.",
+      "dataRetention": "unknown",
+      "regions": []
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "com.canva.mcp/mcp",
+  "title": "Canva",
+  "description": "Searches, creates, edits, resizes and exports your Canva designs, uploads assets and reads comments. Brand kits, templates and autofill need Canva Pro.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.canva.dev/docs/apps/mcp/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.canva.com/mcp",
+      "headers": []
+    }
+  ],
+  "_meta": {
+    "io.pmcpg/curation": {
+      "tier": "approved",
+      "reviewedAt": "2026-11-28",
+      "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+      "source": "https://www.canva.dev/docs/apps/mcp/",
+      "auth": {
+        "type": "oauth",
+        "registration": "dcr",
+        "credentials": []
+      },
+      "trust": [
+        "private-data",
+        "can-send"
+      ],
+      "privacy": "standard",
+      "audience": [
+        "social-impact",
+        "general"
+      ],
+      "categories": [
+        "design",
+        "communication"
+      ],
+      "samplePrompt": "Using Canva, make three Instagram post drafts announcing our volunteer day.",
+      "dataRetention": "unknown",
+      "regions": []
+    }
+  }
+}

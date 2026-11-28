@@ -1,8 +1,8 @@
 {
   "format": 1,
-  "serial": 5,
-  "generatedAt": "2026-11-28T17:22:44.000Z",
-  "expires": "2027-02-26T17:22:44.000Z",
+  "serial": 6,
+  "generatedAt": "2026-11-28T18:51:13.000Z",
+  "expires": "2027-02-26T18:51:13.000Z",
   "servers": [
     {
       "name": "ai.devexplorer/devexplorer",
@@ -479,6 +479,50 @@
       }
     },
     {
+      "name": "com.canva.mcp/mcp",
+      "title": "Canva",
+      "description": "Searches, creates, edits, resizes and exports your Canva designs, uploads assets and reads comments. Brand kits, templates and autofill need Canva Pro.",
+      "version": "1.0.0",
+      "websiteUrl": "https://www.canva.dev/docs/apps/mcp/",
+      "packages": [],
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://mcp.canva.com/mcp",
+          "headers": []
+        }
+      ],
+      "_meta": {
+        "io.pmcpg/curation": {
+          "tier": "approved",
+          "reviewedAt": "2026-11-28",
+          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "source": "https://www.canva.dev/docs/apps/mcp/",
+          "auth": {
+            "type": "oauth",
+            "registration": "dcr",
+            "credentials": []
+          },
+          "trust": [
+            "private-data",
+            "can-send"
+          ],
+          "privacy": "standard",
+          "audience": [
+            "social-impact",
+            "general"
+          ],
+          "categories": [
+            "design",
+            "communication"
+          ],
+          "samplePrompt": "Using Canva, make three Instagram post drafts announcing our volunteer day.",
+          "dataRetention": "unknown",
+          "regions": []
+        }
+      }
+    },
+    {
       "name": "com.clickup/mcp",
       "title": "ClickUp",
       "description": "Searches and manages ClickUp tasks across lists and spaces. No delete tools.",
@@ -674,6 +718,120 @@
       }
     },
     {
+      "name": "com.dropbox/mcp",
+      "title": "Dropbox",
+      "description": "Searches and reads files and folders in your Dropbox, and can create, move, copy, share or delete them (deleted files go to Deleted files).",
+      "version": "1.0.0",
+      "websiteUrl": "https://help.dropbox.com/integrations/connect-dropbox-mcp-server",
+      "packages": [],
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://mcp.dropbox.com/mcp",
+          "headers": []
+        }
+      ],
+      "_meta": {
+        "io.pmcpg/curation": {
+          "tier": "approved",
+          "reviewedAt": "2026-11-28",
+          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "source": "https://help.dropbox.com/integrations/connect-dropbox-mcp-server",
+          "auth": {
+            "type": "oauth",
+            "registration": "dcr",
+            "credentials": []
+          },
+          "trust": [
+            "private-data",
+            "external-content",
+            "can-send"
+          ],
+          "privacy": "standard",
+          "approvalHints": [
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "This tool can share files outside your team."
+            },
+            {
+              "when": {
+                "annotation": "destructive"
+              },
+              "then": "ask",
+              "reason": "This tool can delete or move files."
+            }
+          ],
+          "audience": [
+            "social-impact",
+            "general"
+          ],
+          "categories": [
+            "files"
+          ],
+          "samplePrompt": "Using Dropbox, find the latest version of our annual report and summarise it.",
+          "dataRetention": "retains",
+          "retentionSource": "https://www.dropbox.com/privacy",
+          "regions": [
+            "us",
+            "global"
+          ]
+        }
+      }
+    },
+    {
+      "name": "com.googleapis.mapstools/mcp",
+      "title": "Google Maps",
+      "description": "Searches places, plans routes, finds places along a route and looks up weather from Google Maps. Read-only; needs a Google Cloud API key with billing on.",
+      "version": "1.0.0",
+      "websiteUrl": "https://developers.google.com/maps/ai/grounding-lite",
+      "packages": [],
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://mapstools.googleapis.com/mcp",
+          "headers": [
+            {
+              "name": "X-Goog-Api-Key",
+              "description": "Google Cloud API key with Maps Experience agent tools enabled",
+              "isRequired": true,
+              "isSecret": true
+            }
+          ]
+        }
+      ],
+      "_meta": {
+        "io.pmcpg/curation": {
+          "tier": "approved",
+          "reviewedAt": "2026-11-28",
+          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "source": "https://developers.google.com/maps/ai/grounding-lite",
+          "auth": {
+            "type": "header",
+            "credentials": [
+              "X-Goog-Api-Key"
+            ]
+          },
+          "trust": [
+            "external-content"
+          ],
+          "privacy": "standard",
+          "audience": [
+            "social-impact",
+            "general"
+          ],
+          "categories": [
+            "maps"
+          ],
+          "samplePrompt": "Using Google Maps, list pharmacies within 2 km of our Nairobi office.",
+          "dataRetention": "unknown",
+          "regions": []
+        }
+      }
+    },
+    {
       "name": "com.hubspot/mcp",
       "title": "HubSpot",
       "description": "Reads and writes CRM records such as contacts, companies, deals and tickets. Needs an MCP connector created in HubSpot's developer settings.",
@@ -764,6 +922,66 @@
             "eu",
             "other"
           ]
+        }
+      }
+    },
+    {
+      "name": "com.mailchimp/mcp",
+      "title": "Mailchimp",
+      "description": "Reads Mailchimp audiences, contacts, campaigns and reports, and can create or change them. Holds donor and supporter email lists.",
+      "version": "1.0.0",
+      "websiteUrl": "https://mailchimp.com/developer/",
+      "packages": [],
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://mcp.mailchimp.com/mcp",
+          "headers": []
+        }
+      ],
+      "_meta": {
+        "io.pmcpg/curation": {
+          "tier": "community",
+          "reviewedAt": "2026-11-28",
+          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "source": "https://mcp.mailchimp.com/.well-known/oauth-protected-resource/mcp",
+          "auth": {
+            "type": "oauth",
+            "registration": "dcr",
+            "credentials": []
+          },
+          "trust": [
+            "private-data",
+            "can-send"
+          ],
+          "privacy": "strict",
+          "approvalHints": [
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "Changes here can email your supporters or edit your lists."
+            },
+            {
+              "when": {
+                "annotation": "destructive"
+              },
+              "then": "ask",
+              "reason": "This tool can delete contacts or campaigns."
+            }
+          ],
+          "audience": [
+            "social-impact",
+            "general"
+          ],
+          "categories": [
+            "email-marketing",
+            "communication"
+          ],
+          "samplePrompt": "Using Mailchimp, summarise open and click rates for my last 5 campaigns.",
+          "dataRetention": "unknown",
+          "regions": []
         }
       }
     },
@@ -1253,6 +1471,59 @@
       }
     },
     {
+      "name": "com.surveymonkey/mcp",
+      "title": "SurveyMonkey",
+      "description": "Searches your surveys, creates new surveys and web links, and reads and analyses responses. Cannot edit live surveys.",
+      "version": "1.0.0",
+      "websiteUrl": "https://help.surveymonkey.com/en/surveymonkey/integrations/claude-app/",
+      "packages": [],
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://mcp.surveymonkey.com/mcp",
+          "headers": []
+        }
+      ],
+      "_meta": {
+        "io.pmcpg/curation": {
+          "tier": "approved",
+          "reviewedAt": "2026-11-28",
+          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "source": "https://help.surveymonkey.com/en/surveymonkey/integrations/claude-app/",
+          "auth": {
+            "type": "oauth",
+            "registration": "dcr",
+            "credentials": []
+          },
+          "trust": [
+            "private-data",
+            "can-send"
+          ],
+          "privacy": "strict",
+          "approvalHints": [
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "Creating surveys or web links publishes them to respondents."
+            }
+          ],
+          "audience": [
+            "social-impact",
+            "general"
+          ],
+          "categories": [
+            "surveys",
+            "data-collection"
+          ],
+          "samplePrompt": "Using SurveyMonkey, summarise the open-ended answers in my latest feedback survey.",
+          "dataRetention": "unknown",
+          "regions": []
+        }
+      }
+    },
+    {
       "name": "com.vercel/vercel-mcp",
       "title": "Vercel",
       "description": "Searches Vercel docs, manages projects and deployments, and reads deployment logs.",
@@ -1450,6 +1721,77 @@
       }
     },
     {
+      "name": "io.github.datacommonsorg/datacommons-mcp",
+      "title": "Google Data Commons",
+      "description": "Looks up public statistics from Data Commons: population, health, economy, climate and the UN SDG indicators, by place and year. Read-only; runs on your computer and needs a free Data Commons API key.",
+      "version": "1.4.0",
+      "repository": {
+        "url": "https://github.com/datacommonsorg/agent-toolkit",
+        "source": "github"
+      },
+      "websiteUrl": "https://docs.datacommons.org/mcp",
+      "packages": [
+        {
+          "registryType": "pypi",
+          "identifier": "datacommons-mcp",
+          "version": "1.4.0",
+          "transport": {
+            "type": "stdio"
+          },
+          "packageArguments": [
+            {
+              "type": "positional",
+              "value": "serve"
+            },
+            {
+              "type": "positional",
+              "value": "stdio"
+            }
+          ],
+          "environmentVariables": [
+            {
+              "name": "DC_API_KEY",
+              "description": "Data Commons API key from apikeys.datacommons.org",
+              "isRequired": true,
+              "isSecret": true,
+              "format": "string"
+            }
+          ]
+        }
+      ],
+      "remotes": [],
+      "_meta": {
+        "io.pmcpg/curation": {
+          "tier": "approved",
+          "reviewedAt": "2026-11-28",
+          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "source": "https://github.com/datacommonsorg/agent-toolkit/blob/main/packages/datacommons-mcp/README.md",
+          "auth": {
+            "type": "header",
+            "credentials": [
+              "DC_API_KEY"
+            ]
+          },
+          "trust": [
+            "local",
+            "external-content"
+          ],
+          "privacy": "standard",
+          "audience": [
+            "social-impact",
+            "general"
+          ],
+          "categories": [
+            "open-data",
+            "research"
+          ],
+          "samplePrompt": "Using Data Commons, compare under-5 mortality in Kenya, Uganda and Tanzania since 2010.",
+          "dataRetention": "unknown",
+          "regions": []
+        }
+      }
+    },
+    {
       "name": "io.github.getsentry/sentry-mcp",
       "title": "Sentry",
       "description": "Searches Sentry errors and performance data, reads docs, and helps triage issues.",
@@ -1549,6 +1891,55 @@
           ],
           "samplePrompt": "Using GitHub, list the open pull requests waiting for my review.",
           "dataRetention": "unknown",
+          "regions": [
+            "us"
+          ]
+        }
+      }
+    },
+    {
+      "name": "io.github.mapbox/mcp-server",
+      "title": "Mapbox",
+      "description": "Geocodes addresses, searches places, and computes directions, travel-time areas and distance matrices; also draws static maps. Read-only.",
+      "version": "0.18.1",
+      "repository": {
+        "url": "https://github.com/mapbox/mcp-server",
+        "source": "github"
+      },
+      "websiteUrl": "https://github.com/mapbox/mcp-server/blob/main/docs/hosted-mcp-guide.md",
+      "packages": [],
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://mcp.mapbox.com/mcp",
+          "headers": []
+        }
+      ],
+      "_meta": {
+        "io.pmcpg/curation": {
+          "tier": "approved",
+          "reviewedAt": "2026-11-28",
+          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "source": "https://github.com/mapbox/mcp-server",
+          "auth": {
+            "type": "oauth",
+            "registration": "dcr",
+            "credentials": []
+          },
+          "trust": [
+            "external-content"
+          ],
+          "privacy": "standard",
+          "audience": [
+            "social-impact",
+            "general"
+          ],
+          "categories": [
+            "maps"
+          ],
+          "samplePrompt": "Using Mapbox, show which of our 12 clinic addresses are within 30 minutes' drive of Gulu.",
+          "dataRetention": "limited",
+          "retentionSource": "https://www.mapbox.com/legal/privacy/",
           "regions": [
             "us"
           ]

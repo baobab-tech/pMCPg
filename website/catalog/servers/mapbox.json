@@ -1,0 +1,48 @@
+{
+  "name": "io.github.mapbox/mcp-server",
+  "title": "Mapbox",
+  "description": "Geocodes addresses, searches places, and computes directions, travel-time areas and distance matrices; also draws static maps. Read-only.",
+  "version": "0.18.1",
+  "repository": {
+    "url": "https://github.com/mapbox/mcp-server",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/mapbox/mcp-server/blob/main/docs/hosted-mcp-guide.md",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.mapbox.com/mcp",
+      "headers": []
+    }
+  ],
+  "_meta": {
+    "io.pmcpg/curation": {
+      "tier": "approved",
+      "reviewedAt": "2026-11-28",
+      "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+      "source": "https://github.com/mapbox/mcp-server",
+      "auth": {
+        "type": "oauth",
+        "registration": "dcr",
+        "credentials": []
+      },
+      "trust": [
+        "external-content"
+      ],
+      "privacy": "standard",
+      "audience": [
+        "social-impact",
+        "general"
+      ],
+      "categories": [
+        "maps"
+      ],
+      "samplePrompt": "Using Mapbox, show which of our 12 clinic addresses are within 30 minutes' drive of Gulu.",
+      "dataRetention": "limited",
+      "retentionSource": "https://www.mapbox.com/legal/privacy/",
+      "regions": [
+        "us"
+      ]
+    }
+  }
+}
