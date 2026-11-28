@@ -1,0 +1,51 @@
+{
+  "name": "com.surveymonkey/mcp",
+  "title": "SurveyMonkey",
+  "description": "Searches your surveys, creates new surveys and web links, and reads and analyses responses. Cannot edit live surveys.",
+  "version": "1.0.0",
+  "websiteUrl": "https://help.surveymonkey.com/en/surveymonkey/integrations/claude-app/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.surveymonkey.com/mcp",
+      "headers": []
+    }
+  ],
+  "_meta": {
+    "io.pmcpg/curation": {
+      "tier": "approved",
+      "reviewedAt": "2026-11-28",
+      "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+      "source": "https://help.surveymonkey.com/en/surveymonkey/integrations/claude-app/",
+      "auth": {
+        "type": "oauth",
+        "registration": "dcr",
+        "credentials": []
+      },
+      "trust": [
+        "private-data",
+        "can-send"
+      ],
+      "privacy": "strict",
+      "approvalHints": [
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "Creating surveys or web links publishes them to respondents."
+        }
+      ],
+      "audience": [
+        "social-impact",
+        "general"
+      ],
+      "categories": [
+        "surveys-data"
+      ],
+      "samplePrompt": "Using SurveyMonkey, summarise the open-ended answers in my latest feedback survey.",
+      "dataRetention": "unknown",
+      "regions": []
+    }
+  }
+}

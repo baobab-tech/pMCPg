@@ -33,8 +33,7 @@
         "developers"
       ],
       "categories": [
-        "dev-tools",
-        "docs"
+        "developer-hosting"
       ],
       "samplePrompt": "Using Cloudflare Docs, how do I bind a D1 database to a Worker?",
       "dataRetention": "unknown",

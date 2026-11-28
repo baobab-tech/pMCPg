@@ -32,7 +32,7 @@
         "developers"
       ],
       "categories": [
-        "project-management"
+        "projects-automation"
       ],
       "samplePrompt": "Using Linear, show the issues assigned to me.",
       "dataRetention": "unknown",

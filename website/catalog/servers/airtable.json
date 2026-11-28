@@ -32,7 +32,7 @@
         "social-impact"
       ],
       "categories": [
-        "databases"
+        "projects-automation"
       ],
       "samplePrompt": "Using Airtable, summarize the records added to my tracker this month.",
       "dataRetention": "unknown",

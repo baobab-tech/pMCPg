@@ -1,0 +1,66 @@
+{
+  "name": "io.github.brave/brave-search-mcp-server",
+  "title": "Brave Search",
+  "version": "2.2.0",
+  "description": "Searches the web, news, images, videos and local places with Brave's independent index. Read-only; runs on your computer and needs a Brave Search API key.",
+  "repository": {
+    "url": "https://github.com/brave/brave-search-mcp-server",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/brave/brave-search-mcp-server",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@brave/brave-search-mcp-server",
+      "version": "2.2.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "named",
+          "name": "--transport",
+          "value": "stdio"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "BRAVE_API_KEY",
+          "description": "Brave Search API key",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.pmcpg/curation": {
+      "tier": "approved",
+      "reviewedAt": "2026-11-28",
+      "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+      "privacy": "standard",
+      "audience": [
+        "social-impact",
+        "general"
+      ],
+      "source": "https://github.com/brave/brave-search-mcp-server",
+      "auth": {
+        "type": "header",
+        "credentials": [
+          "BRAVE_API_KEY"
+        ]
+      },
+      "trust": [
+        "local",
+        "external-content"
+      ],
+      "categories": [
+        "search-news"
+      ],
+      "samplePrompt": "Using Brave Search, find news from the last 7 days about floods in Bangladesh.",
+      "dataRetention": "unknown",
+      "regions": []
+    }
+  }
+}

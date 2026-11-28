@@ -56,6 +56,7 @@ Checklist for the pull request:
 - [ ] **Version and hash pinned.** Packages name one exact `version`. An `mcpb` bundle has its `fileSha256`. For a remote server without sign-in, add `toolsHash` from the tool list you saw.
 - [ ] **Trust labels set.** `trust` lists `private-data`, `external-content` and `can-send` where they apply; `privacy` is `strict` for donor, beneficiary, payment or health data; `approvalHints` asks before writes that move money or delete data.
 - [ ] **Retention and region from the operator's pages.** `dataRetention` (`zdr`, `limited`, `retains`) needs `retentionSource`, the operator's privacy policy, DPA or data residency page. `regions` lists `us`, `eu`, `global` or `other`. Leave `unknown` and an empty list when the pages don't say; never guess. Local packages need no region.
+- [ ] **Categories from the fixed list.** One or more of the 9 groups in `src/catalog/categories.ts`: `fundraising-crm`, `communications`, `files-docs`, `surveys-data`, `open-data-research`, `search-news`, `maps`, `projects-automation`, `developer-hosting`. The build refuses any other slug.
 - [ ] **Plain description.** One or two sentences on what the tools read and change.
 
 A maintainer reviews, signs and merges; see "Signing" below.

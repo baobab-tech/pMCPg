@@ -1,0 +1,46 @@
+{
+  "name": "ai.jina/mcp",
+  "title": "Jina AI",
+  "version": "1.11.1",
+  "description": "Reads web pages and PDFs as clean text, takes screenshots, and searches the web, arXiv and SSRN. Read-only; reading works without a key, search needs a Jina API key.",
+  "repository": {
+    "url": "https://github.com/jina-ai/MCP",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/jina-ai/MCP",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.jina.ai/v1",
+      "headers": []
+    }
+  ],
+  "_meta": {
+    "io.pmcpg/curation": {
+      "tier": "approved",
+      "reviewedAt": "2026-11-28",
+      "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+      "privacy": "standard",
+      "audience": [
+        "social-impact",
+        "general"
+      ],
+      "source": "https://github.com/jina-ai/MCP",
+      "auth": {
+        "type": "none",
+        "credentials": []
+      },
+      "trust": [
+        "external-content"
+      ],
+      "categories": [
+        "search-news"
+      ],
+      "samplePrompt": "Using Jina, read this report URL and list its main recommendations.",
+      "toolsHash": "225ded7fe36c8f2bf92aa1aa73fdb6f6baf23b4af1df7a83d1234e228f35f070",
+      "dataRetention": "limited",
+      "retentionSource": "https://jina.ai/legal",
+      "regions": []
+    }
+  }
+}

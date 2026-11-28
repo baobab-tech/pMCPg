@@ -1,8 +1,8 @@
 {
   "format": 1,
-  "serial": 5,
-  "generatedAt": "2026-11-28T17:22:44.000Z",
-  "expires": "2027-02-26T17:22:44.000Z",
+  "serial": 8,
+  "generatedAt": "2026-11-28T19:18:16.000Z",
+  "expires": "2027-02-26T19:18:16.000Z",
   "servers": [
     {
       "name": "ai.devexplorer/devexplorer",
@@ -39,8 +39,7 @@
             "general"
           ],
           "categories": [
-            "open-data",
-            "research"
+            "open-data-research"
           ],
           "samplePrompt": "Using DevExplorer, find UK-funded water and sanitation programmes in Kenya.",
           "dataRetention": "unknown",
@@ -86,8 +85,7 @@
             "developers"
           ],
           "categories": [
-            "search",
-            "research"
+            "search-news"
           ],
           "samplePrompt": "Using Exa, find recent reports on cash transfer programmes in East Africa.",
           "dataRetention": "retains",
@@ -133,7 +131,7 @@
             "social-impact"
           ],
           "categories": [
-            "meetings"
+            "communications"
           ],
           "samplePrompt": "Using Fireflies, summarize yesterday's team meeting.",
           "dataRetention": "unknown",
@@ -178,7 +176,7 @@
             "social-impact"
           ],
           "categories": [
-            "meetings"
+            "communications"
           ],
           "samplePrompt": "Using Granola, list the action items from my meetings this week.",
           "dataRetention": "retains",
@@ -186,6 +184,200 @@
           "regions": [
             "us"
           ]
+        }
+      }
+    },
+    {
+      "name": "ai.jina/mcp",
+      "title": "Jina AI",
+      "description": "Reads web pages and PDFs as clean text, takes screenshots, and searches the web, arXiv and SSRN. Read-only; reading works without a key, search needs a Jina API key.",
+      "version": "1.11.1",
+      "repository": {
+        "url": "https://github.com/jina-ai/MCP",
+        "source": "github"
+      },
+      "websiteUrl": "https://github.com/jina-ai/MCP",
+      "packages": [],
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://mcp.jina.ai/v1",
+          "headers": []
+        }
+      ],
+      "_meta": {
+        "io.pmcpg/curation": {
+          "tier": "approved",
+          "reviewedAt": "2026-11-28",
+          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "source": "https://github.com/jina-ai/MCP",
+          "auth": {
+            "type": "none",
+            "credentials": []
+          },
+          "trust": [
+            "external-content"
+          ],
+          "privacy": "standard",
+          "audience": [
+            "social-impact",
+            "general"
+          ],
+          "categories": [
+            "search-news"
+          ],
+          "samplePrompt": "Using Jina, read this report URL and list its main recommendations.",
+          "toolsHash": "225ded7fe36c8f2bf92aa1aa73fdb6f6baf23b4af1df7a83d1234e228f35f070",
+          "dataRetention": "limited",
+          "retentionSource": "https://jina.ai/legal",
+          "regions": []
+        }
+      }
+    },
+    {
+      "name": "ai.parallel/mcp",
+      "title": "Parallel Search",
+      "description": "Searches the web, fetches pages as clean text, and searches images and specialist sources. Read-only; works without an account at low limits.",
+      "version": "1.0.0",
+      "websiteUrl": "https://docs.parallel.ai/integrations/mcp/quickstart",
+      "packages": [],
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://mcp.parallel.ai/mcp",
+          "headers": []
+        }
+      ],
+      "_meta": {
+        "io.pmcpg/curation": {
+          "tier": "approved",
+          "reviewedAt": "2026-11-28",
+          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "source": "https://docs.parallel.ai/integrations/mcp/quickstart",
+          "auth": {
+            "type": "none",
+            "credentials": []
+          },
+          "trust": [
+            "external-content"
+          ],
+          "privacy": "standard",
+          "audience": [
+            "social-impact",
+            "general"
+          ],
+          "categories": [
+            "search-news"
+          ],
+          "samplePrompt": "Using Parallel, find foundations that funded girls' education programmes in Malawi in 2025.",
+          "toolsHash": "92ebbed35dbdf60be20e41eabd3eaf8312c44ae0b6d901790c0e5405fbf803bc",
+          "dataRetention": "retains",
+          "retentionSource": "https://docs.parallel.ai/resources/faqs",
+          "regions": [
+            "us"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ai.parallel/task-mcp",
+      "title": "Parallel Task",
+      "description": "Runs deep web research and bulk enrichment jobs on Parallel, then reads their status and results. Each job is billed to your Parallel account.",
+      "version": "1.0.0",
+      "websiteUrl": "https://docs.parallel.ai/integrations/mcp/task-mcp",
+      "packages": [],
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://task-mcp.parallel.ai/mcp",
+          "headers": []
+        }
+      ],
+      "_meta": {
+        "io.pmcpg/curation": {
+          "tier": "approved",
+          "reviewedAt": "2026-11-28",
+          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "source": "https://docs.parallel.ai/integrations/mcp/task-mcp",
+          "auth": {
+            "type": "oauth",
+            "registration": "dcr",
+            "credentials": []
+          },
+          "trust": [
+            "external-content"
+          ],
+          "privacy": "standard",
+          "approvalHints": [
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "Starting a research or enrichment job is billed to your Parallel account."
+            }
+          ],
+          "audience": [
+            "social-impact",
+            "general"
+          ],
+          "categories": [
+            "search-news",
+            "open-data-research"
+          ],
+          "samplePrompt": "Using Parallel Task, research the 10 largest funders of WASH programmes in East Africa.",
+          "dataRetention": "retains",
+          "retentionSource": "https://docs.parallel.ai/resources/faqs",
+          "regions": [
+            "us"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ai.perplexity/mcp",
+      "title": "Perplexity",
+      "description": "Searches the web and answers questions with cited sources, from quick answers to longer research. Read-only; each call is billed to your Perplexity API account.",
+      "version": "1.0.0",
+      "repository": {
+        "url": "https://github.com/perplexityai/modelcontextprotocol",
+        "source": "github"
+      },
+      "websiteUrl": "https://docs.perplexity.ai/docs/getting-started/integrations/mcp-server",
+      "packages": [],
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://api.perplexity.ai/mcp",
+          "headers": []
+        }
+      ],
+      "_meta": {
+        "io.pmcpg/curation": {
+          "tier": "approved",
+          "reviewedAt": "2026-11-28",
+          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "source": "https://docs.perplexity.ai/docs/getting-started/integrations/mcp-server",
+          "auth": {
+            "type": "oauth",
+            "registration": "dcr",
+            "credentials": []
+          },
+          "trust": [
+            "external-content"
+          ],
+          "privacy": "standard",
+          "audience": [
+            "social-impact",
+            "general"
+          ],
+          "categories": [
+            "search-news"
+          ],
+          "samplePrompt": "Using Perplexity, what changed in USAID funding rules for NGOs this year? Cite sources.",
+          "dataRetention": "unknown",
+          "retentionSource": "https://docs.perplexity.ai/docs/resources/privacy-security",
+          "regions": []
         }
       }
     },
@@ -224,7 +416,7 @@
             "developers"
           ],
           "categories": [
-            "project-management"
+            "projects-automation"
           ],
           "samplePrompt": "Using Linear, show the issues assigned to me.",
           "dataRetention": "unknown",
@@ -273,8 +465,8 @@
             "social-impact"
           ],
           "categories": [
-            "ai-models",
-            "research"
+            "developer-hosting",
+            "open-data-research"
           ],
           "samplePrompt": "Using Hugging Face, find three small open models for translating French to English.",
           "dataRetention": "unknown",
@@ -319,7 +511,7 @@
             "social-impact"
           ],
           "categories": [
-            "databases"
+            "projects-automation"
           ],
           "samplePrompt": "Using Airtable, summarize the records added to my tracker this month.",
           "dataRetention": "unknown",
@@ -328,6 +520,56 @@
             "eu",
             "other"
           ]
+        }
+      }
+    },
+    {
+      "name": "com.arcgis/location-services-mcp",
+      "title": "ArcGIS Location Services",
+      "description": "Geocodes and reverse-geocodes addresses, plans routes and service areas, looks up elevation and demographics, and draws static maps. Read-only; calls may be billed to your ArcGIS account.",
+      "version": "1.0.0",
+      "websiteUrl": "https://developers.arcgis.com/ai/mcp-arcgis-location-services/",
+      "packages": [],
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://location-services-mcp.arcgis.com/v1/mcp",
+          "headers": [
+            {
+              "name": "Authorization",
+              "description": "Bearer followed by an ArcGIS API key with the location-service privileges you need",
+              "isRequired": true,
+              "isSecret": true
+            }
+          ]
+        }
+      ],
+      "_meta": {
+        "io.pmcpg/curation": {
+          "tier": "approved",
+          "reviewedAt": "2026-11-28",
+          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "source": "https://developers.arcgis.com/ai/mcp-arcgis-location-services/",
+          "auth": {
+            "type": "header",
+            "credentials": [
+              "Authorization"
+            ]
+          },
+          "trust": [
+            "external-content"
+          ],
+          "privacy": "standard",
+          "audience": [
+            "social-impact",
+            "general"
+          ],
+          "categories": [
+            "maps"
+          ],
+          "samplePrompt": "Using ArcGIS, show the area within a 20-minute walk of each of our 5 schools.",
+          "dataRetention": "unknown",
+          "regions": []
         }
       }
     },
@@ -366,7 +608,7 @@
             "social-impact"
           ],
           "categories": [
-            "project-management"
+            "projects-automation"
           ],
           "samplePrompt": "Using Asana, list the tasks due this week.",
           "dataRetention": "retains",
@@ -417,8 +659,8 @@
             "developers"
           ],
           "categories": [
-            "project-management",
-            "docs"
+            "projects-automation",
+            "files-docs"
           ],
           "samplePrompt": "Using Jira, list my open issues.",
           "dataRetention": "unknown",
@@ -466,7 +708,7 @@
             "social-impact"
           ],
           "categories": [
-            "files"
+            "files-docs"
           ],
           "samplePrompt": "Using Box, find last quarter's board report.",
           "dataRetention": "unknown",
@@ -475,6 +717,49 @@
             "eu",
             "other"
           ]
+        }
+      }
+    },
+    {
+      "name": "com.canva.mcp/mcp",
+      "title": "Canva",
+      "description": "Searches, creates, edits, resizes and exports your Canva designs, uploads assets and reads comments. Brand kits, templates and autofill need Canva Pro.",
+      "version": "1.0.0",
+      "websiteUrl": "https://www.canva.dev/docs/apps/mcp/",
+      "packages": [],
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://mcp.canva.com/mcp",
+          "headers": []
+        }
+      ],
+      "_meta": {
+        "io.pmcpg/curation": {
+          "tier": "approved",
+          "reviewedAt": "2026-11-28",
+          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "source": "https://www.canva.dev/docs/apps/mcp/",
+          "auth": {
+            "type": "oauth",
+            "registration": "dcr",
+            "credentials": []
+          },
+          "trust": [
+            "private-data",
+            "can-send"
+          ],
+          "privacy": "standard",
+          "audience": [
+            "social-impact",
+            "general"
+          ],
+          "categories": [
+            "communications"
+          ],
+          "samplePrompt": "Using Canva, make three Instagram post drafts announcing our volunteer day.",
+          "dataRetention": "unknown",
+          "regions": []
         }
       }
     },
@@ -512,7 +797,7 @@
             "social-impact"
           ],
           "categories": [
-            "project-management"
+            "projects-automation"
           ],
           "samplePrompt": "Using ClickUp, list my tasks due this week.",
           "dataRetention": "retains",
@@ -571,8 +856,7 @@
             "developers"
           ],
           "categories": [
-            "hosting",
-            "dev-tools"
+            "developer-hosting"
           ],
           "samplePrompt": "Using Cloudflare, list my Workers and when each was last deployed.",
           "dataRetention": "unknown",
@@ -619,8 +903,7 @@
             "developers"
           ],
           "categories": [
-            "dev-tools",
-            "docs"
+            "developer-hosting"
           ],
           "samplePrompt": "Using Cloudflare Docs, how do I bind a D1 database to a Worker?",
           "dataRetention": "unknown",
@@ -664,10 +947,188 @@
             "developers"
           ],
           "categories": [
-            "dev-tools",
-            "research"
+            "developer-hosting"
           ],
           "samplePrompt": "Using DeepWiki, explain what the modelcontextprotocol/typescript-sdk repository does.",
+          "dataRetention": "unknown",
+          "regions": []
+        }
+      }
+    },
+    {
+      "name": "com.dropbox/mcp",
+      "title": "Dropbox",
+      "description": "Searches and reads files and folders in your Dropbox, and can create, move, copy, share or delete them (deleted files go to Deleted files).",
+      "version": "1.0.0",
+      "websiteUrl": "https://help.dropbox.com/integrations/connect-dropbox-mcp-server",
+      "packages": [],
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://mcp.dropbox.com/mcp",
+          "headers": []
+        }
+      ],
+      "_meta": {
+        "io.pmcpg/curation": {
+          "tier": "approved",
+          "reviewedAt": "2026-11-28",
+          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "source": "https://help.dropbox.com/integrations/connect-dropbox-mcp-server",
+          "auth": {
+            "type": "oauth",
+            "registration": "dcr",
+            "credentials": []
+          },
+          "trust": [
+            "private-data",
+            "external-content",
+            "can-send"
+          ],
+          "privacy": "standard",
+          "approvalHints": [
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "This tool can share files outside your team."
+            },
+            {
+              "when": {
+                "annotation": "destructive"
+              },
+              "then": "ask",
+              "reason": "This tool can delete or move files."
+            }
+          ],
+          "audience": [
+            "social-impact",
+            "general"
+          ],
+          "categories": [
+            "files-docs"
+          ],
+          "samplePrompt": "Using Dropbox, find the latest version of our annual report and summarise it.",
+          "dataRetention": "retains",
+          "retentionSource": "https://www.dropbox.com/privacy",
+          "regions": [
+            "us",
+            "global"
+          ]
+        }
+      }
+    },
+    {
+      "name": "com.felt/mcp",
+      "title": "Felt",
+      "description": "Lists, reads and renders your Felt maps and layers, and can create, edit, share or delete maps, layers and annotations. Needs a Felt Business or Enterprise plan.",
+      "version": "1.0.0",
+      "websiteUrl": "https://developers.felt.com/ai-agents-and-mcp",
+      "packages": [],
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://felt.com/mcp",
+          "headers": []
+        }
+      ],
+      "_meta": {
+        "io.pmcpg/curation": {
+          "tier": "approved",
+          "reviewedAt": "2026-11-28",
+          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "source": "https://developers.felt.com/ai-agents-and-mcp",
+          "auth": {
+            "type": "oauth",
+            "registration": "dcr",
+            "credentials": []
+          },
+          "trust": [
+            "private-data",
+            "external-content",
+            "can-send"
+          ],
+          "privacy": "standard",
+          "approvalHints": [
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "Changes are saved to maps everyone with access can see."
+            },
+            {
+              "when": {
+                "annotation": "destructive"
+              },
+              "then": "ask",
+              "reason": "This tool can delete maps, layers or annotations."
+            }
+          ],
+          "audience": [
+            "social-impact",
+            "general"
+          ],
+          "categories": [
+            "maps"
+          ],
+          "samplePrompt": "Using Felt, make a map of our 2025 project sites from this spreadsheet.",
+          "dataRetention": "retains",
+          "retentionSource": "https://help.felt.com/terms-and-policy/privacy-policy",
+          "regions": [
+            "us",
+            "eu",
+            "other"
+          ]
+        }
+      }
+    },
+    {
+      "name": "com.googleapis.mapstools/mcp",
+      "title": "Google Maps",
+      "description": "Searches places, plans routes, finds places along a route and looks up weather from Google Maps. Read-only; needs a Google Cloud API key with billing on.",
+      "version": "1.0.0",
+      "websiteUrl": "https://developers.google.com/maps/ai/grounding-lite",
+      "packages": [],
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://mapstools.googleapis.com/mcp",
+          "headers": [
+            {
+              "name": "X-Goog-Api-Key",
+              "description": "Google Cloud API key with Maps Experience agent tools enabled",
+              "isRequired": true,
+              "isSecret": true
+            }
+          ]
+        }
+      ],
+      "_meta": {
+        "io.pmcpg/curation": {
+          "tier": "approved",
+          "reviewedAt": "2026-11-28",
+          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "source": "https://developers.google.com/maps/ai/grounding-lite",
+          "auth": {
+            "type": "header",
+            "credentials": [
+              "X-Goog-Api-Key"
+            ]
+          },
+          "trust": [
+            "external-content"
+          ],
+          "privacy": "standard",
+          "audience": [
+            "social-impact",
+            "general"
+          ],
+          "categories": [
+            "maps"
+          ],
+          "samplePrompt": "Using Google Maps, list pharmacies within 2 km of our Nairobi office.",
           "dataRetention": "unknown",
           "regions": []
         }
@@ -708,7 +1169,7 @@
             "social-impact"
           ],
           "categories": [
-            "crm"
+            "fundraising-crm"
           ],
           "samplePrompt": "Using HubSpot, list the contacts added this week.",
           "dataRetention": "unknown",
@@ -754,7 +1215,8 @@
             "general"
           ],
           "categories": [
-            "crm"
+            "communications",
+            "fundraising-crm"
           ],
           "samplePrompt": "Using Intercom, summarize the open conversations from today.",
           "dataRetention": "limited",
@@ -764,6 +1226,66 @@
             "eu",
             "other"
           ]
+        }
+      }
+    },
+    {
+      "name": "com.mailchimp/mcp",
+      "title": "Mailchimp",
+      "description": "Reads Mailchimp audiences, contacts, campaigns and reports, and can create or change them. Holds donor and supporter email lists.",
+      "version": "1.0.0",
+      "websiteUrl": "https://mailchimp.com/developer/",
+      "packages": [],
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://mcp.mailchimp.com/mcp",
+          "headers": []
+        }
+      ],
+      "_meta": {
+        "io.pmcpg/curation": {
+          "tier": "community",
+          "reviewedAt": "2026-11-28",
+          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "source": "https://mcp.mailchimp.com/.well-known/oauth-protected-resource/mcp",
+          "auth": {
+            "type": "oauth",
+            "registration": "dcr",
+            "credentials": []
+          },
+          "trust": [
+            "private-data",
+            "can-send"
+          ],
+          "privacy": "strict",
+          "approvalHints": [
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "Changes here can email your supporters or edit your lists."
+            },
+            {
+              "when": {
+                "annotation": "destructive"
+              },
+              "then": "ask",
+              "reason": "This tool can delete contacts or campaigns."
+            }
+          ],
+          "audience": [
+            "social-impact",
+            "general"
+          ],
+          "categories": [
+            "communications",
+            "fundraising-crm"
+          ],
+          "samplePrompt": "Using Mailchimp, summarise open and click rates for my last 5 campaigns.",
+          "dataRetention": "unknown",
+          "regions": []
         }
       }
     },
@@ -805,7 +1327,7 @@
             "social-impact"
           ],
           "categories": [
-            "automation"
+            "projects-automation"
           ],
           "samplePrompt": "Using Make, list my active scenarios.",
           "dataRetention": "limited",
@@ -865,7 +1387,7 @@
             "social-impact"
           ],
           "categories": [
-            "project-management"
+            "projects-automation"
           ],
           "samplePrompt": "Using monday.com, list the items assigned to me.",
           "dataRetention": "unknown",
@@ -924,7 +1446,7 @@
             "developers"
           ],
           "categories": [
-            "databases"
+            "developer-hosting"
           ],
           "samplePrompt": "Using Neon, list my projects and their branches.",
           "dataRetention": "unknown",
@@ -973,7 +1495,7 @@
             "developers"
           ],
           "categories": [
-            "hosting"
+            "developer-hosting"
           ],
           "samplePrompt": "Using Netlify, list my sites and their last deploy.",
           "dataRetention": "limited",
@@ -1020,7 +1542,7 @@
             "social-impact"
           ],
           "categories": [
-            "docs"
+            "files-docs"
           ],
           "samplePrompt": "Using Notion, list the pages I edited this week.",
           "dataRetention": "unknown",
@@ -1067,7 +1589,7 @@
             "social-impact"
           ],
           "categories": [
-            "communication"
+            "communications"
           ],
           "samplePrompt": "Using Slack, summarize what I missed in #general today.",
           "dataRetention": "retains",
@@ -1126,7 +1648,7 @@
             "general"
           ],
           "categories": [
-            "payments"
+            "fundraising-crm"
           ],
           "samplePrompt": "Using Square, list yesterday's orders.",
           "dataRetention": "unknown",
@@ -1182,7 +1704,7 @@
             "general"
           ],
           "categories": [
-            "payments"
+            "fundraising-crm"
           ],
           "samplePrompt": "Using Stripe, list this month's failed payments.",
           "dataRetention": "unknown",
@@ -1239,7 +1761,7 @@
             "developers"
           ],
           "categories": [
-            "databases"
+            "developer-hosting"
           ],
           "samplePrompt": "Using Supabase, list the tables in my project.",
           "dataRetention": "limited",
@@ -1248,6 +1770,107 @@
             "us",
             "eu",
             "other"
+          ]
+        }
+      }
+    },
+    {
+      "name": "com.surveymonkey/mcp",
+      "title": "SurveyMonkey",
+      "description": "Searches your surveys, creates new surveys and web links, and reads and analyses responses. Cannot edit live surveys.",
+      "version": "1.0.0",
+      "websiteUrl": "https://help.surveymonkey.com/en/surveymonkey/integrations/claude-app/",
+      "packages": [],
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://mcp.surveymonkey.com/mcp",
+          "headers": []
+        }
+      ],
+      "_meta": {
+        "io.pmcpg/curation": {
+          "tier": "approved",
+          "reviewedAt": "2026-11-28",
+          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "source": "https://help.surveymonkey.com/en/surveymonkey/integrations/claude-app/",
+          "auth": {
+            "type": "oauth",
+            "registration": "dcr",
+            "credentials": []
+          },
+          "trust": [
+            "private-data",
+            "can-send"
+          ],
+          "privacy": "strict",
+          "approvalHints": [
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "Creating surveys or web links publishes them to respondents."
+            }
+          ],
+          "audience": [
+            "social-impact",
+            "general"
+          ],
+          "categories": [
+            "surveys-data"
+          ],
+          "samplePrompt": "Using SurveyMonkey, summarise the open-ended answers in my latest feedback survey.",
+          "dataRetention": "unknown",
+          "regions": []
+        }
+      }
+    },
+    {
+      "name": "com.tavily/mcp",
+      "title": "Tavily",
+      "description": "Searches the web, extracts page content, and crawls or maps websites. Read-only.",
+      "version": "1.0.0",
+      "repository": {
+        "url": "https://github.com/tavily-ai/tavily-mcp",
+        "source": "github"
+      },
+      "websiteUrl": "https://docs.tavily.com/documentation/mcp",
+      "packages": [],
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://mcp.tavily.com/mcp/",
+          "headers": []
+        }
+      ],
+      "_meta": {
+        "io.pmcpg/curation": {
+          "tier": "approved",
+          "reviewedAt": "2026-11-28",
+          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "source": "https://docs.tavily.com/documentation/mcp",
+          "auth": {
+            "type": "oauth",
+            "registration": "dcr",
+            "credentials": []
+          },
+          "trust": [
+            "external-content"
+          ],
+          "privacy": "standard",
+          "audience": [
+            "social-impact",
+            "general"
+          ],
+          "categories": [
+            "search-news"
+          ],
+          "samplePrompt": "Using Tavily, summarise this week's news on cholera outbreaks in Southern Africa.",
+          "dataRetention": "retains",
+          "retentionSource": "https://tavily.com/privacy",
+          "regions": [
+            "us"
           ]
         }
       }
@@ -1290,8 +1913,7 @@
             "developers"
           ],
           "categories": [
-            "hosting",
-            "dev-tools"
+            "developer-hosting"
           ],
           "samplePrompt": "Using Vercel, show my latest failed deployment and its build log.",
           "dataRetention": "unknown",
@@ -1339,7 +1961,7 @@
             "social-impact"
           ],
           "categories": [
-            "websites"
+            "communications"
           ],
           "samplePrompt": "Using Webflow, list the CMS collections on my site.",
           "dataRetention": "retains",
@@ -1389,7 +2011,7 @@
             "social-impact"
           ],
           "categories": [
-            "websites"
+            "communications"
           ],
           "samplePrompt": "Using Wix, list my sites.",
           "dataRetention": "unknown",
@@ -1438,7 +2060,7 @@
             "social-impact"
           ],
           "categories": [
-            "automation"
+            "projects-automation"
           ],
           "samplePrompt": "Using Zapier, what actions do I have set up?",
           "dataRetention": "retains",
@@ -1446,6 +2068,209 @@
           "regions": [
             "us"
           ]
+        }
+      }
+    },
+    {
+      "name": "dev.firecrawl/mcp",
+      "title": "Firecrawl",
+      "description": "Scrapes, crawls, maps and searches websites. Can also drive a live browser (clicks, form fills) and set up recurring page monitors.",
+      "version": "3.42.0",
+      "repository": {
+        "url": "https://github.com/firecrawl/firecrawl-mcp-server",
+        "source": "github"
+      },
+      "websiteUrl": "https://docs.firecrawl.dev/mcp-server",
+      "packages": [],
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://mcp.firecrawl.dev/v2/mcp-oauth",
+          "headers": []
+        }
+      ],
+      "_meta": {
+        "io.pmcpg/curation": {
+          "tier": "approved",
+          "reviewedAt": "2026-11-28",
+          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "source": "https://docs.firecrawl.dev/mcp-server",
+          "auth": {
+            "type": "oauth",
+            "registration": "dcr",
+            "credentials": []
+          },
+          "trust": [
+            "external-content",
+            "can-send"
+          ],
+          "privacy": "standard",
+          "approvalHints": [
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "This tool can fill in forms or change monitors on Firecrawl."
+            },
+            {
+              "when": {
+                "annotation": "destructive"
+              },
+              "then": "ask",
+              "reason": "This tool can delete a monitor."
+            }
+          ],
+          "audience": [
+            "social-impact",
+            "general"
+          ],
+          "categories": [
+            "search-news"
+          ],
+          "samplePrompt": "Using Firecrawl, collect the open calls for proposals listed on this funder's website.",
+          "dataRetention": "unknown",
+          "retentionSource": "https://docs.firecrawl.dev/security",
+          "regions": [
+            "us"
+          ]
+        }
+      }
+    },
+    {
+      "name": "io.github.brave/brave-search-mcp-server",
+      "title": "Brave Search",
+      "description": "Searches the web, news, images, videos and local places with Brave's independent index. Read-only; runs on your computer and needs a Brave Search API key.",
+      "version": "2.2.0",
+      "repository": {
+        "url": "https://github.com/brave/brave-search-mcp-server",
+        "source": "github"
+      },
+      "websiteUrl": "https://github.com/brave/brave-search-mcp-server",
+      "packages": [
+        {
+          "registryType": "npm",
+          "identifier": "@brave/brave-search-mcp-server",
+          "version": "2.2.0",
+          "transport": {
+            "type": "stdio"
+          },
+          "packageArguments": [
+            {
+              "type": "named",
+              "name": "--transport",
+              "value": "stdio"
+            }
+          ],
+          "environmentVariables": [
+            {
+              "name": "BRAVE_API_KEY",
+              "description": "Brave Search API key",
+              "isRequired": true,
+              "isSecret": true,
+              "format": "string"
+            }
+          ]
+        }
+      ],
+      "remotes": [],
+      "_meta": {
+        "io.pmcpg/curation": {
+          "tier": "approved",
+          "reviewedAt": "2026-11-28",
+          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "source": "https://github.com/brave/brave-search-mcp-server",
+          "auth": {
+            "type": "header",
+            "credentials": [
+              "BRAVE_API_KEY"
+            ]
+          },
+          "trust": [
+            "local",
+            "external-content"
+          ],
+          "privacy": "standard",
+          "audience": [
+            "social-impact",
+            "general"
+          ],
+          "categories": [
+            "search-news"
+          ],
+          "samplePrompt": "Using Brave Search, find news from the last 7 days about floods in Bangladesh.",
+          "dataRetention": "unknown",
+          "regions": []
+        }
+      }
+    },
+    {
+      "name": "io.github.datacommonsorg/datacommons-mcp",
+      "title": "Google Data Commons",
+      "description": "Looks up public statistics from Data Commons: population, health, economy, climate and the UN SDG indicators, by place and year. Read-only; runs on your computer and needs a free Data Commons API key.",
+      "version": "1.4.0",
+      "repository": {
+        "url": "https://github.com/datacommonsorg/agent-toolkit",
+        "source": "github"
+      },
+      "websiteUrl": "https://docs.datacommons.org/mcp",
+      "packages": [
+        {
+          "registryType": "pypi",
+          "identifier": "datacommons-mcp",
+          "version": "1.4.0",
+          "transport": {
+            "type": "stdio"
+          },
+          "packageArguments": [
+            {
+              "type": "positional",
+              "value": "serve"
+            },
+            {
+              "type": "positional",
+              "value": "stdio"
+            }
+          ],
+          "environmentVariables": [
+            {
+              "name": "DC_API_KEY",
+              "description": "Data Commons API key from apikeys.datacommons.org",
+              "isRequired": true,
+              "isSecret": true,
+              "format": "string"
+            }
+          ]
+        }
+      ],
+      "remotes": [],
+      "_meta": {
+        "io.pmcpg/curation": {
+          "tier": "approved",
+          "reviewedAt": "2026-11-28",
+          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "source": "https://github.com/datacommonsorg/agent-toolkit/blob/main/packages/datacommons-mcp/README.md",
+          "auth": {
+            "type": "header",
+            "credentials": [
+              "DC_API_KEY"
+            ]
+          },
+          "trust": [
+            "local",
+            "external-content"
+          ],
+          "privacy": "standard",
+          "audience": [
+            "social-impact",
+            "general"
+          ],
+          "categories": [
+            "open-data-research"
+          ],
+          "samplePrompt": "Using Data Commons, compare under-5 mortality in Kenya, Uganda and Tanzania since 2010.",
+          "dataRetention": "unknown",
+          "regions": []
         }
       }
     },
@@ -1486,7 +2311,7 @@
             "developers"
           ],
           "categories": [
-            "dev-tools"
+            "developer-hosting"
           ],
           "samplePrompt": "Using Sentry, show the top unresolved errors from the last 24 hours.",
           "dataRetention": "limited",
@@ -1545,13 +2370,134 @@
             "developers"
           ],
           "categories": [
-            "dev-tools"
+            "developer-hosting"
           ],
           "samplePrompt": "Using GitHub, list the open pull requests waiting for my review.",
           "dataRetention": "unknown",
           "regions": [
             "us"
           ]
+        }
+      }
+    },
+    {
+      "name": "io.github.mapbox/mcp-server",
+      "title": "Mapbox",
+      "description": "Geocodes addresses, searches places, and computes directions, travel-time areas and distance matrices; also draws static maps. Read-only.",
+      "version": "0.18.1",
+      "repository": {
+        "url": "https://github.com/mapbox/mcp-server",
+        "source": "github"
+      },
+      "websiteUrl": "https://github.com/mapbox/mcp-server/blob/main/docs/hosted-mcp-guide.md",
+      "packages": [],
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://mcp.mapbox.com/mcp",
+          "headers": []
+        }
+      ],
+      "_meta": {
+        "io.pmcpg/curation": {
+          "tier": "approved",
+          "reviewedAt": "2026-11-28",
+          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "source": "https://github.com/mapbox/mcp-server",
+          "auth": {
+            "type": "oauth",
+            "registration": "dcr",
+            "credentials": []
+          },
+          "trust": [
+            "external-content"
+          ],
+          "privacy": "standard",
+          "audience": [
+            "social-impact",
+            "general"
+          ],
+          "categories": [
+            "maps"
+          ],
+          "samplePrompt": "Using Mapbox, show which of our 12 clinic addresses are within 30 minutes' drive of Gulu.",
+          "dataRetention": "limited",
+          "retentionSource": "https://www.mapbox.com/legal/privacy/",
+          "regions": [
+            "us"
+          ]
+        }
+      }
+    },
+    {
+      "name": "io.github.planetlabs/planet-mcp",
+      "title": "Planet",
+      "description": "Searches Planet's satellite imagery and can create or change imagery orders and subscriptions on your Planet account. Runs on your computer.",
+      "version": "0.4.0",
+      "repository": {
+        "url": "https://github.com/planetlabs/planet-mcp",
+        "source": "github"
+      },
+      "websiteUrl": "https://github.com/planetlabs/planet-mcp",
+      "packages": [
+        {
+          "registryType": "pypi",
+          "identifier": "planet-mcp",
+          "version": "0.4.0",
+          "transport": {
+            "type": "stdio"
+          },
+          "packageArguments": [],
+          "environmentVariables": [
+            {
+              "name": "PL_API_KEY",
+              "description": "Planet API key",
+              "isRequired": true,
+              "isSecret": true,
+              "format": "string"
+            }
+          ]
+        }
+      ],
+      "remotes": [],
+      "_meta": {
+        "io.pmcpg/curation": {
+          "tier": "approved",
+          "reviewedAt": "2026-11-28",
+          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "source": "https://github.com/planetlabs/planet-mcp",
+          "auth": {
+            "type": "header",
+            "credentials": [
+              "PL_API_KEY"
+            ]
+          },
+          "trust": [
+            "local",
+            "external-content",
+            "can-send"
+          ],
+          "privacy": "standard",
+          "approvalHints": [
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "Orders and subscriptions can be billed to your Planet account."
+            }
+          ],
+          "audience": [
+            "social-impact",
+            "general"
+          ],
+          "categories": [
+            "maps",
+            "open-data-research"
+          ],
+          "samplePrompt": "Using Planet, find cloud-free imagery of Cox's Bazar from the last 30 days.",
+          "dataRetention": "unknown",
+          "regions": []
         }
       }
     },
@@ -1591,8 +2537,7 @@
             "developers"
           ],
           "categories": [
-            "dev-tools",
-            "docs"
+            "developer-hosting"
           ],
           "samplePrompt": "Using Context7, show the current docs for Hono middleware.",
           "dataRetention": "unknown",
@@ -1600,6 +2545,53 @@
             "us",
             "eu"
           ]
+        }
+      }
+    },
+    {
+      "name": "net.surveycto/mcp",
+      "title": "SurveyCTO",
+      "description": "Builds and fixes SurveyCTO XLSForms from a spreadsheet you upload, and searches the SurveyCTO help docs. Does not read your server or submissions. Public beta, no sign-in.",
+      "version": "0.1.1",
+      "repository": {
+        "url": "https://github.com/surveycto/surveycto-agent-skill",
+        "source": "github"
+      },
+      "websiteUrl": "https://github.com/surveycto/surveycto-agent-skill/blob/develop/references/mcp.md",
+      "packages": [],
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://assistant-be.surveycto.net/mcp",
+          "headers": []
+        }
+      ],
+      "_meta": {
+        "io.pmcpg/curation": {
+          "tier": "approved",
+          "reviewedAt": "2026-11-28",
+          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "source": "https://github.com/surveycto/surveycto-agent-skill/blob/develop/references/mcp.md",
+          "auth": {
+            "type": "none",
+            "credentials": []
+          },
+          "trust": [
+            "external-content"
+          ],
+          "privacy": "standard",
+          "audience": [
+            "social-impact",
+            "general"
+          ],
+          "categories": [
+            "surveys-data"
+          ],
+          "samplePrompt": "Using SurveyCTO, add a consent question and skip logic to this household survey form.",
+          "toolsHash": "94a9457aaff92ec92d093b47dc2c91e9aef5de69d98c3e98f50241e0faade453",
+          "dataRetention": "limited",
+          "retentionSource": "https://github.com/surveycto/surveycto-agent-skill/blob/develop/references/mcp.md",
+          "regions": []
         }
       }
     },
@@ -1641,8 +2633,7 @@
             "general"
           ],
           "categories": [
-            "research",
-            "open-data"
+            "open-data-research"
           ],
           "samplePrompt": "Using OpenAlex, find the most cited 2025 papers on community health workers.",
           "dataRetention": "limited",
@@ -1684,9 +2675,8 @@
             "social-impact"
           ],
           "categories": [
-            "research",
-            "open-data",
-            "news"
+            "open-data-research",
+            "search-news"
           ],
           "samplePrompt": "Using WASH AI Pulse, find this month's research on faecal sludge management in East Africa.",
           "dataRetention": "limited",
@@ -1732,8 +2722,7 @@
             "social-impact"
           ],
           "categories": [
-            "research",
-            "docs"
+            "open-data-research"
           ],
           "samplePrompt": "Using WASH AI, what does our library say about chlorination dosing for household water treatment?",
           "dataRetention": "retains",

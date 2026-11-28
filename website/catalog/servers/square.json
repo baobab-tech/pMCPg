@@ -43,7 +43,7 @@
         "general"
       ],
       "categories": [
-        "payments"
+        "fundraising-crm"
       ],
       "samplePrompt": "Using Square, list yesterday's orders.",
       "dataRetention": "unknown",

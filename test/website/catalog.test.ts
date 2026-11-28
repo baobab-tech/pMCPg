@@ -2,8 +2,11 @@ import { describe, expect, test } from "bun:test";
 import { cpSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { CATEGORIES } from "../../src/catalog/categories.ts";
 import { curation } from "../../src/catalog/schema.ts";
 import { verifyCatalog } from "../../src/catalog/verify.ts";
+import { CATEGORY_LABEL } from "../../ui/components/catalog/categories.ts";
+import { words } from "../../website/lib/catalog.ts";
 import { build } from "../../website/scripts/build-catalog.ts";
 import { draftEntry, registryUrl } from "../../website/scripts/catalog-import.ts";
 import {
@@ -97,6 +100,22 @@ describe("build-catalog", () => {
       build(ws);
     } catch (e) {
       expect((e as SourceError).problems.join()).toContain("servers/y.json: still has TODO");
+    }
+  });
+
+  test("refuses a category outside the fixed groups", () => {
+    const ws = workspace();
+    const p = join(ws.sourcesDir, "servers", "notion.json");
+    const entry = JSON.parse(readFileSync(p, "utf8"));
+    entry._meta["io.pmcpg/curation"].categories = ["docs"];
+    writeFileSync(p, JSON.stringify(entry));
+    expect(() => build(ws)).toThrow(/servers\/notion.json: unknown category "docs"/);
+  });
+
+  test("the site and the web UI name every category group", () => {
+    for (const [slug, label] of Object.entries(CATEGORIES)) {
+      expect(words(slug)).toBe(label);
+      expect(CATEGORY_LABEL[slug]).toBe(label);
     }
   });
 

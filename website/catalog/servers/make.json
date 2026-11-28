@@ -35,7 +35,7 @@
         "social-impact"
       ],
       "categories": [
-        "automation"
+        "projects-automation"
       ],
       "samplePrompt": "Using Make, list my active scenarios.",
       "dataRetention": "limited",

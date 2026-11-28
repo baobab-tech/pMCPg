@@ -1,0 +1,44 @@
+{
+  "name": "ai.parallel/mcp",
+  "title": "Parallel Search",
+  "version": "1.0.0",
+  "description": "Searches the web, fetches pages as clean text, and searches images and specialist sources. Read-only; works without an account at low limits.",
+  "websiteUrl": "https://docs.parallel.ai/integrations/mcp/quickstart",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.parallel.ai/mcp",
+      "headers": []
+    }
+  ],
+  "_meta": {
+    "io.pmcpg/curation": {
+      "tier": "approved",
+      "reviewedAt": "2026-11-28",
+      "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+      "privacy": "standard",
+      "audience": [
+        "social-impact",
+        "general"
+      ],
+      "source": "https://docs.parallel.ai/integrations/mcp/quickstart",
+      "auth": {
+        "type": "none",
+        "credentials": []
+      },
+      "trust": [
+        "external-content"
+      ],
+      "categories": [
+        "search-news"
+      ],
+      "samplePrompt": "Using Parallel, find foundations that funded girls' education programmes in Malawi in 2025.",
+      "toolsHash": "92ebbed35dbdf60be20e41eabd3eaf8312c44ae0b6d901790c0e5405fbf803bc",
+      "dataRetention": "retains",
+      "retentionSource": "https://docs.parallel.ai/resources/faqs",
+      "regions": [
+        "us"
+      ]
+    }
+  }
+}

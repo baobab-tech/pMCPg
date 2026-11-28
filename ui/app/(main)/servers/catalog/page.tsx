@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { EmptyState, ErrorNote, PageHeader } from "@/components/common";
 import { CatalogAddDialog } from "@/components/catalog/add-dialog";
 import { EntryCard, TierBadge } from "@/components/catalog/entry-card";
-import { formatDate, SIMPLE_TIERS, SOURCE_LABEL, slugTitle } from "@/components/catalog/labels";
+import { categoryLabel, formatDate, SIMPLE_TIERS, SOURCE_LABEL, slugTitle } from "@/components/catalog/labels";
 import { useCatalog } from "@/components/catalog/use-catalog";
 import { presetTitle, privacyTitle } from "@/components/profile-options";
 import { SignInDialog } from "@/components/signin-dialog";
@@ -141,7 +141,9 @@ export default function CatalogPage() {
     );
   }, [data, query, audience, category, everyTier]);
   const audiences = [...new Set((data?.entries ?? []).flatMap((e) => e.audience))].sort();
-  const categories = [...new Set((data?.entries ?? []).flatMap((e) => e.categories))].sort();
+  const categories = [...new Set((data?.entries ?? []).flatMap((e) => e.categories))].sort((a, b) =>
+    categoryLabel(a).localeCompare(categoryLabel(b)),
+  );
   const hidden = (data?.entries.length ?? 0) - (data?.entries.filter((e) => SIMPLE_TIERS.includes(e.tier)).length ?? 0);
 
   const reload = () => {
@@ -232,7 +234,7 @@ export default function CatalogPage() {
                   <option value="">All categories</option>
                   {categories.map((c) => (
                     <option key={c} value={c}>
-                      {slugTitle(c)}
+                      {categoryLabel(c)}
                     </option>
                   ))}
                 </select>

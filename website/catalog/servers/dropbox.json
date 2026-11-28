@@ -1,0 +1,63 @@
+{
+  "name": "com.dropbox/mcp",
+  "title": "Dropbox",
+  "description": "Searches and reads files and folders in your Dropbox, and can create, move, copy, share or delete them (deleted files go to Deleted files).",
+  "version": "1.0.0",
+  "websiteUrl": "https://help.dropbox.com/integrations/connect-dropbox-mcp-server",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.dropbox.com/mcp",
+      "headers": []
+    }
+  ],
+  "_meta": {
+    "io.pmcpg/curation": {
+      "tier": "approved",
+      "reviewedAt": "2026-11-28",
+      "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+      "source": "https://help.dropbox.com/integrations/connect-dropbox-mcp-server",
+      "auth": {
+        "type": "oauth",
+        "registration": "dcr",
+        "credentials": []
+      },
+      "trust": [
+        "private-data",
+        "external-content",
+        "can-send"
+      ],
+      "privacy": "standard",
+      "approvalHints": [
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "This tool can share files outside your team."
+        },
+        {
+          "when": {
+            "annotation": "destructive"
+          },
+          "then": "ask",
+          "reason": "This tool can delete or move files."
+        }
+      ],
+      "audience": [
+        "social-impact",
+        "general"
+      ],
+      "categories": [
+        "files-docs"
+      ],
+      "samplePrompt": "Using Dropbox, find the latest version of our annual report and summarise it.",
+      "dataRetention": "retains",
+      "retentionSource": "https://www.dropbox.com/privacy",
+      "regions": [
+        "us",
+        "global"
+      ]
+    }
+  }
+}

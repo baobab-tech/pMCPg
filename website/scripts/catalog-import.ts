@@ -88,7 +88,7 @@ export function draftEntry(response: unknown, today = new Date().toISOString().s
         trust: ["TODO: local, private-data, external-content, can-send"],
         privacy: "standard",
         audience: ["general"],
-        categories: ["TODO"],
+        categories: ["TODO: one or more of src/catalog/categories.ts"],
         samplePrompt: "TODO: one thing to ask an AI app to try",
       },
     },

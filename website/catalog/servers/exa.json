@@ -35,8 +35,7 @@
         "developers"
       ],
       "categories": [
-        "search",
-        "research"
+        "search-news"
       ],
       "samplePrompt": "Using Exa, find recent reports on cash transfer programmes in East Africa.",
       "dataRetention": "retains",

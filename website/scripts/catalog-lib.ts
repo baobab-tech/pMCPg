@@ -4,7 +4,8 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import type { z } from "zod";
-import { CATALOG_FORMAT, CatalogFile, Entry, Preset } from "../../src/catalog/schema.ts";
+import { CATEGORIES, isCategory } from "../../src/catalog/categories.ts";
+import { CATALOG_FORMAT, CatalogFile, curation, Entry, Preset } from "../../src/catalog/schema.ts";
 
 export const WEBSITE_DIR = join(import.meta.dirname, "..");
 export const SOURCES_DIR = join(WEBSITE_DIR, "catalog");
@@ -82,6 +83,12 @@ export function readSources(root = SOURCES_DIR): Sources {
   const problems: string[] = [];
   const servers = readDir(join(root, "servers"), Entry, problems);
   const presets = readDir(join(root, "presets"), Preset, problems);
+  for (const { file, data } of servers) {
+    const cats = curation(data).categories;
+    if (!cats.length) problems.push(`servers/${file}: categories is empty; use one or more of ${Object.keys(CATEGORIES).join(", ")}`);
+    for (const c of cats)
+      if (!isCategory(c)) problems.push(`servers/${file}: unknown category "${c}"; use one of ${Object.keys(CATEGORIES).join(", ")}`);
+  }
   for (const p of presets)
     if (p.file !== `${p.data.id}.json`) problems.push(`presets/${p.file}: file name must be ${p.data.id}.json`);
   if (problems.length) throw new SourceError(problems);

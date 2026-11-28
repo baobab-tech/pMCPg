@@ -32,7 +32,7 @@
         "social-impact"
       ],
       "categories": [
-        "files"
+        "files-docs"
       ],
       "samplePrompt": "Using Box, find last quarter's board report.",
       "dataRetention": "unknown",

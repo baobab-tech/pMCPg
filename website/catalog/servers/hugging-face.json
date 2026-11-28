@@ -35,8 +35,8 @@
         "social-impact"
       ],
       "categories": [
-        "ai-models",
-        "research"
+        "developer-hosting",
+        "open-data-research"
       ],
       "samplePrompt": "Using Hugging Face, find three small open models for translating French to English.",
       "dataRetention": "unknown",

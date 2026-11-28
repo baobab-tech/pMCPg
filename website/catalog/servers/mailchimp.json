@@ -1,0 +1,59 @@
+{
+  "name": "com.mailchimp/mcp",
+  "title": "Mailchimp",
+  "description": "Reads Mailchimp audiences, contacts, campaigns and reports, and can create or change them. Holds donor and supporter email lists.",
+  "version": "1.0.0",
+  "websiteUrl": "https://mailchimp.com/developer/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.mailchimp.com/mcp",
+      "headers": []
+    }
+  ],
+  "_meta": {
+    "io.pmcpg/curation": {
+      "tier": "community",
+      "reviewedAt": "2026-11-28",
+      "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+      "source": "https://mcp.mailchimp.com/.well-known/oauth-protected-resource/mcp",
+      "auth": {
+        "type": "oauth",
+        "registration": "dcr",
+        "credentials": []
+      },
+      "trust": [
+        "private-data",
+        "can-send"
+      ],
+      "privacy": "strict",
+      "approvalHints": [
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "Changes here can email your supporters or edit your lists."
+        },
+        {
+          "when": {
+            "annotation": "destructive"
+          },
+          "then": "ask",
+          "reason": "This tool can delete contacts or campaigns."
+        }
+      ],
+      "audience": [
+        "social-impact",
+        "general"
+      ],
+      "categories": [
+        "communications",
+        "fundraising-crm"
+      ],
+      "samplePrompt": "Using Mailchimp, summarise open and click rates for my last 5 campaigns.",
+      "dataRetention": "unknown",
+      "regions": []
+    }
+  }
+}
