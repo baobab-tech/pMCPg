@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { api, errorMessage } from "@/lib/api";
+import { safeReturnTo } from "@/lib/return-to";
 
 function LoginForm() {
   const { setSession } = useSession();
@@ -33,7 +34,8 @@ function LoginForm() {
             setError(undefined);
             try {
               setSession(await api.login(password));
-              router.replace("/");
+              // Back to the page that asked for sign-in (a catalog link), same origin only.
+              router.replace(safeReturnTo(new URLSearchParams(window.location.search).get("next")));
             } catch (err) {
               setError(errorMessage(err));
             } finally {

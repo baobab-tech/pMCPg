@@ -3,6 +3,9 @@
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useState } from "react";
 import { api, type Session, setUnauthorizedHandler } from "@/lib/api";
+import { loginPath, safeReturnTo } from "@/lib/return-to";
+
+const currentPath = () => `${window.location.pathname}${window.location.search}`;
 
 interface SessionContextValue {
   session: Session;
@@ -34,17 +37,17 @@ export function SessionProvider({ children, mode }: { children: ReactNode; mode:
   }, []);
 
   useEffect(() => {
-    setUnauthorizedHandler(() => router.replace("/login/"));
+    setUnauthorizedHandler(() => router.replace(loginPath(currentPath())));
     void refresh();
   }, [refresh, router]);
 
   useEffect(() => {
     if (!session) return;
     if (mode === "app") {
-      if (!session.authenticated) router.replace(session.passwordSet ? "/login/" : "/setup/");
+      if (!session.authenticated) router.replace(session.passwordSet ? loginPath(currentPath()) : "/setup/");
       else if (!session.setupDone) router.replace("/setup/");
     } else if (mode === "login") {
-      if (session.authenticated) router.replace("/");
+      if (session.authenticated) router.replace(safeReturnTo(new URLSearchParams(window.location.search).get("next")));
       else if (!session.passwordSet) router.replace("/setup/");
     } else if (mode === "setup") {
       if (!session.authenticated && session.passwordSet) router.replace("/login/");
