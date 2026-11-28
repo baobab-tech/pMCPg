@@ -37,7 +37,13 @@
       "categories": [
         "websites"
       ],
-      "samplePrompt": "Using Webflow, list the CMS collections on my site."
+      "samplePrompt": "Using Webflow, list the CMS collections on my site.",
+      "dataRetention": "retains",
+      "retentionSource": "https://webflow.com/legal/dpa",
+      "regions": [
+        "us",
+        "eu"
+      ]
     }
   }
 }

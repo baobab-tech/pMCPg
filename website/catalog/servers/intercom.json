@@ -33,7 +33,14 @@
       "categories": [
         "crm"
       ],
-      "samplePrompt": "Using Intercom, summarize the open conversations from today."
+      "samplePrompt": "Using Intercom, summarize the open conversations from today.",
+      "dataRetention": "limited",
+      "retentionSource": "https://www.intercom.com/legal/data-processing-agreement",
+      "regions": [
+        "us",
+        "eu",
+        "other"
+      ]
     }
   }
 }

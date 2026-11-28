@@ -36,7 +36,14 @@
       "categories": [
         "hosting"
       ],
-      "samplePrompt": "Using Netlify, list my sites and their last deploy."
+      "samplePrompt": "Using Netlify, list my sites and their last deploy.",
+      "dataRetention": "limited",
+      "retentionSource": "https://www.netlify.com/pdf/netlify-dpa.pdf",
+      "regions": [
+        "us",
+        "eu",
+        "other"
+      ]
     }
   }
 }

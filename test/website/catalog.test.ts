@@ -51,6 +51,14 @@ describe("catalog sources", () => {
     expect(errors).toEqual([]);
   });
 
+  test("known retention cites the operator's page; remote entries carry a regions list", () => {
+    for (const e of sources.servers) {
+      const c = curation(e);
+      if (c.dataRetention !== "unknown") expect(c.retentionSource).toStartWith("https://");
+      expect(Array.isArray(c.regions)).toBe(true);
+    }
+  });
+
   test("no source names Cursor", () => {
     expect(JSON.stringify(sources)).not.toMatch(/cursor/i);
   });

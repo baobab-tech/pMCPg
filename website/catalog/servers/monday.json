@@ -47,7 +47,13 @@
       "categories": [
         "project-management"
       ],
-      "samplePrompt": "Using monday.com, list the items assigned to me."
+      "samplePrompt": "Using monday.com, list the items assigned to me.",
+      "dataRetention": "unknown",
+      "regions": [
+        "us",
+        "eu",
+        "other"
+      ]
     }
   }
 }

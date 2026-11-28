@@ -37,7 +37,12 @@
       "categories": [
         "websites"
       ],
-      "samplePrompt": "Using Wix, list my sites."
+      "samplePrompt": "Using Wix, list my sites.",
+      "dataRetention": "unknown",
+      "regions": [
+        "us",
+        "eu"
+      ]
     }
   }
 }

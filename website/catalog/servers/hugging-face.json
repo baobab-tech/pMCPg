@@ -38,7 +38,11 @@
         "ai-models",
         "research"
       ],
-      "samplePrompt": "Using Hugging Face, find three small open models for translating French to English."
+      "samplePrompt": "Using Hugging Face, find three small open models for translating French to English.",
+      "dataRetention": "unknown",
+      "regions": [
+        "us"
+      ]
     }
   }
 }

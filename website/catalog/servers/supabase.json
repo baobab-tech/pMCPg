@@ -46,7 +46,14 @@
       "categories": [
         "databases"
       ],
-      "samplePrompt": "Using Supabase, list the tables in my project."
+      "samplePrompt": "Using Supabase, list the tables in my project.",
+      "dataRetention": "limited",
+      "retentionSource": "https://supabase.com/legal/dpa",
+      "regions": [
+        "us",
+        "eu",
+        "other"
+      ]
     }
   }
 }

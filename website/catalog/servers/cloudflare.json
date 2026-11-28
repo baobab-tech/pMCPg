@@ -46,7 +46,12 @@
         "hosting",
         "dev-tools"
       ],
-      "samplePrompt": "Using Cloudflare, list my Workers and when each was last deployed."
+      "samplePrompt": "Using Cloudflare, list my Workers and when each was last deployed.",
+      "dataRetention": "unknown",
+      "regions": [
+        "us",
+        "eu"
+      ]
     }
   }
 }

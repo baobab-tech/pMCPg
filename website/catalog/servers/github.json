@@ -46,7 +46,11 @@
       "categories": [
         "dev-tools"
       ],
-      "samplePrompt": "Using GitHub, list the open pull requests waiting for my review."
+      "samplePrompt": "Using GitHub, list the open pull requests waiting for my review.",
+      "dataRetention": "unknown",
+      "regions": [
+        "us"
+      ]
     }
   }
 }

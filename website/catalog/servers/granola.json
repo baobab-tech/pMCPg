@@ -33,7 +33,12 @@
       "categories": [
         "meetings"
       ],
-      "samplePrompt": "Using Granola, list the action items from my meetings this week."
+      "samplePrompt": "Using Granola, list the action items from my meetings this week.",
+      "dataRetention": "retains",
+      "retentionSource": "https://www.granola.ai/security",
+      "regions": [
+        "us"
+      ]
     }
   }
 }

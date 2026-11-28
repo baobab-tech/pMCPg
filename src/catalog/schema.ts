@@ -116,24 +116,45 @@ export const CatalogAuth = z
   .refine((a) => a.type === "oauth" || a.registration === undefined, "registration is for oauth only");
 export type CatalogAuth = z.infer<typeof CatalogAuth>;
 
+/**
+ * zdr: the operator states it keeps no request content or results. limited: a stated, bounded period.
+ * retains: kept until deleted, indefinitely, or used for training. unknown: the docs don't say.
+ */
+export const DataRetention = z.enum(["zdr", "limited", "retains", "unknown"]);
+export type DataRetention = z.infer<typeof DataRetention>;
+
+export const Region = z.enum(["us", "eu", "global", "other"]);
+export type Region = z.infer<typeof Region>;
+
 /** pMCPg's review of one entry. */
-export const Curation = z.strictObject({
-  tier: Tier,
-  reviewedAt: z.iso.date(),
-  reviewedBy: z.string().min(1).max(100),
-  /** Where the entry came from, e.g. its page in the official registry. */
-  source: HttpsUrl.optional(),
-  auth: CatalogAuth,
-  trust: z.array(TrustLevel).default([]),
-  privacy: PrivacyLevel.default("standard"),
-  /** Rules suggested for profiles that add this server, in config.yaml policy syntax. */
-  approvalHints: z.array(Rule).max(20).optional(),
-  audience: z.array(Slug).default([]),
-  categories: z.array(Slug).default([]),
-  samplePrompt: z.string().max(300).optional(),
-  /** catalogToolsHash() of the tool list seen at review (remote servers). */
-  toolsHash: Sha256.optional(),
-});
+export const Curation = z
+  .strictObject({
+    tier: Tier,
+    reviewedAt: z.iso.date(),
+    reviewedBy: z.string().min(1).max(100),
+    /** Where the entry came from, e.g. its page in the official registry. */
+    source: HttpsUrl.optional(),
+    auth: CatalogAuth,
+    trust: z.array(TrustLevel).default([]),
+    privacy: PrivacyLevel.default("standard"),
+    /** Rules suggested for profiles that add this server, in config.yaml policy syntax. */
+    approvalHints: z.array(Rule).max(20).optional(),
+    audience: z.array(Slug).default([]),
+    categories: z.array(Slug).default([]),
+    samplePrompt: z.string().max(300).optional(),
+    /** catalogToolsHash() of the tool list seen at review (remote servers). */
+    toolsHash: Sha256.optional(),
+    /** What the operator keeps of the data the server handles, per its own docs. */
+    dataRetention: DataRetention.default("unknown"),
+    /** The operator's page that states dataRetention. */
+    retentionSource: HttpsUrl.optional(),
+    /** Where the operator hosts the data, per its own docs. Empty: unknown. Packages run on the user's computer. */
+    regions: z.array(Region).max(4).default([]),
+  })
+  .refine((c) => c.dataRetention === "unknown" || c.retentionSource !== undefined, {
+    message: "a known dataRetention needs retentionSource",
+    path: ["retentionSource"],
+  });
 export type Curation = z.infer<typeof Curation>;
 
 export const Icon = z.strictObject({

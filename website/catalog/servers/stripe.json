@@ -45,7 +45,11 @@
       "categories": [
         "payments"
       ],
-      "samplePrompt": "Using Stripe, list this month's failed payments."
+      "samplePrompt": "Using Stripe, list this month's failed payments.",
+      "dataRetention": "unknown",
+      "regions": [
+        "us"
+      ]
     }
   }
 }

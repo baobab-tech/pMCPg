@@ -36,7 +36,12 @@
         "dev-tools",
         "docs"
       ],
-      "samplePrompt": "Using Cloudflare Docs, how do I bind a D1 database to a Worker?"
+      "samplePrompt": "Using Cloudflare Docs, how do I bind a D1 database to a Worker?",
+      "dataRetention": "unknown",
+      "regions": [
+        "us",
+        "eu"
+      ]
     }
   }
 }

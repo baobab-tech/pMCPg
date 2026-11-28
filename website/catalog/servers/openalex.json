@@ -38,7 +38,10 @@
         "research",
         "open-data"
       ],
-      "samplePrompt": "Using OpenAlex, find the most cited 2025 papers on community health workers."
+      "samplePrompt": "Using OpenAlex, find the most cited 2025 papers on community health workers.",
+      "dataRetention": "limited",
+      "retentionSource": "https://openalex.org/OpenAlex_privacy_policy.pdf",
+      "regions": []
     }
   }
 }

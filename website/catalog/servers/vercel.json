@@ -38,7 +38,11 @@
         "hosting",
         "dev-tools"
       ],
-      "samplePrompt": "Using Vercel, show my latest failed deployment and its build log."
+      "samplePrompt": "Using Vercel, show my latest failed deployment and its build log.",
+      "dataRetention": "unknown",
+      "regions": [
+        "us"
+      ]
     }
   }
 }

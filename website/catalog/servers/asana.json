@@ -34,7 +34,14 @@
       "categories": [
         "project-management"
       ],
-      "samplePrompt": "Using Asana, list the tasks due this week."
+      "samplePrompt": "Using Asana, list the tasks due this week.",
+      "dataRetention": "retains",
+      "retentionSource": "https://asana.com/terms/data-processing",
+      "regions": [
+        "us",
+        "eu",
+        "other"
+      ]
     }
   }
 }

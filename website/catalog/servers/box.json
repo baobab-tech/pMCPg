@@ -34,7 +34,13 @@
       "categories": [
         "files"
       ],
-      "samplePrompt": "Using Box, find last quarter's board report."
+      "samplePrompt": "Using Box, find last quarter's board report.",
+      "dataRetention": "unknown",
+      "regions": [
+        "us",
+        "eu",
+        "other"
+      ]
     }
   }
 }

@@ -33,7 +33,13 @@
       "categories": [
         "docs"
       ],
-      "samplePrompt": "Using Notion, list the pages I edited this week."
+      "samplePrompt": "Using Notion, list the pages I edited this week.",
+      "dataRetention": "unknown",
+      "regions": [
+        "us",
+        "eu",
+        "other"
+      ]
     }
   }
 }

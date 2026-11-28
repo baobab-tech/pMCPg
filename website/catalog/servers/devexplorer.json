@@ -35,7 +35,9 @@
         "open-data",
         "research"
       ],
-      "samplePrompt": "Using DevExplorer, find UK-funded water and sanitation programmes in Kenya."
+      "samplePrompt": "Using DevExplorer, find UK-funded water and sanitation programmes in Kenya.",
+      "dataRetention": "unknown",
+      "regions": []
     }
   }
 }

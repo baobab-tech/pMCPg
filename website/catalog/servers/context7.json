@@ -36,7 +36,12 @@
         "dev-tools",
         "docs"
       ],
-      "samplePrompt": "Using Context7, show the current docs for Hono middleware."
+      "samplePrompt": "Using Context7, show the current docs for Hono middleware.",
+      "dataRetention": "unknown",
+      "regions": [
+        "us",
+        "eu"
+      ]
     }
   }
 }

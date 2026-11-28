@@ -38,7 +38,13 @@
         "search",
         "research"
       ],
-      "samplePrompt": "Using Exa, find recent reports on cash transfer programmes in East Africa."
+      "samplePrompt": "Using Exa, find recent reports on cash transfer programmes in East Africa.",
+      "dataRetention": "retains",
+      "retentionSource": "https://exa.ai/privacy-policy",
+      "regions": [
+        "us",
+        "eu"
+      ]
     }
   }
 }

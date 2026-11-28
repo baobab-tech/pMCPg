@@ -37,7 +37,13 @@
       "categories": [
         "automation"
       ],
-      "samplePrompt": "Using Make, list my active scenarios."
+      "samplePrompt": "Using Make, list my active scenarios.",
+      "dataRetention": "limited",
+      "retentionSource": "https://help.make.com/scenario-history",
+      "regions": [
+        "us",
+        "eu"
+      ]
     }
   }
 }

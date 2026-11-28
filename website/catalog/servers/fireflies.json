@@ -33,7 +33,12 @@
       "categories": [
         "meetings"
       ],
-      "samplePrompt": "Using Fireflies, summarize yesterday's team meeting."
+      "samplePrompt": "Using Fireflies, summarize yesterday's team meeting.",
+      "dataRetention": "unknown",
+      "regions": [
+        "us",
+        "eu"
+      ]
     }
   }
 }

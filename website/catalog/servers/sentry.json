@@ -36,7 +36,13 @@
       "categories": [
         "dev-tools"
       ],
-      "samplePrompt": "Using Sentry, show the top unresolved errors from the last 24 hours."
+      "samplePrompt": "Using Sentry, show the top unresolved errors from the last 24 hours.",
+      "dataRetention": "limited",
+      "retentionSource": "https://docs.sentry.io/security-legal-pii/security/data-retention-periods/",
+      "regions": [
+        "us",
+        "eu"
+      ]
     }
   }
 }

@@ -45,7 +45,11 @@
       "categories": [
         "payments"
       ],
-      "samplePrompt": "Using Square, list yesterday's orders."
+      "samplePrompt": "Using Square, list yesterday's orders.",
+      "dataRetention": "unknown",
+      "regions": [
+        "us"
+      ]
     }
   }
 }

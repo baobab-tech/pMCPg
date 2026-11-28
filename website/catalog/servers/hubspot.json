@@ -34,7 +34,13 @@
       "categories": [
         "crm"
       ],
-      "samplePrompt": "Using HubSpot, list the contacts added this week."
+      "samplePrompt": "Using HubSpot, list the contacts added this week.",
+      "dataRetention": "unknown",
+      "regions": [
+        "us",
+        "eu",
+        "other"
+      ]
     }
   }
 }

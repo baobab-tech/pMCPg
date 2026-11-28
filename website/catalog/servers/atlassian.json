@@ -38,7 +38,14 @@
         "project-management",
         "docs"
       ],
-      "samplePrompt": "Using Jira, list my open issues."
+      "samplePrompt": "Using Jira, list my open issues.",
+      "dataRetention": "unknown",
+      "regions": [
+        "global",
+        "us",
+        "eu",
+        "other"
+      ]
     }
   }
 }

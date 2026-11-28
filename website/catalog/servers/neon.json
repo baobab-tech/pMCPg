@@ -46,7 +46,13 @@
       "categories": [
         "databases"
       ],
-      "samplePrompt": "Using Neon, list my projects and their branches."
+      "samplePrompt": "Using Neon, list my projects and their branches.",
+      "dataRetention": "unknown",
+      "regions": [
+        "us",
+        "eu",
+        "other"
+      ]
     }
   }
 }

@@ -33,7 +33,9 @@
         "dev-tools",
         "research"
       ],
-      "samplePrompt": "Using DeepWiki, explain what the modelcontextprotocol/typescript-sdk repository does."
+      "samplePrompt": "Using DeepWiki, explain what the modelcontextprotocol/typescript-sdk repository does.",
+      "dataRetention": "unknown",
+      "regions": []
     }
   }
 }

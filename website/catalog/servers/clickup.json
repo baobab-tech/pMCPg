@@ -33,7 +33,14 @@
       "categories": [
         "project-management"
       ],
-      "samplePrompt": "Using ClickUp, list my tasks due this week."
+      "samplePrompt": "Using ClickUp, list my tasks due this week.",
+      "dataRetention": "retains",
+      "retentionSource": "https://clickup.com/terms/dpa",
+      "regions": [
+        "us",
+        "eu",
+        "other"
+      ]
     }
   }
 }

@@ -1,8 +1,8 @@
 {
   "format": 1,
-  "serial": 1,
-  "generatedAt": "2026-11-28T00:15:17.000Z",
-  "expires": "2027-02-26T00:15:17.000Z",
+  "serial": 3,
+  "generatedAt": "2026-11-28T17:10:37.000Z",
+  "expires": "2027-02-26T17:10:37.000Z",
   "servers": [
     {
       "name": "ai.devexplorer/devexplorer",
@@ -42,7 +42,9 @@
             "open-data",
             "research"
           ],
-          "samplePrompt": "Using DevExplorer, find UK-funded water and sanitation programmes in Kenya."
+          "samplePrompt": "Using DevExplorer, find UK-funded water and sanitation programmes in Kenya.",
+          "dataRetention": "unknown",
+          "regions": []
         }
       }
     },
@@ -87,7 +89,13 @@
             "search",
             "research"
           ],
-          "samplePrompt": "Using Exa, find recent reports on cash transfer programmes in East Africa."
+          "samplePrompt": "Using Exa, find recent reports on cash transfer programmes in East Africa.",
+          "dataRetention": "retains",
+          "retentionSource": "https://exa.ai/privacy-policy",
+          "regions": [
+            "us",
+            "eu"
+          ]
         }
       }
     },
@@ -127,7 +135,12 @@
           "categories": [
             "meetings"
           ],
-          "samplePrompt": "Using Fireflies, summarize yesterday's team meeting."
+          "samplePrompt": "Using Fireflies, summarize yesterday's team meeting.",
+          "dataRetention": "unknown",
+          "regions": [
+            "us",
+            "eu"
+          ]
         }
       }
     },
@@ -167,7 +180,12 @@
           "categories": [
             "meetings"
           ],
-          "samplePrompt": "Using Granola, list the action items from my meetings this week."
+          "samplePrompt": "Using Granola, list the action items from my meetings this week.",
+          "dataRetention": "retains",
+          "retentionSource": "https://www.granola.ai/security",
+          "regions": [
+            "us"
+          ]
         }
       }
     },
@@ -208,7 +226,12 @@
           "categories": [
             "project-management"
           ],
-          "samplePrompt": "Using Linear, show the issues assigned to me."
+          "samplePrompt": "Using Linear, show the issues assigned to me.",
+          "dataRetention": "unknown",
+          "regions": [
+            "us",
+            "eu"
+          ]
         }
       }
     },
@@ -253,7 +276,11 @@
             "ai-models",
             "research"
           ],
-          "samplePrompt": "Using Hugging Face, find three small open models for translating French to English."
+          "samplePrompt": "Using Hugging Face, find three small open models for translating French to English.",
+          "dataRetention": "unknown",
+          "regions": [
+            "us"
+          ]
         }
       }
     },
@@ -294,7 +321,13 @@
           "categories": [
             "databases"
           ],
-          "samplePrompt": "Using Airtable, summarize the records added to my tracker this month."
+          "samplePrompt": "Using Airtable, summarize the records added to my tracker this month.",
+          "dataRetention": "unknown",
+          "regions": [
+            "us",
+            "eu",
+            "other"
+          ]
         }
       }
     },
@@ -335,7 +368,14 @@
           "categories": [
             "project-management"
           ],
-          "samplePrompt": "Using Asana, list the tasks due this week."
+          "samplePrompt": "Using Asana, list the tasks due this week.",
+          "dataRetention": "retains",
+          "retentionSource": "https://asana.com/terms/data-processing",
+          "regions": [
+            "us",
+            "eu",
+            "other"
+          ]
         }
       }
     },
@@ -380,7 +420,14 @@
             "project-management",
             "docs"
           ],
-          "samplePrompt": "Using Jira, list my open issues."
+          "samplePrompt": "Using Jira, list my open issues.",
+          "dataRetention": "unknown",
+          "regions": [
+            "global",
+            "us",
+            "eu",
+            "other"
+          ]
         }
       }
     },
@@ -421,7 +468,13 @@
           "categories": [
             "files"
           ],
-          "samplePrompt": "Using Box, find last quarter's board report."
+          "samplePrompt": "Using Box, find last quarter's board report.",
+          "dataRetention": "unknown",
+          "regions": [
+            "us",
+            "eu",
+            "other"
+          ]
         }
       }
     },
@@ -461,7 +514,14 @@
           "categories": [
             "project-management"
           ],
-          "samplePrompt": "Using ClickUp, list my tasks due this week."
+          "samplePrompt": "Using ClickUp, list my tasks due this week.",
+          "dataRetention": "retains",
+          "retentionSource": "https://clickup.com/terms/dpa",
+          "regions": [
+            "us",
+            "eu",
+            "other"
+          ]
         }
       }
     },
@@ -514,7 +574,12 @@
             "hosting",
             "dev-tools"
           ],
-          "samplePrompt": "Using Cloudflare, list my Workers and when each was last deployed."
+          "samplePrompt": "Using Cloudflare, list my Workers and when each was last deployed.",
+          "dataRetention": "unknown",
+          "regions": [
+            "us",
+            "eu"
+          ]
         }
       }
     },
@@ -557,7 +622,12 @@
             "dev-tools",
             "docs"
           ],
-          "samplePrompt": "Using Cloudflare Docs, how do I bind a D1 database to a Worker?"
+          "samplePrompt": "Using Cloudflare Docs, how do I bind a D1 database to a Worker?",
+          "dataRetention": "unknown",
+          "regions": [
+            "us",
+            "eu"
+          ]
         }
       }
     },
@@ -597,7 +667,9 @@
             "dev-tools",
             "research"
           ],
-          "samplePrompt": "Using DeepWiki, explain what the modelcontextprotocol/typescript-sdk repository does."
+          "samplePrompt": "Using DeepWiki, explain what the modelcontextprotocol/typescript-sdk repository does.",
+          "dataRetention": "unknown",
+          "regions": []
         }
       }
     },
@@ -638,7 +710,13 @@
           "categories": [
             "crm"
           ],
-          "samplePrompt": "Using HubSpot, list the contacts added this week."
+          "samplePrompt": "Using HubSpot, list the contacts added this week.",
+          "dataRetention": "unknown",
+          "regions": [
+            "us",
+            "eu",
+            "other"
+          ]
         }
       }
     },
@@ -678,7 +756,14 @@
           "categories": [
             "crm"
           ],
-          "samplePrompt": "Using Intercom, summarize the open conversations from today."
+          "samplePrompt": "Using Intercom, summarize the open conversations from today.",
+          "dataRetention": "limited",
+          "retentionSource": "https://www.intercom.com/legal/data-processing-agreement",
+          "regions": [
+            "us",
+            "eu",
+            "other"
+          ]
         }
       }
     },
@@ -722,7 +807,13 @@
           "categories": [
             "automation"
           ],
-          "samplePrompt": "Using Make, list my active scenarios."
+          "samplePrompt": "Using Make, list my active scenarios.",
+          "dataRetention": "limited",
+          "retentionSource": "https://help.make.com/scenario-history",
+          "regions": [
+            "us",
+            "eu"
+          ]
         }
       }
     },
@@ -776,7 +867,13 @@
           "categories": [
             "project-management"
           ],
-          "samplePrompt": "Using monday.com, list the items assigned to me."
+          "samplePrompt": "Using monday.com, list the items assigned to me.",
+          "dataRetention": "unknown",
+          "regions": [
+            "us",
+            "eu",
+            "other"
+          ]
         }
       }
     },
@@ -829,7 +926,13 @@
           "categories": [
             "databases"
           ],
-          "samplePrompt": "Using Neon, list my projects and their branches."
+          "samplePrompt": "Using Neon, list my projects and their branches.",
+          "dataRetention": "unknown",
+          "regions": [
+            "us",
+            "eu",
+            "other"
+          ]
         }
       }
     },
@@ -872,7 +975,14 @@
           "categories": [
             "hosting"
           ],
-          "samplePrompt": "Using Netlify, list my sites and their last deploy."
+          "samplePrompt": "Using Netlify, list my sites and their last deploy.",
+          "dataRetention": "limited",
+          "retentionSource": "https://www.netlify.com/pdf/netlify-dpa.pdf",
+          "regions": [
+            "us",
+            "eu",
+            "other"
+          ]
         }
       }
     },
@@ -912,7 +1022,13 @@
           "categories": [
             "docs"
           ],
-          "samplePrompt": "Using Notion, list the pages I edited this week."
+          "samplePrompt": "Using Notion, list the pages I edited this week.",
+          "dataRetention": "unknown",
+          "regions": [
+            "us",
+            "eu",
+            "other"
+          ]
         }
       }
     },
@@ -953,7 +1069,14 @@
           "categories": [
             "communication"
           ],
-          "samplePrompt": "Using Slack, summarize what I missed in #general today."
+          "samplePrompt": "Using Slack, summarize what I missed in #general today.",
+          "dataRetention": "retains",
+          "retentionSource": "https://slack.com/help/articles/203457187-Customize-message-and-file-retention-policies",
+          "regions": [
+            "us",
+            "eu",
+            "other"
+          ]
         }
       }
     },
@@ -1005,7 +1128,11 @@
           "categories": [
             "payments"
           ],
-          "samplePrompt": "Using Square, list yesterday's orders."
+          "samplePrompt": "Using Square, list yesterday's orders.",
+          "dataRetention": "unknown",
+          "regions": [
+            "us"
+          ]
         }
       }
     },
@@ -1057,7 +1184,11 @@
           "categories": [
             "payments"
           ],
-          "samplePrompt": "Using Stripe, list this month's failed payments."
+          "samplePrompt": "Using Stripe, list this month's failed payments.",
+          "dataRetention": "unknown",
+          "regions": [
+            "us"
+          ]
         }
       }
     },
@@ -1110,7 +1241,14 @@
           "categories": [
             "databases"
           ],
-          "samplePrompt": "Using Supabase, list the tables in my project."
+          "samplePrompt": "Using Supabase, list the tables in my project.",
+          "dataRetention": "limited",
+          "retentionSource": "https://supabase.com/legal/dpa",
+          "regions": [
+            "us",
+            "eu",
+            "other"
+          ]
         }
       }
     },
@@ -1155,7 +1293,11 @@
             "hosting",
             "dev-tools"
           ],
-          "samplePrompt": "Using Vercel, show my latest failed deployment and its build log."
+          "samplePrompt": "Using Vercel, show my latest failed deployment and its build log.",
+          "dataRetention": "unknown",
+          "regions": [
+            "us"
+          ]
         }
       }
     },
@@ -1199,7 +1341,13 @@
           "categories": [
             "websites"
           ],
-          "samplePrompt": "Using Webflow, list the CMS collections on my site."
+          "samplePrompt": "Using Webflow, list the CMS collections on my site.",
+          "dataRetention": "retains",
+          "retentionSource": "https://webflow.com/legal/dpa",
+          "regions": [
+            "us",
+            "eu"
+          ]
         }
       }
     },
@@ -1243,7 +1391,12 @@
           "categories": [
             "websites"
           ],
-          "samplePrompt": "Using Wix, list my sites."
+          "samplePrompt": "Using Wix, list my sites.",
+          "dataRetention": "unknown",
+          "regions": [
+            "us",
+            "eu"
+          ]
         }
       }
     },
@@ -1287,7 +1440,12 @@
           "categories": [
             "automation"
           ],
-          "samplePrompt": "Using Zapier, what actions do I have set up?"
+          "samplePrompt": "Using Zapier, what actions do I have set up?",
+          "dataRetention": "retains",
+          "retentionSource": "https://zapier.com/legal/data-retention-deletion",
+          "regions": [
+            "us"
+          ]
         }
       }
     },
@@ -1330,7 +1488,13 @@
           "categories": [
             "dev-tools"
           ],
-          "samplePrompt": "Using Sentry, show the top unresolved errors from the last 24 hours."
+          "samplePrompt": "Using Sentry, show the top unresolved errors from the last 24 hours.",
+          "dataRetention": "limited",
+          "retentionSource": "https://docs.sentry.io/security-legal-pii/security/data-retention-periods/",
+          "regions": [
+            "us",
+            "eu"
+          ]
         }
       }
     },
@@ -1383,7 +1547,11 @@
           "categories": [
             "dev-tools"
           ],
-          "samplePrompt": "Using GitHub, list the open pull requests waiting for my review."
+          "samplePrompt": "Using GitHub, list the open pull requests waiting for my review.",
+          "dataRetention": "unknown",
+          "regions": [
+            "us"
+          ]
         }
       }
     },
@@ -1426,7 +1594,12 @@
             "dev-tools",
             "docs"
           ],
-          "samplePrompt": "Using Context7, show the current docs for Hono middleware."
+          "samplePrompt": "Using Context7, show the current docs for Hono middleware.",
+          "dataRetention": "unknown",
+          "regions": [
+            "us",
+            "eu"
+          ]
         }
       }
     },
@@ -1471,7 +1644,10 @@
             "research",
             "open-data"
           ],
-          "samplePrompt": "Using OpenAlex, find the most cited 2025 papers on community health workers."
+          "samplePrompt": "Using OpenAlex, find the most cited 2025 papers on community health workers.",
+          "dataRetention": "limited",
+          "retentionSource": "https://openalex.org/OpenAlex_privacy_policy.pdf",
+          "regions": []
         }
       }
     }

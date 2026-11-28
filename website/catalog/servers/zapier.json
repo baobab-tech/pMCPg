@@ -37,7 +37,12 @@
       "categories": [
         "automation"
       ],
-      "samplePrompt": "Using Zapier, what actions do I have set up?"
+      "samplePrompt": "Using Zapier, what actions do I have set up?",
+      "dataRetention": "retains",
+      "retentionSource": "https://zapier.com/legal/data-retention-deletion",
+      "regions": [
+        "us"
+      ]
     }
   }
 }

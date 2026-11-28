@@ -34,7 +34,14 @@
       "categories": [
         "communication"
       ],
-      "samplePrompt": "Using Slack, summarize what I missed in #general today."
+      "samplePrompt": "Using Slack, summarize what I missed in #general today.",
+      "dataRetention": "retains",
+      "retentionSource": "https://slack.com/help/articles/203457187-Customize-message-and-file-retention-policies",
+      "regions": [
+        "us",
+        "eu",
+        "other"
+      ]
     }
   }
 }
