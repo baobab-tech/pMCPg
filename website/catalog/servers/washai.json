@@ -1,0 +1,45 @@
+{
+  "name": "org.washai/washai",
+  "title": "WASH AI",
+  "description": "Searches and reads the WASH AI knowledge base, including your organisation's private documents, and answers questions with sources. Read-only.",
+  "version": "1.0.0",
+  "websiteUrl": "https://app.washai.org/mcp",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.washai.org/api/mcp",
+      "headers": []
+    }
+  ],
+  "_meta": {
+    "io.pmcpg/curation": {
+      "tier": "baobab-built",
+      "reviewedAt": "2026-11-28",
+      "reviewedBy": "baobab-tech (Baobab Tech repos + live 401/RFC 9728 check, 2026-11-28)",
+      "source": "https://app.washai.org/mcp",
+      "auth": {
+        "type": "oauth",
+        "registration": "dcr",
+        "credentials": []
+      },
+      "trust": [
+        "private-data",
+        "external-content"
+      ],
+      "privacy": "standard",
+      "audience": [
+        "social-impact"
+      ],
+      "categories": [
+        "research",
+        "docs"
+      ],
+      "samplePrompt": "Using WASH AI, what does our library say about chlorination dosing for household water treatment?",
+      "dataRetention": "retains",
+      "retentionSource": "https://washai.org/privacy#retention",
+      "regions": [
+        "eu"
+      ]
+    }
+  }
+}

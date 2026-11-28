@@ -103,6 +103,7 @@ const WORDS: Record<string, string> = {
   meetings: "Meetings",
   search: "Search",
   "ai-models": "AI models",
+  news: "News",
   websites: "Websites",
 };
 export const words = (slug: string) => WORDS[slug] ?? slug.replace(/-/g, " ");

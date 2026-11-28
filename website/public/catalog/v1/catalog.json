@@ -1,8 +1,8 @@
 {
   "format": 1,
-  "serial": 3,
-  "generatedAt": "2026-11-28T17:10:37.000Z",
-  "expires": "2027-02-26T17:10:37.000Z",
+  "serial": 4,
+  "generatedAt": "2026-11-28T17:19:01.000Z",
+  "expires": "2027-02-26T17:19:01.000Z",
   "servers": [
     {
       "name": "ai.devexplorer/devexplorer",
@@ -1648,6 +1648,95 @@
           "dataRetention": "limited",
           "retentionSource": "https://openalex.org/OpenAlex_privacy_policy.pdf",
           "regions": []
+        }
+      }
+    },
+    {
+      "name": "org.washai/pulse",
+      "title": "WASH AI Pulse",
+      "description": "Searches water, sanitation and hygiene (WASH) news, research from OpenAlex, ReliefWeb humanitarian updates and WASH jobs. Read-only; needs a free WASH AI account. 60 calls an hour.",
+      "version": "1.0.0",
+      "websiteUrl": "https://washai.org/pulse",
+      "packages": [],
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://washai.org/api/mcp",
+          "headers": []
+        }
+      ],
+      "_meta": {
+        "io.pmcpg/curation": {
+          "tier": "baobab-built",
+          "reviewedAt": "2026-11-28",
+          "reviewedBy": "baobab-tech (Baobab Tech repos + live 401/RFC 9728 check, 2026-11-28)",
+          "source": "https://washai.org/pulse",
+          "auth": {
+            "type": "oauth",
+            "registration": "dcr",
+            "credentials": []
+          },
+          "trust": [
+            "external-content"
+          ],
+          "privacy": "standard",
+          "audience": [
+            "social-impact"
+          ],
+          "categories": [
+            "research",
+            "open-data",
+            "news"
+          ],
+          "samplePrompt": "Using WASH AI Pulse, find this month's research on faecal sludge management in East Africa.",
+          "dataRetention": "unknown",
+          "regions": []
+        }
+      }
+    },
+    {
+      "name": "org.washai/washai",
+      "title": "WASH AI",
+      "description": "Searches and reads the WASH AI knowledge base, including your organisation's private documents, and answers questions with sources. Read-only.",
+      "version": "1.0.0",
+      "websiteUrl": "https://app.washai.org/mcp",
+      "packages": [],
+      "remotes": [
+        {
+          "type": "streamable-http",
+          "url": "https://app.washai.org/api/mcp",
+          "headers": []
+        }
+      ],
+      "_meta": {
+        "io.pmcpg/curation": {
+          "tier": "baobab-built",
+          "reviewedAt": "2026-11-28",
+          "reviewedBy": "baobab-tech (Baobab Tech repos + live 401/RFC 9728 check, 2026-11-28)",
+          "source": "https://app.washai.org/mcp",
+          "auth": {
+            "type": "oauth",
+            "registration": "dcr",
+            "credentials": []
+          },
+          "trust": [
+            "private-data",
+            "external-content"
+          ],
+          "privacy": "standard",
+          "audience": [
+            "social-impact"
+          ],
+          "categories": [
+            "research",
+            "docs"
+          ],
+          "samplePrompt": "Using WASH AI, what does our library say about chlorination dosing for household water treatment?",
+          "dataRetention": "retains",
+          "retentionSource": "https://washai.org/privacy#retention",
+          "regions": [
+            "eu"
+          ]
         }
       }
     }
