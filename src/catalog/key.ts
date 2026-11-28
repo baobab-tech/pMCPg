@@ -9,10 +9,10 @@ export const CATALOG_SIG_URL = `${CATALOG_URL}.sig`;
  * Ed25519 public keys (raw 32 bytes, base64) accepted for the catalog. Several during a rotation:
  * add the new key, ship a release, sign with the new key, then drop the old one.
  *
- * PLACEHOLDER: no private key exists for this one, so nothing verifies until it is replaced with the
- * output of `bun scripts/catalog-keygen.ts` (docs/catalog.md, "Signing").
+ * The private key lives in the maintainer's OS keychain (`bun scripts/catalog-keygen.ts`,
+ * docs/catalog.md, "Signing").
  */
-export const CATALOG_PUBLIC_KEYS: readonly string[] = ["8AcqYznsSJFfIdprDQiXXagQ1Qb+KA5mkr/at67hwRk="];
+export const CATALOG_PUBLIC_KEYS: readonly string[] = ["AjDHZgx4sqN/zNXZfWsh88NaxLS3mrVq4Vdw5WLNv1E="];
 
-/** True until the placeholder above is replaced. The UI can say "catalog not available yet". */
-export const CATALOG_KEY_IS_PLACEHOLDER = true;
+/** True while the key above is a placeholder. The UI can say "catalog not available yet". */
+export const CATALOG_KEY_IS_PLACEHOLDER = false;

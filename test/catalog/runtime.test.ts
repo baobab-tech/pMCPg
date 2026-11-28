@@ -1,5 +1,5 @@
-// GatewayHandle.catalog() and refreshCatalog() in a running gateway: no fetch with the placeholder key
-// or with catalog.enabled: false.
+// GatewayHandle.catalog() and refreshCatalog() in a running gateway: catalog() never fetches, and
+// nothing fetches with catalog.enabled: false.
 import { afterAll, beforeAll, describe, expect, spyOn, test } from "bun:test";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -22,10 +22,10 @@ afterAll(async () => {
 });
 
 describe("gateway catalog", () => {
-  test("catalog() reads only; refreshCatalog() makes no request with the placeholder key", async () => {
+  test("catalog() reads only: no request", async () => {
     const v = await gw.handle.catalog();
-    expect(v).toMatchObject({ serial: 0, entries: [], presets: [], fetchedAt: null, source: "snapshot" });
-    expect((await gw.handle.refreshCatalog()).error).toBe(CATALOG_NO_KEY);
+    expect(v.source).toBe("snapshot");
+    expect(v.error).not.toBe(CATALOG_NO_KEY);
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
