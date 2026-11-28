@@ -1038,7 +1038,7 @@ export function createUiApi(handle: GatewayHandle, opts: UiApiOptions): Hono {
   });
   app.on(["GET", "HEAD"], "*", async (c, next) => {
     if (c.req.path.startsWith(`${API_PREFIX}/`)) return next();
-    const res = assetResponse(await assetsReady, c.req.method, c.req.path);
+    const res = assetResponse(await assetsReady, c.req.method, c.req.path, new URL(c.req.url).search);
     if (!res) return next();
     let allowed = false;
     const blocked = await hostCheck(c, async () => {

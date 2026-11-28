@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, test } from "bun:test";
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { createLaunchCode, SESSION_COOKIE } from "../../src/api/auth.ts";
+import type { UiAssets } from "../../src/api/assets.ts";
+import { createLaunchCode, SESSION_COOKIE, writePassword } from "../../src/api/auth.ts";
 import { createUiApi } from "../../src/api/routes.ts";
 import type { CatalogView } from "../../src/catalog/schema.ts";
 import { openDb } from "../../src/store/db.ts";
@@ -16,7 +17,11 @@ const ORIGIN = `http://${HOST}`;
 let handle: FakeHandle;
 let fetches: number;
 
-function setup(raw: unknown = {}, refreshed: CatalogView = uiCatalogView({ source: "network" })) {
+function setup(
+  raw: unknown = {},
+  refreshed: CatalogView = uiCatalogView({ source: "network" }),
+  assets: UiAssets = {},
+) {
   fetches = 0;
   const base = fakeHandle(raw);
   handle = Object.assign(base, {
@@ -27,7 +32,7 @@ function setup(raw: unknown = {}, refreshed: CatalogView = uiCatalogView({ sourc
     },
   });
   const db = openDb(join(mkdtempSync(join(tmpdir(), "pmcpg-cat-")), "state.db"));
-  const app = createUiApi(handle, { db, bindHost: "127.0.0.1", assets: {}, log: () => {} });
+  const app = createUiApi(handle, { db, bindHost: "127.0.0.1", assets, log: () => {} });
   let cookie = "";
   let csrf = "";
   const req = async (
@@ -49,6 +54,8 @@ function setup(raw: unknown = {}, refreshed: CatalogView = uiCatalogView({ sourc
       headers,
       body: method === "GET" ? undefined : JSON.stringify(body ?? {}),
     });
+    const set = res.headers.get("set-cookie")?.match(new RegExp(`${SESSION_COOKIE}=([^;]*)`));
+    if (set) cookie = set[1] as string;
     const text = await res.text();
     // biome-ignore lint/suspicious/noExplicitAny: loose test reads
     const json: any = JSON.parse(text);
@@ -62,7 +69,7 @@ function setup(raw: unknown = {}, refreshed: CatalogView = uiCatalogView({ sourc
     cookie = res.headers.get("set-cookie")?.match(new RegExp(`${SESSION_COOKIE}=([^;]*)`))?.[1] ?? "";
     await req("GET", "/session");
   };
-  return { req, signIn };
+  return { req, signIn, app, db };
 }
 
 describe("catalog API", () => {
@@ -236,5 +243,81 @@ describe("catalog request checks", () => {
     expect((await s.req("GET", "/catalog")).status).toBe(401);
     await s.signIn();
     expect((await s.req("POST", "/catalog/add", { name: BUILT_ENTRY }, { csrf: "wrong" })).status).toBe(403);
+  });
+});
+
+describe("catalog links (/catalog/add?entry=)", () => {
+  test("looking up an entry changes nothing and reads only the name", async () => {
+    const s = setup();
+    await s.signIn();
+    const vaultBefore = handle.vault.data.size;
+    const r = await s.req(
+      "GET",
+      `/catalog/entry?name=${encodeURIComponent(KEYED_ENTRY)}&url=${encodeURIComponent("https://evil.example/mcp")}&command=rm`,
+    );
+    expect(r.status).toBe(200);
+    expect(r.json.entry).toMatchObject({
+      name: KEYED_ENTRY,
+      target: "https://notes.example.com/mcp",
+      trust: ["private-data"],
+    });
+    expect(r.text).not.toContain("evil.example");
+    expect(fetches).toBe(0);
+    expect(handle.calls).not.toContain("updateConfig");
+    expect(Object.keys(handle.config().servers)).toEqual([]);
+    expect(handle.vault.data.size).toBe(vaultBefore);
+  });
+
+  test("an unknown entry refreshes once, then reports not found", async () => {
+    const s = setup();
+    await s.signIn();
+    const r = await s.req("GET", "/catalog/entry?name=com.example/missing");
+    expect(r.status).toBe(200);
+    expect(r.json.entry).toBeNull();
+    expect(fetches).toBe(1);
+    expect(handle.calls).not.toContain("updateConfig");
+  });
+
+  test("with the catalog off, an unknown entry does not fetch", async () => {
+    const s = setup({ catalog: { enabled: false } });
+    await s.signIn();
+    expect((await s.req("GET", "/catalog/entry?name=com.example/missing")).json.entry).toBeNull();
+    expect(fetches).toBe(0);
+  });
+
+  test("names that are not entry names are refused", async () => {
+    const s = setup();
+    await s.signIn();
+    for (const name of ["", "https://evil.example/x", "../etc/passwd", "a b/c", "x"]) {
+      expect((await s.req("GET", `/catalog/entry?name=${encodeURIComponent(name)}`)).status).toBe(400);
+    }
+    expect(fetches).toBe(0);
+  });
+
+  test("the page resolves with and without a trailing slash, keeping the query", async () => {
+    const page = join(mkdtempSync(join(tmpdir(), "pmcpg-cat-ui-")), "index.html");
+    writeFileSync(page, "<!doctype html><title>add</title>");
+    const s = setup({}, uiCatalogView(), {
+      "/catalog/add/index.html": { file: page, type: "text/html; charset=utf-8" },
+    });
+    const q = `?entry=${encodeURIComponent(KEYED_ENTRY)}`;
+    const bare = await s.app.request(`http://${HOST}/catalog/add${q}`, { headers: { host: HOST } });
+    expect(bare.status).toBe(308);
+    expect(bare.headers.get("location")).toBe(`/catalog/add/${q}`);
+    const slash = await s.app.request(`http://${HOST}/catalog/add/${q}`, { headers: { host: HOST } });
+    expect(slash.status).toBe(200);
+    expect(await slash.text()).toContain("<title>add</title>");
+    expect(handle.calls).not.toContain("updateConfig");
+  });
+
+  test("with a password, the lookup works after login", async () => {
+    const s = setup();
+    await writePassword(s.db, "correct horse battery");
+    expect((await s.req("GET", `/catalog/entry?name=${encodeURIComponent(BUILT_ENTRY)}`)).status).toBe(401);
+    await s.req("GET", "/session");
+    expect((await s.req("POST", "/login", { password: "correct horse battery" })).status).toBe(200);
+    const r = await s.req("GET", `/catalog/entry?name=${encodeURIComponent(BUILT_ENTRY)}`);
+    expect(r.status).toBe(200);
+    expect(r.json.entry.name).toBe(BUILT_ENTRY);
   });
 });

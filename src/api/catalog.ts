@@ -3,7 +3,7 @@
 // GET never fetches; only POST /catalog/refresh contacts the catalog URL.
 import type { Hono } from "hono";
 import { z } from "zod";
-import { curation, type Entry } from "../catalog/schema.ts";
+import { curation, type Entry, EntryName } from "../catalog/schema.ts";
 import { entrySlug, entryToConfig } from "../catalog/to-config.ts";
 import {
   type AccountDef,
@@ -159,6 +159,30 @@ export function registerCatalogRoutes(api: Hono, handle: GatewayHandle, deps: Ca
   };
 
   api.get("/catalog", async (c) => c.json(await view(false)));
+
+  /**
+   * One entry by name, for links from pmcpg.io (/catalog/add?entry=<name>). Reads only `name`; changes nothing.
+   * A name missing from the saved copy triggers one refresh, since the user is browsing.
+   */
+  api.get("/catalog/entry", async (c) => {
+    const parsed = EntryName.safeParse(c.req.query("name") ?? "");
+    if (!parsed.success) deps.fail(400, "That is not a catalog server name.");
+    const name = parsed.data as string;
+    const cfg = handle.config();
+    let v = await handle.catalog();
+    let entry = v.entries.find((e) => e.name === name);
+    if (!entry && cfg.catalog.enabled) {
+      v = await handle.refreshCatalog();
+      entry = v.entries.find((e) => e.name === name);
+    }
+    return c.json({
+      name,
+      source: v.source,
+      fetchedAt: v.fetchedAt,
+      ...(v.error ? { error: v.error } : {}),
+      entry: entry ? entryView(cfg, entry) : null,
+    });
+  });
 
   api.post("/catalog/refresh", async (c) => {
     if (!handle.config().catalog.enabled)

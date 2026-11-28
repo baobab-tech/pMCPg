@@ -113,13 +113,19 @@ export function resolveAsset(assets: UiAssets, path: string): UiAsset | undefine
 }
 
 /** Response for a UI file, or undefined when the path is not one (so other routes can answer). */
-export function assetResponse(assets: UiAssets, method: string, path: string): Response | undefined {
+export function assetResponse(
+  assets: UiAssets,
+  method: string,
+  path: string,
+  /** Query string with its "?", kept on the trailing-slash redirect (catalog links carry ?entry=). */
+  search = "",
+): Response | undefined {
   if (method !== "GET" && method !== "HEAD") return undefined;
   const asset = resolveAsset(assets, path);
   if (!asset) return undefined;
   // Pages live under a trailing slash, as the export links them.
   if (asset.type.startsWith("text/html") && !path.endsWith("/") && !path.endsWith(".html"))
-    return new Response(null, { status: 308, headers: { location: `${path}/` } });
+    return new Response(null, { status: 308, headers: { location: `${path}/${search}` } });
   const headers: Record<string, string> = { ...SECURITY_HEADERS, "content-type": asset.type };
   if (asset.type.startsWith("text/html")) {
     headers["content-security-policy"] = csp(asset.scriptHashes);
