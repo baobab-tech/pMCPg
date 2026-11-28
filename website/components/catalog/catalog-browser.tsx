@@ -18,6 +18,7 @@ import {
   LockOpenIcon,
   LogInIcon,
   MapPinIcon,
+  PlusIcon,
   SearchIcon,
   ShieldCheckIcon,
   SlidersHorizontalIcon,
@@ -28,10 +29,14 @@ import { CopyLine } from "@/components/copy-line";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   APPROVALS_LABEL,
+  addInPmcpgUrl,
   addTarget,
   type CatalogEntry,
   type CatalogPreset,
   cur,
+  DEFAULT_PMCPG,
+  PMCPG_ADDRESS_KEY,
+  parsePmcpgAddress,
   TAG_DEFS,
   TAG_GROUPS,
   type Tag,
@@ -87,7 +92,20 @@ const TIER_FACE: Record<Tier, { icon: Icon; tone: Tone }> = {
  * A 26px icon square with a plain-words tooltip. Opens on hover, keyboard focus and tap; Escape or a tap
  * elsewhere closes it. The text is also the button's aria-label.
  */
-function IconTip({ face, tone, title }: { face: Icon | string; tone: Tone; title: string }) {
+function IconTip({
+  face,
+  tone,
+  title,
+  href,
+  className,
+}: {
+  face: Icon | string;
+  tone: Tone;
+  title: string;
+  /** Renders a link that opens in a new tab instead of a button. */
+  href?: string;
+  className?: string;
+}) {
   const [open, setOpen] = useState(false);
   const id = useId();
   const ref = useRef<HTMLSpanElement>(null);
@@ -110,27 +128,34 @@ function IconTip({ face, tone, title }: { face: Icon | string; tone: Tone; title
     else if (r.right > document.documentElement.clientWidth - margin) setShift(document.documentElement.clientWidth - margin - r.right);
   }, [open]);
   const Face = face;
+  const shared = {
+    "aria-label": title,
+    "aria-describedby": open ? id : undefined,
+    onMouseEnter: () => setOpen(true),
+    onMouseLeave: () => setOpen(false),
+    onFocus: () => setOpen(true),
+    onBlur: () => setOpen(false),
+    onKeyDown: (e: React.KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    },
+    className: cn(
+      "grid size-[26px] place-items-center rounded-md border text-[11px] font-semibold outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
+      TONE[tone],
+      className,
+    ),
+  };
+  const body = typeof Face === "string" ? Face : <Face className="size-3.5" aria-hidden />;
   return (
     <span ref={ref} className="relative inline-flex">
-      <button
-        type="button"
-        aria-label={title}
-        aria-describedby={open ? id : undefined}
-        onMouseEnter={() => setOpen(true)}
-        onMouseLeave={() => setOpen(false)}
-        onFocus={() => setOpen(true)}
-        onBlur={() => setOpen(false)}
-        onClick={() => setOpen((o) => !o)}
-        onKeyDown={(e) => {
-          if (e.key === "Escape") setOpen(false);
-        }}
-        className={cn(
-          "grid size-[26px] place-items-center rounded-md border text-[11px] font-semibold outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
-          TONE[tone],
-        )}
-      >
-        {typeof Face === "string" ? Face : <Face className="size-3.5" aria-hidden />}
-      </button>
+      {href ? (
+        <a href={href} target="_blank" rel="noreferrer noopener" {...shared}>
+          {body}
+        </a>
+      ) : (
+        <button type="button" onClick={() => setOpen((o) => !o)} {...shared}>
+          {body}
+        </button>
+      )}
       {open && (
         <span
           ref={tip}
@@ -186,6 +211,10 @@ const LEGEND: { title: string; rows: { face: Icon | string; tone: Tone; text: st
       text: TIER_TITLE[t],
     })),
   },
+  {
+    title: "Adding a server",
+    rows: [{ face: PlusIcon, tone: "accent", text: "Opens pMCPg on this computer to add the server. Not running? Start it first." }],
+  },
   ...TAG_GROUPS.map(({ group }) => ({
     title: GROUP_TITLE[group],
     rows: Object.entries(TAG_DEFS[group]).map(([v, d]) => ({
@@ -199,7 +228,59 @@ const LEGEND: { title: string; rows: { face: Icon | string; tone: Tone; text: st
 const popupClass =
   "z-50 rounded-xl border bg-popover p-4 text-sm text-popover-foreground shadow-lg outline-none transition-opacity data-[ending-style]:opacity-0 data-[starting-style]:opacity-0";
 
-function Legend() {
+function AddressSetting({ address, onSave }: { address: string; onSave: (a: string) => void }) {
+  const [draft, setDraft] = useState(address);
+  const [error, setError] = useState(false);
+  useEffect(() => setDraft(address), [address]);
+  const save = () => {
+    const ok = parsePmcpgAddress(draft);
+    setError(!ok);
+    if (ok) onSave(ok);
+  };
+  return (
+    <section className="mt-5 border-t pt-4">
+      <label htmlFor="pmcpg-address" className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+        Your pMCPg address
+      </label>
+      <p className="mt-1 text-xs text-muted-foreground">
+        The + button on each card opens this address. Change it only if you run pMCPg on another port. It is saved in
+        this browser.
+      </p>
+      <div className="mt-2 flex gap-2">
+        <input
+          id="pmcpg-address"
+          value={draft}
+          onChange={(e) => {
+            setDraft(e.target.value);
+            setError(false);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") save();
+          }}
+          spellCheck={false}
+          autoComplete="off"
+          aria-invalid={error}
+          aria-describedby={error ? "pmcpg-address-error" : undefined}
+          className="h-8 min-w-0 flex-1 rounded-md border bg-background px-2 font-mono text-xs outline-none focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/30"
+        />
+        <button
+          type="button"
+          onClick={save}
+          className="h-8 rounded-md border px-2.5 text-xs outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-brand/30"
+        >
+          Save
+        </button>
+      </div>
+      {error && (
+        <p id="pmcpg-address-error" className="mt-1 text-xs text-destructive">
+          Use an address on this computer with a port, like {DEFAULT_PMCPG}.
+        </p>
+      )}
+    </section>
+  );
+}
+
+function Legend({ address, onAddress }: { address: string; onAddress: (a: string) => void }) {
   return (
     <Popover.Root>
       <Popover.Trigger className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-sm text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-brand/30">
@@ -228,6 +309,7 @@ function Legend() {
                 </ul>
               </section>
             ))}
+            <AddressSetting address={address} onSave={onAddress} />
           </Popover.Popup>
         </Popover.Positioner>
       </Popover.Portal>
@@ -364,7 +446,7 @@ function MoreFilters({
 
 export const anchorOf = (name: string) => name.replace(/[^a-z0-9]+/gi, "-");
 
-function EntryCard({ e }: { e: CatalogEntry }) {
+function EntryCard({ e, address }: { e: CatalogEntry; address: string }) {
   const c = cur(e);
   const add = addTarget(e);
   return (
@@ -386,7 +468,16 @@ function EntryCard({ e }: { e: CatalogEntry }) {
           <span className="text-xs text-muted-foreground">
             {add.kind === "url" ? "Paste in pMCPg → Servers → Add a server" : "pMCPg → Add a server → On this computer"}
           </span>
-          <CopyLine text={add.text} />
+          <div className="flex items-center gap-2">
+            <CopyLine text={add.text} className="min-w-0 flex-1" />
+            <IconTip
+              face={PlusIcon}
+              tone="accent"
+              title="Add to pMCPg on this computer"
+              href={addInPmcpgUrl(address, e.name)}
+              className="size-11 rounded-xl [&_svg]:size-4"
+            />
+          </div>
         </div>
       )}
       <div className="flex flex-wrap items-center gap-1.5">
@@ -472,6 +563,25 @@ export function CatalogBrowser({ entries, presets }: { entries: CatalogEntry[]; 
   const [jump, setJump] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
+  // Read after mount: the static page renders the default link first.
+  const [address, setAddress] = useState(DEFAULT_PMCPG);
+  useEffect(() => {
+    try {
+      const saved = parsePmcpgAddress(localStorage.getItem(PMCPG_ADDRESS_KEY) ?? "");
+      if (saved) setAddress(saved);
+    } catch {
+      // Storage blocked: keep the default.
+    }
+  }, []);
+  const saveAddress = (a: string) => {
+    setAddress(a);
+    try {
+      if (a === DEFAULT_PMCPG) localStorage.removeItem(PMCPG_ADDRESS_KEY);
+      else localStorage.setItem(PMCPG_ADDRESS_KEY, a);
+    } catch {
+      // Storage blocked: the address lasts for this visit only.
+    }
+  };
   const byName = new Map(entries.map((e) => [e.name, e]));
   const sorted = [...entries].sort((a, b) => (a.title ?? a.name).localeCompare(b.title ?? b.name, "en"));
   const set = (k: keyof Filters, v: string) => setFilters((f) => ({ ...f, [k]: v }));
@@ -537,7 +647,7 @@ export function CatalogBrowser({ entries, presets }: { entries: CatalogEntry[]; 
               className="h-11 w-full rounded-lg border bg-background pr-3 pl-9 text-base outline-none placeholder:text-muted-foreground focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/30 sm:text-sm"
             />
           </div>
-          <Legend />
+          <Legend address={address} onAddress={saveAddress} />
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-1.5" role="group" aria-label="Filters">
           {QUICK.map((q) => (
@@ -551,7 +661,12 @@ export function CatalogBrowser({ entries, presets }: { entries: CatalogEntry[]; 
           ))}
           <MoreFilters entries={entries} filters={filters} set={set} />
         </div>
-        <p className="mt-4 flex items-center gap-3 text-sm text-muted-foreground" aria-live="polite">
+        <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground">
+          <PlusIcon className="size-3.5 text-brand" aria-hidden />
+          <span className="sr-only">The plus button</span>
+          opens pMCPg on this computer. Not running? Start it first.
+        </p>
+        <p className="mt-3 flex items-center gap-3 text-sm text-muted-foreground" aria-live="polite">
           <span>
             {shown.length} of {entries.length}
           </span>
@@ -563,7 +678,7 @@ export function CatalogBrowser({ entries, presets }: { entries: CatalogEntry[]; 
         </p>
         <ul id="catalog-results" className="mt-3 grid gap-3 md:grid-cols-2">
           {shown.map((e) => (
-            <EntryCard key={e.name} e={e} />
+            <EntryCard key={e.name} e={e} address={address} />
           ))}
         </ul>
         {!shown.length && <p className="mt-6 text-sm text-muted-foreground">No server matches. Try fewer filters.</p>}

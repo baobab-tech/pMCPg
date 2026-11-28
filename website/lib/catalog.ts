@@ -207,3 +207,25 @@ export const TIER_TITLE: Record<Tier, string> = {
   approved: "Approved: run by the vendor; we checked its address and sign-in on the vendor's own docs",
   community: "Community: we reviewed it; someone else runs it",
 };
+
+/** The local pMCPg web UI. The site only links to it; it never fetches it. */
+export const DEFAULT_PMCPG = "http://127.0.0.1:7431";
+export const PMCPG_ADDRESS_KEY = "pmcpg.address";
+const LOOPBACK = new Set(["127.0.0.1", "localhost", "[::1]"]);
+
+/** An http loopback origin with a port, such as http://127.0.0.1:7431; undefined for anything else. */
+export function parsePmcpgAddress(input: string): string | undefined {
+  let u: URL;
+  try {
+    u = new URL(input.trim());
+  } catch {
+    return undefined;
+  }
+  if (u.protocol !== "http:" || !LOOPBACK.has(u.hostname) || !u.port) return undefined;
+  if (u.username || u.password || u.search || u.hash || (u.pathname !== "/" && u.pathname !== "")) return undefined;
+  return u.origin;
+}
+
+/** The "Add to pMCPg" link. Carries the entry name only; pMCPg reads the rest from its own verified copy. */
+export const addInPmcpgUrl = (address: string, entryName: string) =>
+  `${parsePmcpgAddress(address) ?? DEFAULT_PMCPG}/catalog/add?entry=${encodeURIComponent(entryName)}`;
