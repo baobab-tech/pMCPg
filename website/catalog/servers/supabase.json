@@ -44,7 +44,7 @@
         "developers"
       ],
       "categories": [
-        "databases"
+        "developer-hosting"
       ],
       "samplePrompt": "Using Supabase, list the tables in my project.",
       "dataRetention": "limited",

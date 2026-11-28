@@ -59,8 +59,7 @@
         "general"
       ],
       "categories": [
-        "open-data",
-        "research"
+        "open-data-research"
       ],
       "samplePrompt": "Using Data Commons, compare under-5 mortality in Kenya, Uganda and Tanzania since 2010.",
       "dataRetention": "unknown",

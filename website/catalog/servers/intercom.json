@@ -31,7 +31,8 @@
         "general"
       ],
       "categories": [
-        "crm"
+        "communications",
+        "fundraising-crm"
       ],
       "samplePrompt": "Using Intercom, summarize the open conversations from today.",
       "dataRetention": "limited",

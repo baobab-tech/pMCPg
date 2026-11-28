@@ -32,7 +32,7 @@
         "social-impact"
       ],
       "categories": [
-        "crm"
+        "fundraising-crm"
       ],
       "samplePrompt": "Using HubSpot, list the contacts added this week.",
       "dataRetention": "unknown",

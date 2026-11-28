@@ -31,7 +31,7 @@
         "social-impact"
       ],
       "categories": [
-        "meetings"
+        "communications"
       ],
       "samplePrompt": "Using Granola, list the action items from my meetings this week.",
       "dataRetention": "retains",

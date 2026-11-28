@@ -30,9 +30,8 @@
         "social-impact"
       ],
       "categories": [
-        "research",
-        "open-data",
-        "news"
+        "open-data-research",
+        "search-news"
       ],
       "samplePrompt": "Using WASH AI Pulse, find this month's research on faecal sludge management in East Africa.",
       "dataRetention": "limited",

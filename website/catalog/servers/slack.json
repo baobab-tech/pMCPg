@@ -32,7 +32,7 @@
         "social-impact"
       ],
       "categories": [
-        "communication"
+        "communications"
       ],
       "samplePrompt": "Using Slack, summarize what I missed in #general today.",
       "dataRetention": "retains",

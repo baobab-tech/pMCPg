@@ -31,7 +31,7 @@
         "social-impact"
       ],
       "categories": [
-        "meetings"
+        "communications"
       ],
       "samplePrompt": "Using Fireflies, summarize yesterday's team meeting.",
       "dataRetention": "unknown",

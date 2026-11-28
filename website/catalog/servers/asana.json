@@ -32,7 +32,7 @@
         "social-impact"
       ],
       "categories": [
-        "project-management"
+        "projects-automation"
       ],
       "samplePrompt": "Using Asana, list the tasks due this week.",
       "dataRetention": "retains",

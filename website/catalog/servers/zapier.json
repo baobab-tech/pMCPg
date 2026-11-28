@@ -35,7 +35,7 @@
         "social-impact"
       ],
       "categories": [
-        "automation"
+        "projects-automation"
       ],
       "samplePrompt": "Using Zapier, what actions do I have set up?",
       "dataRetention": "retains",

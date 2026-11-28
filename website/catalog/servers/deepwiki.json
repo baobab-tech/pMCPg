@@ -30,8 +30,7 @@
         "developers"
       ],
       "categories": [
-        "dev-tools",
-        "research"
+        "developer-hosting"
       ],
       "samplePrompt": "Using DeepWiki, explain what the modelcontextprotocol/typescript-sdk repository does.",
       "dataRetention": "unknown",

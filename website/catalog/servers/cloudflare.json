@@ -43,8 +43,7 @@
         "developers"
       ],
       "categories": [
-        "hosting",
-        "dev-tools"
+        "developer-hosting"
       ],
       "samplePrompt": "Using Cloudflare, list my Workers and when each was last deployed.",
       "dataRetention": "unknown",

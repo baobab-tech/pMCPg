@@ -45,7 +45,7 @@
         "social-impact"
       ],
       "categories": [
-        "project-management"
+        "projects-automation"
       ],
       "samplePrompt": "Using monday.com, list the items assigned to me.",
       "dataRetention": "unknown",

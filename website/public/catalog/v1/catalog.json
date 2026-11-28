@@ -1,8 +1,8 @@
 {
   "format": 1,
-  "serial": 7,
-  "generatedAt": "2026-11-28T19:14:10.000Z",
-  "expires": "2027-02-26T19:14:10.000Z",
+  "serial": 8,
+  "generatedAt": "2026-11-28T19:18:16.000Z",
+  "expires": "2027-02-26T19:18:16.000Z",
   "servers": [
     {
       "name": "ai.devexplorer/devexplorer",
@@ -39,8 +39,7 @@
             "general"
           ],
           "categories": [
-            "open-data",
-            "research"
+            "open-data-research"
           ],
           "samplePrompt": "Using DevExplorer, find UK-funded water and sanitation programmes in Kenya.",
           "dataRetention": "unknown",
@@ -86,8 +85,7 @@
             "developers"
           ],
           "categories": [
-            "search",
-            "research"
+            "search-news"
           ],
           "samplePrompt": "Using Exa, find recent reports on cash transfer programmes in East Africa.",
           "dataRetention": "retains",
@@ -133,7 +131,7 @@
             "social-impact"
           ],
           "categories": [
-            "meetings"
+            "communications"
           ],
           "samplePrompt": "Using Fireflies, summarize yesterday's team meeting.",
           "dataRetention": "unknown",
@@ -178,7 +176,7 @@
             "social-impact"
           ],
           "categories": [
-            "meetings"
+            "communications"
           ],
           "samplePrompt": "Using Granola, list the action items from my meetings this week.",
           "dataRetention": "retains",
@@ -226,8 +224,7 @@
             "general"
           ],
           "categories": [
-            "search",
-            "research"
+            "search-news"
           ],
           "samplePrompt": "Using Jina, read this report URL and list its main recommendations.",
           "toolsHash": "225ded7fe36c8f2bf92aa1aa73fdb6f6baf23b4af1df7a83d1234e228f35f070",
@@ -270,8 +267,7 @@
             "general"
           ],
           "categories": [
-            "search",
-            "research"
+            "search-news"
           ],
           "samplePrompt": "Using Parallel, find foundations that funded girls' education programmes in Malawi in 2025.",
           "toolsHash": "92ebbed35dbdf60be20e41eabd3eaf8312c44ae0b6d901790c0e5405fbf803bc",
@@ -326,8 +322,8 @@
             "general"
           ],
           "categories": [
-            "research",
-            "search"
+            "search-news",
+            "open-data-research"
           ],
           "samplePrompt": "Using Parallel Task, research the 10 largest funders of WASH programmes in East Africa.",
           "dataRetention": "retains",
@@ -376,8 +372,7 @@
             "general"
           ],
           "categories": [
-            "search",
-            "research"
+            "search-news"
           ],
           "samplePrompt": "Using Perplexity, what changed in USAID funding rules for NGOs this year? Cite sources.",
           "dataRetention": "unknown",
@@ -421,7 +416,7 @@
             "developers"
           ],
           "categories": [
-            "project-management"
+            "projects-automation"
           ],
           "samplePrompt": "Using Linear, show the issues assigned to me.",
           "dataRetention": "unknown",
@@ -470,8 +465,8 @@
             "social-impact"
           ],
           "categories": [
-            "ai-models",
-            "research"
+            "developer-hosting",
+            "open-data-research"
           ],
           "samplePrompt": "Using Hugging Face, find three small open models for translating French to English.",
           "dataRetention": "unknown",
@@ -516,7 +511,7 @@
             "social-impact"
           ],
           "categories": [
-            "databases"
+            "projects-automation"
           ],
           "samplePrompt": "Using Airtable, summarize the records added to my tracker this month.",
           "dataRetention": "unknown",
@@ -613,7 +608,7 @@
             "social-impact"
           ],
           "categories": [
-            "project-management"
+            "projects-automation"
           ],
           "samplePrompt": "Using Asana, list the tasks due this week.",
           "dataRetention": "retains",
@@ -664,8 +659,8 @@
             "developers"
           ],
           "categories": [
-            "project-management",
-            "docs"
+            "projects-automation",
+            "files-docs"
           ],
           "samplePrompt": "Using Jira, list my open issues.",
           "dataRetention": "unknown",
@@ -713,7 +708,7 @@
             "social-impact"
           ],
           "categories": [
-            "files"
+            "files-docs"
           ],
           "samplePrompt": "Using Box, find last quarter's board report.",
           "dataRetention": "unknown",
@@ -760,8 +755,7 @@
             "general"
           ],
           "categories": [
-            "design",
-            "communication"
+            "communications"
           ],
           "samplePrompt": "Using Canva, make three Instagram post drafts announcing our volunteer day.",
           "dataRetention": "unknown",
@@ -803,7 +797,7 @@
             "social-impact"
           ],
           "categories": [
-            "project-management"
+            "projects-automation"
           ],
           "samplePrompt": "Using ClickUp, list my tasks due this week.",
           "dataRetention": "retains",
@@ -862,8 +856,7 @@
             "developers"
           ],
           "categories": [
-            "hosting",
-            "dev-tools"
+            "developer-hosting"
           ],
           "samplePrompt": "Using Cloudflare, list my Workers and when each was last deployed.",
           "dataRetention": "unknown",
@@ -910,8 +903,7 @@
             "developers"
           ],
           "categories": [
-            "dev-tools",
-            "docs"
+            "developer-hosting"
           ],
           "samplePrompt": "Using Cloudflare Docs, how do I bind a D1 database to a Worker?",
           "dataRetention": "unknown",
@@ -955,8 +947,7 @@
             "developers"
           ],
           "categories": [
-            "dev-tools",
-            "research"
+            "developer-hosting"
           ],
           "samplePrompt": "Using DeepWiki, explain what the modelcontextprotocol/typescript-sdk repository does.",
           "dataRetention": "unknown",
@@ -1016,7 +1007,7 @@
             "general"
           ],
           "categories": [
-            "files"
+            "files-docs"
           ],
           "samplePrompt": "Using Dropbox, find the latest version of our annual report and summarise it.",
           "dataRetention": "retains",
@@ -1178,7 +1169,7 @@
             "social-impact"
           ],
           "categories": [
-            "crm"
+            "fundraising-crm"
           ],
           "samplePrompt": "Using HubSpot, list the contacts added this week.",
           "dataRetention": "unknown",
@@ -1224,7 +1215,8 @@
             "general"
           ],
           "categories": [
-            "crm"
+            "communications",
+            "fundraising-crm"
           ],
           "samplePrompt": "Using Intercom, summarize the open conversations from today.",
           "dataRetention": "limited",
@@ -1288,8 +1280,8 @@
             "general"
           ],
           "categories": [
-            "email-marketing",
-            "communication"
+            "communications",
+            "fundraising-crm"
           ],
           "samplePrompt": "Using Mailchimp, summarise open and click rates for my last 5 campaigns.",
           "dataRetention": "unknown",
@@ -1335,7 +1327,7 @@
             "social-impact"
           ],
           "categories": [
-            "automation"
+            "projects-automation"
           ],
           "samplePrompt": "Using Make, list my active scenarios.",
           "dataRetention": "limited",
@@ -1395,7 +1387,7 @@
             "social-impact"
           ],
           "categories": [
-            "project-management"
+            "projects-automation"
           ],
           "samplePrompt": "Using monday.com, list the items assigned to me.",
           "dataRetention": "unknown",
@@ -1454,7 +1446,7 @@
             "developers"
           ],
           "categories": [
-            "databases"
+            "developer-hosting"
           ],
           "samplePrompt": "Using Neon, list my projects and their branches.",
           "dataRetention": "unknown",
@@ -1503,7 +1495,7 @@
             "developers"
           ],
           "categories": [
-            "hosting"
+            "developer-hosting"
           ],
           "samplePrompt": "Using Netlify, list my sites and their last deploy.",
           "dataRetention": "limited",
@@ -1550,7 +1542,7 @@
             "social-impact"
           ],
           "categories": [
-            "docs"
+            "files-docs"
           ],
           "samplePrompt": "Using Notion, list the pages I edited this week.",
           "dataRetention": "unknown",
@@ -1597,7 +1589,7 @@
             "social-impact"
           ],
           "categories": [
-            "communication"
+            "communications"
           ],
           "samplePrompt": "Using Slack, summarize what I missed in #general today.",
           "dataRetention": "retains",
@@ -1656,7 +1648,7 @@
             "general"
           ],
           "categories": [
-            "payments"
+            "fundraising-crm"
           ],
           "samplePrompt": "Using Square, list yesterday's orders.",
           "dataRetention": "unknown",
@@ -1712,7 +1704,7 @@
             "general"
           ],
           "categories": [
-            "payments"
+            "fundraising-crm"
           ],
           "samplePrompt": "Using Stripe, list this month's failed payments.",
           "dataRetention": "unknown",
@@ -1769,7 +1761,7 @@
             "developers"
           ],
           "categories": [
-            "databases"
+            "developer-hosting"
           ],
           "samplePrompt": "Using Supabase, list the tables in my project.",
           "dataRetention": "limited",
@@ -1826,8 +1818,7 @@
             "general"
           ],
           "categories": [
-            "surveys",
-            "data-collection"
+            "surveys-data"
           ],
           "samplePrompt": "Using SurveyMonkey, summarise the open-ended answers in my latest feedback survey.",
           "dataRetention": "unknown",
@@ -1873,8 +1864,7 @@
             "general"
           ],
           "categories": [
-            "search",
-            "research"
+            "search-news"
           ],
           "samplePrompt": "Using Tavily, summarise this week's news on cholera outbreaks in Southern Africa.",
           "dataRetention": "retains",
@@ -1923,8 +1913,7 @@
             "developers"
           ],
           "categories": [
-            "hosting",
-            "dev-tools"
+            "developer-hosting"
           ],
           "samplePrompt": "Using Vercel, show my latest failed deployment and its build log.",
           "dataRetention": "unknown",
@@ -1972,7 +1961,7 @@
             "social-impact"
           ],
           "categories": [
-            "websites"
+            "communications"
           ],
           "samplePrompt": "Using Webflow, list the CMS collections on my site.",
           "dataRetention": "retains",
@@ -2022,7 +2011,7 @@
             "social-impact"
           ],
           "categories": [
-            "websites"
+            "communications"
           ],
           "samplePrompt": "Using Wix, list my sites.",
           "dataRetention": "unknown",
@@ -2071,7 +2060,7 @@
             "social-impact"
           ],
           "categories": [
-            "automation"
+            "projects-automation"
           ],
           "samplePrompt": "Using Zapier, what actions do I have set up?",
           "dataRetention": "retains",
@@ -2137,8 +2126,7 @@
             "general"
           ],
           "categories": [
-            "search",
-            "research"
+            "search-news"
           ],
           "samplePrompt": "Using Firecrawl, collect the open calls for proposals listed on this funder's website.",
           "dataRetention": "unknown",
@@ -2208,8 +2196,7 @@
             "general"
           ],
           "categories": [
-            "search",
-            "news"
+            "search-news"
           ],
           "samplePrompt": "Using Brave Search, find news from the last 7 days about floods in Bangladesh.",
           "dataRetention": "unknown",
@@ -2279,8 +2266,7 @@
             "general"
           ],
           "categories": [
-            "open-data",
-            "research"
+            "open-data-research"
           ],
           "samplePrompt": "Using Data Commons, compare under-5 mortality in Kenya, Uganda and Tanzania since 2010.",
           "dataRetention": "unknown",
@@ -2325,7 +2311,7 @@
             "developers"
           ],
           "categories": [
-            "dev-tools"
+            "developer-hosting"
           ],
           "samplePrompt": "Using Sentry, show the top unresolved errors from the last 24 hours.",
           "dataRetention": "limited",
@@ -2384,7 +2370,7 @@
             "developers"
           ],
           "categories": [
-            "dev-tools"
+            "developer-hosting"
           ],
           "samplePrompt": "Using GitHub, list the open pull requests waiting for my review.",
           "dataRetention": "unknown",
@@ -2507,7 +2493,7 @@
           ],
           "categories": [
             "maps",
-            "open-data"
+            "open-data-research"
           ],
           "samplePrompt": "Using Planet, find cloud-free imagery of Cox's Bazar from the last 30 days.",
           "dataRetention": "unknown",
@@ -2551,8 +2537,7 @@
             "developers"
           ],
           "categories": [
-            "dev-tools",
-            "docs"
+            "developer-hosting"
           ],
           "samplePrompt": "Using Context7, show the current docs for Hono middleware.",
           "dataRetention": "unknown",
@@ -2600,8 +2585,7 @@
             "general"
           ],
           "categories": [
-            "surveys",
-            "data-collection"
+            "surveys-data"
           ],
           "samplePrompt": "Using SurveyCTO, add a consent question and skip logic to this household survey form.",
           "toolsHash": "94a9457aaff92ec92d093b47dc2c91e9aef5de69d98c3e98f50241e0faade453",
@@ -2649,8 +2633,7 @@
             "general"
           ],
           "categories": [
-            "research",
-            "open-data"
+            "open-data-research"
           ],
           "samplePrompt": "Using OpenAlex, find the most cited 2025 papers on community health workers.",
           "dataRetention": "limited",
@@ -2692,9 +2675,8 @@
             "social-impact"
           ],
           "categories": [
-            "research",
-            "open-data",
-            "news"
+            "open-data-research",
+            "search-news"
           ],
           "samplePrompt": "Using WASH AI Pulse, find this month's research on faecal sludge management in East Africa.",
           "dataRetention": "limited",
@@ -2740,8 +2722,7 @@
             "social-impact"
           ],
           "categories": [
-            "research",
-            "docs"
+            "open-data-research"
           ],
           "samplePrompt": "Using WASH AI, what does our library say about chlorination dosing for household water treatment?",
           "dataRetention": "retains",

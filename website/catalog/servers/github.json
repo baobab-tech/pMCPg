@@ -44,7 +44,7 @@
         "developers"
       ],
       "categories": [
-        "dev-tools"
+        "developer-hosting"
       ],
       "samplePrompt": "Using GitHub, list the open pull requests waiting for my review.",
       "dataRetention": "unknown",

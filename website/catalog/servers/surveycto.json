@@ -34,8 +34,7 @@
         "external-content"
       ],
       "categories": [
-        "surveys",
-        "data-collection"
+        "surveys-data"
       ],
       "samplePrompt": "Using SurveyCTO, add a consent question and skip logic to this household survey form.",
       "toolsHash": "94a9457aaff92ec92d093b47dc2c91e9aef5de69d98c3e98f50241e0faade453",

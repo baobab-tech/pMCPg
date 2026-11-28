@@ -56,8 +56,7 @@
         "external-content"
       ],
       "categories": [
-        "search",
-        "news"
+        "search-news"
       ],
       "samplePrompt": "Using Brave Search, find news from the last 7 days about floods in Bangladesh.",
       "dataRetention": "unknown",

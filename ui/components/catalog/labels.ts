@@ -1,4 +1,7 @@
 import type { CatalogEntry, CatalogResponse, CatalogTier, TrustLabel } from "@/lib/api";
+import { CATEGORY_LABEL } from "./categories";
+
+export { CATEGORY_LABEL };
 
 // Plain words for catalog fields. Trust labels are the catalog's suggestion; the user confirms them.
 
@@ -49,6 +52,8 @@ export const SOURCE_LABEL: Record<CatalogResponse["source"], string> = {
   cache: "Saved copy",
   snapshot: "Copy built into pMCPg",
 };
+
+export const categoryLabel = (s: string) => CATEGORY_LABEL[s] ?? slugTitle(s);
 
 /** "audience-slug" → "Audience slug". */
 export const slugTitle = (s: string) => {

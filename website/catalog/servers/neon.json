@@ -44,7 +44,7 @@
         "developers"
       ],
       "categories": [
-        "databases"
+        "developer-hosting"
       ],
       "samplePrompt": "Using Neon, list my projects and their branches.",
       "dataRetention": "unknown",

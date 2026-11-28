@@ -41,8 +41,7 @@
         "general"
       ],
       "categories": [
-        "surveys",
-        "data-collection"
+        "surveys-data"
       ],
       "samplePrompt": "Using SurveyMonkey, summarise the open-ended answers in my latest feedback survey.",
       "dataRetention": "unknown",

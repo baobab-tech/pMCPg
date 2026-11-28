@@ -31,8 +31,7 @@
         "social-impact"
       ],
       "categories": [
-        "research",
-        "docs"
+        "open-data-research"
       ],
       "samplePrompt": "Using WASH AI, what does our library say about chlorination dosing for household water treatment?",
       "dataRetention": "retains",

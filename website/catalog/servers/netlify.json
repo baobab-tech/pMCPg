@@ -34,7 +34,7 @@
         "developers"
       ],
       "categories": [
-        "hosting"
+        "developer-hosting"
       ],
       "samplePrompt": "Using Netlify, list my sites and their last deploy.",
       "dataRetention": "limited",

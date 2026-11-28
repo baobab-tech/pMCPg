@@ -34,8 +34,7 @@
         "external-content"
       ],
       "categories": [
-        "search",
-        "research"
+        "search-news"
       ],
       "samplePrompt": "Using Jina, read this report URL and list its main recommendations.",
       "toolsHash": "225ded7fe36c8f2bf92aa1aa73fdb6f6baf23b4af1df7a83d1234e228f35f070",

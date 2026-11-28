@@ -35,8 +35,8 @@
         "developers"
       ],
       "categories": [
-        "project-management",
-        "docs"
+        "projects-automation",
+        "files-docs"
       ],
       "samplePrompt": "Using Jira, list my open issues.",
       "dataRetention": "unknown",

@@ -49,7 +49,7 @@
         "general"
       ],
       "categories": [
-        "files"
+        "files-docs"
       ],
       "samplePrompt": "Using Dropbox, find the latest version of our annual report and summarise it.",
       "dataRetention": "retains",

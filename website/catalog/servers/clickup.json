@@ -31,7 +31,7 @@
         "social-impact"
       ],
       "categories": [
-        "project-management"
+        "projects-automation"
       ],
       "samplePrompt": "Using ClickUp, list my tasks due this week.",
       "dataRetention": "retains",

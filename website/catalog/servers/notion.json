@@ -31,7 +31,7 @@
         "social-impact"
       ],
       "categories": [
-        "docs"
+        "files-docs"
       ],
       "samplePrompt": "Using Notion, list the pages I edited this week.",
       "dataRetention": "unknown",

@@ -48,8 +48,8 @@
         "general"
       ],
       "categories": [
-        "email-marketing",
-        "communication"
+        "communications",
+        "fundraising-crm"
       ],
       "samplePrompt": "Using Mailchimp, summarise open and click rates for my last 5 campaigns.",
       "dataRetention": "unknown",

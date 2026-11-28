@@ -43,7 +43,7 @@
         "general"
       ],
       "categories": [
-        "payments"
+        "fundraising-crm"
       ],
       "samplePrompt": "Using Stripe, list this month's failed payments.",
       "dataRetention": "unknown",
