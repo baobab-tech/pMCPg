@@ -114,6 +114,8 @@ export const Config = z.object({
   accounts: z.record(Slug, AccountDef).default({}),
   /** "all" is reserved: it always contains every account and is created implicitly. */
   profiles: z.record(Slug, ProfileDef).default({}),
+  /** Once a day, ask GitHub for the latest release number. No identifier is sent. */
+  updates: z.object({ check: z.boolean().default(true) }).default({ check: true }),
 });
 export type Config = z.infer<typeof Config>;
 

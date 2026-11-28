@@ -34,4 +34,4 @@ Copying `state.db` alone isn't enough: without the master key it can't be read. 
 
 ## Nothing leaves
 
-pMCPg connects only to the servers you add, their sign-in pages, and nothing else. No account with us, no tracking, no update checks.
+pMCPg connects only to the servers you add and their sign-in pages. Once a day it also asks GitHub for the latest version number, without saying who you are; turn that off in [Settings](/settings/). No account with us, no tracking.

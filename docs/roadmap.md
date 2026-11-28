@@ -13,7 +13,7 @@ Status words: **planned** (designed, will be built), **exploring** (plan drafted
 | 3 | **Cloud AI apps.** Use your gateway from ChatGPT, claude.ai and Gemini through an opt-in tunnel with OAuth | Planned | [plans/cloud-clients](plans/cloud-clients.md) |
 | 4 | **Private files.** Give the AI a file without uploading it; it reads a masked copy through pMCPg | Exploring | [plans/vault-drop](plans/vault-drop.md) |
 | 5 | **Menu bar app and signed installers.** Status, approvals and Pause in the menu bar; downloads that macOS and Windows trust. Signing needs certificates | Planned | [plans/onboarding-v2: Tray](plans/onboarding-v2.md#tray--menu-bar-not-built), [DESIGN: Distribution](design.md#distribution) |
-| 6 | **Update check.** A banner when a new version exists, with no tracking | Planned | [plans/update-check](plans/update-check.md) |
+| 6 | **Update check.** A banner when a new version exists, with no tracking | Started | [plans/update-check](plans/update-check.md) |
 | 7 | **Better masking.** Names and addresses caught by local PII models (light CPU or accelerated tier), and PII hidden in encoded text (PRV-5) | Exploring | [DESIGN: Privacy layer](design.md#privacy-layer) |
 | 8 | **Fewer approval prompts.** "Always allow this tool" on an approval | Idea | [policy](policy.md) |
 | 9 | **Organisations.** Run pMCPg on your own network or roll it out to your team's machines, with settings the org controls. Self-hosted only: we run no service and hold no data | Idea | [DESIGN: Distribution](design.md#distribution) |

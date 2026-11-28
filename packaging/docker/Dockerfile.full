@@ -20,7 +20,9 @@ COPY --chmod=0755 bin/${TARGETARCH}/pmcpg /usr/local/bin/pmcpg
 COPY --from=dirs --chown=node:node /out/data /data
 COPY --from=dirs --chown=node:node /out/cache /cache
 # npx and uvx downloads go to the /cache volume, so restarts do not refetch them.
+# The operator updates images; the gateway does not check for new versions.
 ENV PMCPG_HOME=/data \
+    PMCPG_NO_UPDATE_CHECK=1 \
     npm_config_cache=/cache/npm \
     npm_config_update_notifier=false \
     UV_CACHE_DIR=/cache/uv/cache \

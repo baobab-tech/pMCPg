@@ -15,7 +15,7 @@ const MEANS = [
     title: "Your connectors stay yours",
     body: "Your connector list and sign-ins live in your keychain, not in an AI vendor's account. Switch AI apps without setting everything up again.",
   },
-  { title: "We hold nothing", body: "No account, no telemetry, no update ping. Baobab Tech never sees your data, your keys or how you use it." },
+  { title: "We hold nothing", body: "No account, no telemetry. Baobab Tech never sees your data, your keys or how you use it." },
   { title: "You decide what the AI can do", body: "Rules, approvals and an activity log you keep. Masking for what connectors send to a cloud model." },
   { title: "Open source", body: "Apache 2.0. Read the code, audit it, fork it, run your own." },
   { title: "Small on purpose", body: "Few features, done well. One binary you can understand." },

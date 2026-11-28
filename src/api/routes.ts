@@ -5,6 +5,7 @@ import type { Database } from "bun:sqlite";
 import { type Context, Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { z } from "zod";
+import { VERSION } from "../cli/version.ts";
 import { checkGuardedUrl } from "../connectors/guarded-fetch.ts";
 import {
   type AccountDef,
@@ -24,6 +25,7 @@ import { rewriteAppTokens } from "../onboarding/clients.ts";
 import { defaultScanEnv } from "../onboarding/importers.ts";
 import { type ProbeResult, probeServer } from "../onboarding/probe.ts";
 import { PolicyPreset } from "../policy/schema.ts";
+import { LATEST_RELEASE_PAGE, type UpdateChecker } from "../updates/check.ts";
 import { vaultKeys } from "../vault/vault.ts";
 import { assetResponse, embeddedAssets, SECURITY_HEADERS, type UiAssets } from "./assets.ts";
 import {
@@ -54,6 +56,8 @@ export interface UiApiOptions {
   now?: () => number;
   /** Import/connect settings (tests pass a fake home). */
   onboarding?: OnboardingOptions;
+  /** Version and update check. Without it, /status reports the running version only. */
+  updates?: Pick<UpdateChecker, "info">;
   /** Finds a server's sign-in provider when a client secret is entered without one. Tests pass a fake. */
   probe?: (url: string, allowInsecure: boolean) => Promise<ProbeResult>;
 }
@@ -310,6 +314,13 @@ export function createUiApi(handle: GatewayHandle, opts: UiApiOptions): Hono {
     }));
     return c.json({
       url: handle.url,
+      update: opts.updates?.info() ?? {
+        current: VERSION,
+        latest: null,
+        available: false,
+        url: LATEST_RELEASE_PAGE,
+        enabled: false,
+      },
       servers: Object.keys(cfg.servers).length,
       accounts,
       profiles: profileIds(cfg).length,
@@ -907,6 +918,8 @@ export function createUiApi(handle: GatewayHandle, opts: UiApiOptions): Hono {
       keySource: handle.keySource,
       passwordSet: auth.hasPassword(),
       passwordRequired: auth.passwordRequired,
+      updateCheck: cfg.updates.check,
+      updateCheckEnv: process.env.PMCPG_NO_UPDATE_CHECK === "1",
     });
   });
 
@@ -917,6 +930,7 @@ export function createUiApi(handle: GatewayHandle, opts: UiApiOptions): Hono {
         host: z.string().min(1).max(255).optional(),
         port: z.number().int().min(1).max(65535).optional(),
         password: z.string().optional(),
+        updateCheck: z.boolean().optional(),
       }),
     );
     const cfg = handle.config();
@@ -929,8 +943,9 @@ export function createUiApi(handle: GatewayHandle, opts: UiApiOptions): Hono {
     await handle.updateConfig((d) => {
       if (b.host !== undefined) d.gateway.host = b.host;
       if (b.port !== undefined) d.gateway.port = b.port;
+      if (b.updateCheck !== undefined) d.updates.check = b.updateCheck;
     });
-    return c.json({ ok: true, restartNeeded: true });
+    return c.json({ ok: true, restartNeeded: b.host !== undefined || b.port !== undefined });
   });
 
   // ---- approvals, activity, quarantine (present once Phase 2 modules are wired) --------------------

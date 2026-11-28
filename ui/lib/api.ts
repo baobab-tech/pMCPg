@@ -20,8 +20,18 @@ export interface Session {
   csrf?: string;
 }
 
+export interface UpdateInfo {
+  current: string;
+  latest: string | null;
+  available: boolean;
+  url: string;
+  enabled: boolean;
+}
+
 export interface Status {
   url: string;
+  /** Running version and the daily update check. Missing on older gateways. */
+  update?: UpdateInfo;
   servers: number;
   accounts: { id: string; state: AccountState; tools: number }[];
   profiles: number;
@@ -95,6 +105,10 @@ export interface Settings {
   keySource: "keychain" | "env";
   passwordSet: boolean;
   passwordRequired: boolean;
+  /** Daily check for a new release (config.yaml `updates.check`). */
+  updateCheck?: boolean;
+  /** PMCPG_NO_UPDATE_CHECK=1 turns the check off whatever the setting says. */
+  updateCheckEnv?: boolean;
 }
 
 export interface ApprovalRequest {

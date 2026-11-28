@@ -45,7 +45,7 @@ Each feature branch touches only its own folder plus its tests in `test/<folder>
 - Secrets never go in `config.yaml`, logs, events, error messages or test snapshots.
 - Events carry names, counts and outcomes, never argument or result values. The one exception: `search` events carry the free-text query.
 - Bind to `127.0.0.1` by default. Check `Host` and `Origin` on every HTTP route.
-- No outbound network calls except to configured servers, their OAuth servers and the catalog.
+- No outbound network calls except to configured servers, their OAuth servers, the catalog and the daily update check (`src/updates/check.ts`, GitHub latest-release API, no identifier).
 - Spawn child processes with `shell: false`. Stdio servers get an explicit environment; the browser launcher and the `claude` CLI inherit the full one.
 
 ## Checks

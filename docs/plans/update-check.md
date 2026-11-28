@@ -1,6 +1,6 @@
 # Plan: update check
 
-Status: planned. Tracked in the [roadmap](../roadmap.md).
+Status: first part built in `src/updates/check.ts`: the daily check, the version in the web UI sidebar, a Settings switch, off in Docker. Not built: per-channel update steps, `pmcpg update check`, the line in `pmcpg version`. Tracked in the [roadmap](../roadmap.md).
 
 ## Goal
 

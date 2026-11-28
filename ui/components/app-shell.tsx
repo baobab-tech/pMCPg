@@ -2,6 +2,7 @@
 
 import {
   ActivityIcon,
+  ArrowUpCircleIcon,
   BoxesIcon,
   CableIcon,
   CircleHelpIcon,
@@ -82,6 +83,37 @@ function HelpButton() {
   );
 }
 
+/** Running version, linked to the release page; a highlighted link when a newer release exists. */
+function VersionTag() {
+  const { data: status } = useApi<Status>("/status", { pollMs: 15000 });
+  const u = status?.update;
+  if (!u) return null;
+  if (u.available)
+    return (
+      <a
+        href={u.url}
+        target="_blank"
+        rel="noreferrer"
+        title={`You have ${u.current}. Get ${u.latest}.`}
+        className="inline-flex items-center gap-1 rounded-full bg-brand px-2 py-0.5 text-xs font-medium whitespace-nowrap text-background hover:opacity-90"
+      >
+        <ArrowUpCircleIcon className="size-3.5" />
+        Get v{u.latest}
+      </a>
+    );
+  return (
+    <a
+      href={u.url}
+      target="_blank"
+      rel="noreferrer"
+      title={u.latest ? "You have the latest version" : "Latest release"}
+      className="rounded-full border px-2 py-0.5 font-mono text-xs whitespace-nowrap text-muted-foreground hover:border-brand hover:text-foreground"
+    >
+      v{u.current}
+    </a>
+  );
+}
+
 function Nav({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
   const current = pathname.endsWith("/") ? pathname : `${pathname}/`;
@@ -145,8 +177,9 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-svh">
       <aside className="sticky top-0 hidden h-svh w-60 shrink-0 flex-col border-r bg-sidebar p-3 md:flex">
-        <div className="px-2 py-2">
+        <div className="flex items-center justify-between gap-2 px-2 py-2">
           <Logo />
+          <VersionTag />
         </div>
         <div className="mt-4 flex-1">
           <Nav />
@@ -167,6 +200,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <header className="flex items-center justify-between border-b px-4 py-2 md:hidden">
           <Logo />
           <div className="flex items-center gap-1">
+            <VersionTag />
             <HelpButton />
             <ThemeToggle />
             <Button variant="ghost" size="icon" aria-label="Menu" onClick={() => setOpen((o) => !o)}>

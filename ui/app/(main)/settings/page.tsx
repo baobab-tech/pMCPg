@@ -11,7 +11,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
-import { api, errorMessage, type Settings } from "@/lib/api";
+import { Switch } from "@/components/ui/switch";
+import { api, errorMessage, type Settings, type Status } from "@/lib/api";
 import { useApi } from "@/lib/hooks";
 import { LearnMore } from "@/components/help/learn-more";
 import { PASSWORD_HINT, PASSWORD_LABEL, PasswordHelp } from "@/components/info-tip";
@@ -101,6 +102,61 @@ function PasswordCard({ settings, onChanged }: { settings: Settings; onChanged: 
   );
 }
 
+function UpdatesCard({ settings, onChanged }: { settings: Settings; onChanged: () => void }) {
+  const { data: status } = useApi<Status>("/status");
+  const u = status?.update;
+  const on = !!settings.updateCheck && !settings.updateCheckEnv;
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          Updates
+          {u && <Badge variant="outline" className="font-mono">v{u.current}</Badge>}
+        </CardTitle>
+        <CardDescription>
+          {u?.available ? (
+            <>
+              Version {u.latest} is available.{" "}
+              <a href={u.url} target="_blank" rel="noreferrer" className="text-brand underline underline-offset-3">
+                Get it
+              </a>
+              .
+            </>
+          ) : u?.latest ? (
+            "You have the latest version."
+          ) : (
+            <>
+              <a href={u?.url} target="_blank" rel="noreferrer" className="text-brand underline underline-offset-3">
+                See the latest release
+              </a>
+              .
+            </>
+          )}
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="flex items-start justify-between gap-4">
+        <div className="text-sm">
+          <p className="font-medium">Check for new versions</p>
+          <p className="text-muted-foreground">
+            Once a day, pMCPg asks GitHub for the latest version number. Nothing about you or your setup is sent.
+            {settings.updateCheckEnv && " Turned off by PMCPG_NO_UPDATE_CHECK."}
+          </p>
+        </div>
+        <Switch
+          checked={on}
+          disabled={settings.updateCheckEnv}
+          aria-label="Check for new versions"
+          onCheckedChange={async (v) => {
+            await api.patch("/settings", { updateCheck: v });
+            toast.success(v ? "Update check on" : "Update check off");
+            onChanged();
+          }}
+        />
+      </CardContent>
+    </Card>
+  );
+}
+
 function NetworkCard({ settings, onChanged }: { settings: Settings; onChanged: () => void }) {
   const [host, setHost] = useState(settings.host);
   const [port, setPort] = useState(String(settings.port));
@@ -177,6 +233,7 @@ export default function SettingsPage() {
           </SimpleOnly>
           <MaskedValuesCard />
           <NetworkCard key={`${data.host}:${data.port}`} settings={data} onChanged={reload} />
+          <UpdatesCard settings={data} onChanged={reload} />
           <AdvancedOnly>
           <Card>
             <CardHeader>

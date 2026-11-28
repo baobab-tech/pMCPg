@@ -161,7 +161,7 @@ export function Privacy() {
       lead={
         <>
           It depends on where your AI model and your connectors run. pMCPg talks only to your connectors and their sign-in
-          services: no account, no telemetry, no update ping. What you type into a cloud AI app goes to its provider,
+          services, plus a daily version check you can turn off: no account, no telemetry. What you type into a cloud AI app goes to its provider,
           as always.
         </>
       }

@@ -8,6 +8,7 @@ import { bodyLimit } from "hono/body-limit";
 import { embeddedAssets, type UiAssets } from "../api/assets.ts";
 import { createUiApi } from "../api/routes.ts";
 import { CatalogService } from "../catalog/service.ts";
+import { VERSION } from "../cli/version.ts";
 import type { Connector, ConnectorDeps, OAuthController } from "../connectors/connector.ts";
 import { createOAuthController } from "../connectors/oauth.ts";
 import { createRemoteConnector } from "../connectors/remote.ts";
@@ -29,6 +30,7 @@ import { SkillService } from "../skills/service.ts";
 import { DEFAULT_RETENTION_DAYS, SqliteActivityLog } from "../store/activity-log.ts";
 import { openDb } from "../store/db.ts";
 import type { EventSink, GatewayEvent } from "../store/events.ts";
+import { UpdateChecker } from "../updates/check.ts";
 import { getDataKey, openVault } from "../vault/select.ts";
 import { type Vault, vaultKeys } from "../vault/vault.ts";
 import { openBrowser } from "./browser.ts";
@@ -375,10 +377,14 @@ export async function startGateway(opts: GatewayOptions = {}): Promise<Gateway> 
   };
 
   // The UI answers / and /api/ui/* itself, ahead of the CLI's /api/* admin-token check.
+  const updates = new UpdateChecker({
+    current: VERSION,
+    enabled: () => config.updates.check && process.env.PMCPG_NO_UPDATE_CHECK !== "1",
+  });
   const root = new Hono();
   root.route(
     "/",
-    createUiApi(handle, { db, bindHost: host, assets: opts.uiAssets ?? (await embeddedAssets()) }),
+    createUiApi(handle, { db, bindHost: host, assets: opts.uiAssets ?? (await embeddedAssets()), updates }),
   );
   root.route("/", app);
 
@@ -386,6 +392,7 @@ export async function startGateway(opts: GatewayOptions = {}): Promise<Gateway> 
     opts.listen === false
       ? undefined
       : Bun.serve({ hostname: host, port, fetch: root.fetch, maxRequestBodySize: MCP_BODY_LIMIT });
+  if (server) updates.start();
   // List tools for accounts with no cache, in the background.
   void catalog.refreshMissing().then(() => skills.syncAll(needsSkillSync(new Set())));
 
@@ -400,6 +407,7 @@ export async function startGateway(opts: GatewayOptions = {}): Promise<Gateway> 
     reload,
     handle,
     async close() {
+      updates.stop();
       server?.stop(true);
       await frontDoor.close();
       await Promise.allSettled([...connectors.values()].map((c) => c.close()));

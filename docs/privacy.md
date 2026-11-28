@@ -18,7 +18,8 @@ What leaves your machine depends on where your AI model and MCP servers run. The
   - the MCP servers you added
   - their sign-in services, to sign in and refresh tokens
   - the public catalog, only while you browse it
-- No telemetry, no update ping, no crash reports.
+  - GitHub, once a day, for the latest version number. The request carries no identifier. Turn it off in Settings, with `updates.check: false` in `config.yaml`, or with `PMCPG_NO_UPDATE_CHECK=1`. Docker images have it off.
+- No telemetry, no crash reports.
 - Baobab Tech never holds your data, credentials or usage.
 
 What you type into a cloud AI app goes to its provider, as always. Masking covers what your MCP servers return, not your messages.

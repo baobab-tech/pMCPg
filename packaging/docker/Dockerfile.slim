@@ -15,7 +15,9 @@ LABEL org.opencontainers.image.title="pMCPg (slim)" \
       org.opencontainers.image.licenses="Apache-2.0"
 COPY --chmod=0755 bin/${TARGETARCH}/pmcpg /usr/local/bin/pmcpg
 COPY --from=dirs --chown=65532:65532 /out/data /data
-ENV PMCPG_HOME=/data
+# The operator updates images; the gateway does not check for new versions.
+ENV PMCPG_HOME=/data \
+    PMCPG_NO_UPDATE_CHECK=1
 VOLUME ["/data"]
 EXPOSE 7431
 USER 65532:65532

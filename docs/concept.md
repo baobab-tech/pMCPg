@@ -268,7 +268,9 @@ The gateway itself makes no outbound connections except:
 - to the OAuth authorization servers of those remote servers, for sign-in, token refresh and revocation
 - to the public directory, only when the user browses it
 
-There is no telemetry, update ping or crash reporting unless the user turns it on.
+- to GitHub, once a day, for the latest version number, with no identifier; off in Settings or Docker
+
+There is no telemetry or crash reporting.
 
 ## Web UI
 
