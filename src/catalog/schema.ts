@@ -148,6 +148,8 @@ export const Curation = z
     dataRetention: DataRetention.default("unknown"),
     /** The operator's page that states dataRetention. */
     retentionSource: HttpsUrl.optional(),
+    /** One plain sentence on what is kept, when the source is that specific. */
+    retentionNote: z.string().min(1).max(120).optional(),
     /** Where the operator hosts the data, per its own docs. Empty: unknown. Packages run on the user's computer. */
     regions: z.array(Region).max(4).default([]),
   })

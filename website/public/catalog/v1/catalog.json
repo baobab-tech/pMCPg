@@ -1,8 +1,8 @@
 {
   "format": 1,
-  "serial": 4,
-  "generatedAt": "2026-11-28T17:19:01.000Z",
-  "expires": "2027-02-26T17:19:01.000Z",
+  "serial": 5,
+  "generatedAt": "2026-11-28T17:22:44.000Z",
+  "expires": "2027-02-26T17:22:44.000Z",
   "servers": [
     {
       "name": "ai.devexplorer/devexplorer",
@@ -1689,8 +1689,12 @@
             "news"
           ],
           "samplePrompt": "Using WASH AI Pulse, find this month's research on faecal sludge management in East Africa.",
-          "dataRetention": "unknown",
-          "regions": []
+          "dataRetention": "limited",
+          "retentionSource": "https://washai.org/privacy",
+          "retentionNote": "Keeps only your search queries. No documents, files or conversations.",
+          "regions": [
+            "eu"
+          ]
         }
       }
     },

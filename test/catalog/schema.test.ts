@@ -95,5 +95,11 @@ describe("catalog schema", () => {
     expect(Curation.safeParse({ ...base, regions: ["mars"] }).success).toBe(false);
     expect(Curation.safeParse({ ...base, retentionSource: "http://example.com" }).success).toBe(false);
     expect(Curation.safeParse({ ...base, dataRetention: "zdr" }).success).toBe(false);
+    expect(Curation.parse(base).retentionNote).toBeUndefined();
+    expect(Curation.parse({ ...base, retentionNote: "Keeps only your search queries." }).retentionNote).toBe(
+      "Keeps only your search queries.",
+    );
+    expect(Curation.safeParse({ ...base, retentionNote: "x".repeat(121) }).success).toBe(false);
+    expect(Curation.safeParse({ ...base, retentionNote: "" }).success).toBe(false);
   });
 });

@@ -39,6 +39,7 @@ export interface CatalogEntry {
       samplePrompt?: string;
       dataRetention: Retention;
       retentionSource?: string;
+      retentionNote?: string;
       regions: Region[];
     };
   };
@@ -195,7 +196,9 @@ export function tagsOf(e: CatalogEntry): Tag[] {
   if (e.packages.length) tags.push(tag("runs", "local"));
   if (e.remotes.length) tags.push(tag("runs", "cloud"));
   tags.push(tag("signin", c.auth.type));
-  tags.push(tag("retention", c.dataRetention ?? "unknown"));
+  const retention = tag("retention", c.dataRetention ?? "unknown");
+  if (c.retentionNote) retention.title = `${retention.title}. ${c.retentionNote}`;
+  tags.push(retention);
   if (!e.remotes.length) tags.push(tag("region", "local"));
   else if (!c.regions?.length) tags.push(tag("region", "unknown"));
   else for (const r of ["eu", "us", "global", "other"] as const) if (c.regions.includes(r)) tags.push(tag("region", r));
