@@ -125,15 +125,17 @@ export function addTarget(e: CatalogEntry): { kind: "url" | "command"; text: str
   return { kind: "command", text: [run[p.registryType], ...args].join(" ") };
 }
 
-/** Icon tags on each card. Each has a text label, so none depends on colour. */
+/** Icon tags on each card. Colour carries privacy only; every tag has a plain-words title and label. */
 export type TagGroup = "runs" | "signin" | "retention" | "region";
+export type Tone = "good" | "caution" | "bad" | "neutral" | "accent";
 export interface Tag {
   group: TagGroup;
   value: string;
+  /** Short name for filter lists. */
   label: string;
-  /** Longer text for the tooltip. */
+  /** Tooltip and aria-label, in plain words. */
   title: string;
-  href?: string;
+  tone: Tone;
 }
 
 export const TAG_GROUPS: { group: TagGroup; label: string }[] = [
@@ -143,44 +145,64 @@ export const TAG_GROUPS: { group: TagGroup; label: string }[] = [
   { group: "region", label: "Region" },
 ];
 
-const SIGN_IN: Record<string, [string, string]> = {
-  none: ["No sign-in", "Works without an account"],
-  oauth: ["OAuth", "You sign in on the provider's page"],
-  header: ["API key", "You paste an API key or token"],
+type Def = Omit<Tag, "group" | "value">;
+
+export const TAG_DEFS: Record<TagGroup, Record<string, Def>> = {
+  runs: {
+    local: { label: "On your computer", title: "Runs on your own computer", tone: "neutral" },
+    cloud: { label: "Cloud", title: "Runs on the operator's servers (in the cloud)", tone: "neutral" },
+  },
+  signin: {
+    none: { label: "No sign-in", title: "No sign-in needed", tone: "neutral" },
+    oauth: {
+      label: "Sign in (OAuth)",
+      title: "Sign in with your account (OAuth): you approve access on the provider's own page",
+      tone: "neutral",
+    },
+    header: {
+      label: "API key",
+      title: "Needs an API key you paste once; it stays in your keychain",
+      tone: "caution",
+    },
+  },
+  retention: {
+    zdr: {
+      label: "Zero data retention",
+      title: "Zero data retention: the operator says it doesn't store what you send",
+      tone: "good",
+    },
+    limited: { label: "Kept for a limited time", title: "Keeps your data for a limited time (see policy)", tone: "caution" },
+    retains: { label: "Stores your data", title: "Stores your data; check the policy", tone: "bad" },
+    unknown: { label: "Unknown", title: "We couldn't find a clear retention policy", tone: "neutral" },
+  },
+  region: {
+    eu: { label: "EU", title: "Can be hosted in the EU (sometimes only on higher plans)", tone: "accent" },
+    us: { label: "US", title: "Hosted in the US", tone: "neutral" },
+    global: { label: "Global", title: "Hosted in several regions around the world", tone: "neutral" },
+    other: { label: "Other regions", title: "Also hosted outside the US and EU", tone: "neutral" },
+    unknown: { label: "Unknown", title: "We couldn't find where it's hosted", tone: "neutral" },
+    local: { label: "On your computer", title: "On your computer: the operator hosts nothing", tone: "neutral" },
+  },
 };
 
-const RETENTION: Record<Retention, [string, string]> = {
-  zdr: ["No data kept", "The operator says it keeps no request content or results"],
-  limited: ["Limited retention", "The operator states a fixed retention period"],
-  retains: ["Keeps data", "The operator keeps data until you delete it, or longer"],
-  unknown: ["Retention unknown", "The operator's docs don't say what it keeps"],
-};
+const tag = (group: TagGroup, value: string): Tag => ({ group, value, ...TAG_DEFS[group][value]! });
 
-const REGION: Record<Region, [string, string]> = {
-  us: ["US", "Data hosted in the United States"],
-  eu: ["EU", "Data can be hosted in the European Union"],
-  global: ["Global", "Data hosted in several regions worldwide"],
-  other: ["Other region", "Data hosted outside the US and EU"],
-};
-
+/** Tags in card order: runs, sign-in, data kept, region. */
 export function tagsOf(e: CatalogEntry): Tag[] {
   const c = cur(e);
   const tags: Tag[] = [];
-  if (e.packages.length)
-    tags.push({ group: "runs", value: "local", label: "Local", title: "Runs on your computer" });
-  if (e.remotes.length)
-    tags.push({ group: "runs", value: "cloud", label: "Cloud", title: "Runs on the operator's servers" });
-  const [signLabel, signTitle] = SIGN_IN[c.auth.type] ?? ["Sign-in", ""];
-  tags.push({ group: "signin", value: c.auth.type, label: signLabel, title: signTitle });
-  const retention = c.dataRetention ?? "unknown";
-  const [rLabel, rTitle] = RETENTION[retention];
-  tags.push({ group: "retention", value: retention, label: rLabel, title: rTitle, href: c.retentionSource });
-  if (!e.remotes.length) {
-    tags.push({ group: "region", value: "local", label: "On your computer", title: "Data stays on your computer" });
-  } else if (!c.regions?.length) {
-    tags.push({ group: "region", value: "unknown", label: "Region unknown", title: "The operator's docs don't say" });
-  } else {
-    for (const r of c.regions) tags.push({ group: "region", value: r, label: REGION[r][0], title: REGION[r][1] });
-  }
+  if (e.packages.length) tags.push(tag("runs", "local"));
+  if (e.remotes.length) tags.push(tag("runs", "cloud"));
+  tags.push(tag("signin", c.auth.type));
+  tags.push(tag("retention", c.dataRetention ?? "unknown"));
+  if (!e.remotes.length) tags.push(tag("region", "local"));
+  else if (!c.regions?.length) tags.push(tag("region", "unknown"));
+  else for (const r of ["eu", "us", "global", "other"] as const) if (c.regions.includes(r)) tags.push(tag("region", r));
   return tags;
 }
+
+export const TIER_TITLE: Record<Tier, string> = {
+  "baobab-built": "Built and run by Baobab Tech",
+  approved: "Approved: run by the vendor; we checked its address and sign-in on the vendor's own docs",
+  community: "Community: we reviewed it; someone else runs it",
+};

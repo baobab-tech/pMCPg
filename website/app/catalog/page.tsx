@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CatalogBrowser, TierBadge } from "@/components/catalog/catalog-browser";
+import { CatalogBrowser, TierIcon } from "@/components/catalog/catalog-browser";
 import { CATALOG_PATH } from "@/lib/catalog";
 import { loadCatalog } from "@/lib/catalog-load";
 import { GITHUB } from "@/lib/site";
@@ -27,16 +27,16 @@ export default function CatalogPage() {
 
       <div className="mt-6 grid gap-2 rounded-xl border bg-card p-4 text-sm sm:grid-cols-3">
         <p className="flex items-start gap-2">
-          <TierBadge tier="baobab-built" />
-          <span className="text-muted-foreground">Made and run by Baobab Tech.</span>
+          <TierIcon tier="baobab-built" />
+          <span className="pt-0.5 text-muted-foreground">Built and run by Baobab Tech.</span>
         </p>
         <p className="flex items-start gap-2">
-          <TierBadge tier="approved" />
-          <span className="text-muted-foreground">Run by the vendor; URL and sign-in checked on their docs.</span>
+          <TierIcon tier="approved" />
+          <span className="pt-0.5 text-muted-foreground">Approved: run by the vendor; URL and sign-in checked on their docs.</span>
         </p>
         <p className="flex items-start gap-2">
-          <TierBadge tier="community" />
-          <span className="text-muted-foreground">Reviewed, run by someone else.</span>
+          <TierIcon tier="community" />
+          <span className="pt-0.5 text-muted-foreground">Community: reviewed by us, run by someone else.</span>
         </p>
       </div>
 
