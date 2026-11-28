@@ -1,1 +1,9 @@
+# Vercel deploys of pmcpg.io upload from the repo root, because the project's root directory is website/.
+# Unanchored names match at any depth, so these work whichever folder Vercel resolves them from.
+.claude
+npm-out
+node_modules
 .next
+dist
+promo
+out
