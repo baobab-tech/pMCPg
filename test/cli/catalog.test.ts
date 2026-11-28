@@ -2,8 +2,8 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, spyOn, te
 import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { CATALOG_URL } from "../../src/catalog/key.ts";
-import { CATALOG_NO_KEY, CATALOG_OFF, CatalogService } from "../../src/catalog/service.ts";
+import { CATALOG_KEY_IS_PLACEHOLDER, CATALOG_PUBLIC_KEYS, CATALOG_URL } from "../../src/catalog/key.ts";
+import { CATALOG_OFF, CatalogService } from "../../src/catalog/service.ts";
 import {
   CATALOG_ENABLED,
   CATALOG_SOON,
@@ -156,11 +156,10 @@ describe("through the CLI", () => {
   beforeEach(() => fetchSpy.mockClear());
   afterAll(() => fetchSpy.mockRestore());
 
-  test("the shipped placeholder key makes no request", async () => {
-    const r = await cli("catalog", "search", "grants", "funding");
-    expect(r.code).toBe(1);
-    expect(r.err).toBe(CATALOG_NO_KEY);
-    expect(fetchSpy).not.toHaveBeenCalled();
+  test("the shipped key is a real 32-byte Ed25519 key, not the placeholder", () => {
+    expect(CATALOG_KEY_IS_PLACEHOLDER).toBe(false);
+    expect(CATALOG_PUBLIC_KEYS.length).toBeGreaterThan(0);
+    for (const k of CATALOG_PUBLIC_KEYS) expect(Buffer.from(k, "base64").byteLength).toBe(32);
   });
 
   test("catalog.enabled: false makes no request", async () => {
