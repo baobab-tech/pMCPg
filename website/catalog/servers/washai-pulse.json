@@ -1,0 +1,46 @@
+{
+  "name": "org.washai/pulse",
+  "title": "WASH AI Pulse",
+  "description": "Searches water, sanitation and hygiene (WASH) news, research from OpenAlex, ReliefWeb humanitarian updates and WASH jobs. Read-only; needs a free WASH AI account. 60 calls an hour.",
+  "version": "1.0.0",
+  "websiteUrl": "https://washai.org/pulse",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://washai.org/api/mcp",
+      "headers": []
+    }
+  ],
+  "_meta": {
+    "io.pmcpg/curation": {
+      "tier": "baobab-built",
+      "reviewedAt": "2026-11-28",
+      "reviewedBy": "baobab-tech (Baobab Tech repos + live 401/RFC 9728 check, 2026-11-28)",
+      "source": "https://washai.org/pulse",
+      "auth": {
+        "type": "oauth",
+        "registration": "dcr",
+        "credentials": []
+      },
+      "trust": [
+        "external-content"
+      ],
+      "privacy": "standard",
+      "audience": [
+        "social-impact"
+      ],
+      "categories": [
+        "research",
+        "open-data",
+        "news"
+      ],
+      "samplePrompt": "Using WASH AI Pulse, find this month's research on faecal sludge management in East Africa.",
+      "dataRetention": "limited",
+      "retentionSource": "https://washai.org/privacy",
+      "retentionNote": "Keeps only your search queries. No documents, files or conversations.",
+      "regions": [
+        "eu"
+      ]
+    }
+  }
+}
