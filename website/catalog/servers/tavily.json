@@ -1,0 +1,49 @@
+{
+  "name": "com.tavily/mcp",
+  "title": "Tavily",
+  "version": "1.0.0",
+  "description": "Searches the web, extracts page content, and crawls or maps websites. Read-only.",
+  "repository": {
+    "url": "https://github.com/tavily-ai/tavily-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://docs.tavily.com/documentation/mcp",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.tavily.com/mcp/",
+      "headers": []
+    }
+  ],
+  "_meta": {
+    "io.pmcpg/curation": {
+      "tier": "approved",
+      "reviewedAt": "2026-11-28",
+      "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+      "privacy": "standard",
+      "audience": [
+        "social-impact",
+        "general"
+      ],
+      "source": "https://docs.tavily.com/documentation/mcp",
+      "auth": {
+        "type": "oauth",
+        "registration": "dcr",
+        "credentials": []
+      },
+      "trust": [
+        "external-content"
+      ],
+      "categories": [
+        "search",
+        "research"
+      ],
+      "samplePrompt": "Using Tavily, summarise this week's news on cholera outbreaks in Southern Africa.",
+      "dataRetention": "retains",
+      "retentionSource": "https://tavily.com/privacy",
+      "regions": [
+        "us"
+      ]
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "name": "dev.firecrawl/mcp",
+  "title": "Firecrawl",
+  "version": "3.42.0",
+  "description": "Scrapes, crawls, maps and searches websites. Can also drive a live browser (clicks, form fills) and set up recurring page monitors.",
+  "repository": {
+    "url": "https://github.com/firecrawl/firecrawl-mcp-server",
+    "source": "github"
+  },
+  "websiteUrl": "https://docs.firecrawl.dev/mcp-server",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.firecrawl.dev/v2/mcp-oauth",
+      "headers": []
+    }
+  ],
+  "_meta": {
+    "io.pmcpg/curation": {
+      "tier": "approved",
+      "reviewedAt": "2026-11-28",
+      "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+      "privacy": "standard",
+      "audience": [
+        "social-impact",
+        "general"
+      ],
+      "source": "https://docs.firecrawl.dev/mcp-server",
+      "auth": {
+        "type": "oauth",
+        "registration": "dcr",
+        "credentials": []
+      },
+      "trust": [
+        "external-content",
+        "can-send"
+      ],
+      "categories": [
+        "search",
+        "research"
+      ],
+      "approvalHints": [
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "This tool can fill in forms or change monitors on Firecrawl."
+        },
+        {
+          "when": {
+            "annotation": "destructive"
+          },
+          "then": "ask",
+          "reason": "This tool can delete a monitor."
+        }
+      ],
+      "samplePrompt": "Using Firecrawl, collect the open calls for proposals listed on this funder's website.",
+      "dataRetention": "unknown",
+      "retentionSource": "https://docs.firecrawl.dev/security",
+      "regions": [
+        "us"
+      ]
+    }
+  }
+}

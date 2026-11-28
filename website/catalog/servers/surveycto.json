@@ -1,0 +1,47 @@
+{
+  "name": "net.surveycto/mcp",
+  "title": "SurveyCTO",
+  "version": "0.1.1",
+  "description": "Builds and fixes SurveyCTO XLSForms from a spreadsheet you upload, and searches the SurveyCTO help docs. Does not read your server or submissions. Public beta, no sign-in.",
+  "repository": {
+    "url": "https://github.com/surveycto/surveycto-agent-skill",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/surveycto/surveycto-agent-skill/blob/develop/references/mcp.md",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://assistant-be.surveycto.net/mcp",
+      "headers": []
+    }
+  ],
+  "_meta": {
+    "io.pmcpg/curation": {
+      "tier": "approved",
+      "reviewedAt": "2026-11-28",
+      "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+      "privacy": "standard",
+      "audience": [
+        "social-impact",
+        "general"
+      ],
+      "source": "https://github.com/surveycto/surveycto-agent-skill/blob/develop/references/mcp.md",
+      "auth": {
+        "type": "none",
+        "credentials": []
+      },
+      "trust": [
+        "external-content"
+      ],
+      "categories": [
+        "surveys",
+        "data-collection"
+      ],
+      "samplePrompt": "Using SurveyCTO, add a consent question and skip logic to this household survey form.",
+      "toolsHash": "94a9457aaff92ec92d093b47dc2c91e9aef5de69d98c3e98f50241e0faade453",
+      "dataRetention": "limited",
+      "retentionSource": "https://github.com/surveycto/surveycto-agent-skill/blob/develop/references/mcp.md",
+      "regions": []
+    }
+  }
+}

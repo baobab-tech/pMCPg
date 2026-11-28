@@ -1,0 +1,54 @@
+{
+  "name": "ai.parallel/task-mcp",
+  "title": "Parallel Task",
+  "version": "1.0.0",
+  "description": "Runs deep web research and bulk enrichment jobs on Parallel, then reads their status and results. Each job is billed to your Parallel account.",
+  "websiteUrl": "https://docs.parallel.ai/integrations/mcp/task-mcp",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://task-mcp.parallel.ai/mcp",
+      "headers": []
+    }
+  ],
+  "_meta": {
+    "io.pmcpg/curation": {
+      "tier": "approved",
+      "reviewedAt": "2026-11-28",
+      "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+      "privacy": "standard",
+      "audience": [
+        "social-impact",
+        "general"
+      ],
+      "source": "https://docs.parallel.ai/integrations/mcp/task-mcp",
+      "auth": {
+        "type": "oauth",
+        "registration": "dcr",
+        "credentials": []
+      },
+      "trust": [
+        "external-content"
+      ],
+      "categories": [
+        "research",
+        "search"
+      ],
+      "approvalHints": [
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "Starting a research or enrichment job is billed to your Parallel account."
+        }
+      ],
+      "samplePrompt": "Using Parallel Task, research the 10 largest funders of WASH programmes in East Africa.",
+      "dataRetention": "retains",
+      "retentionSource": "https://docs.parallel.ai/resources/faqs",
+      "regions": [
+        "us"
+      ]
+    }
+  }
+}

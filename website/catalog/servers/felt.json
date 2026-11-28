@@ -1,0 +1,64 @@
+{
+  "name": "com.felt/mcp",
+  "title": "Felt",
+  "version": "1.0.0",
+  "description": "Lists, reads and renders your Felt maps and layers, and can create, edit, share or delete maps, layers and annotations. Needs a Felt Business or Enterprise plan.",
+  "websiteUrl": "https://developers.felt.com/ai-agents-and-mcp",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://felt.com/mcp",
+      "headers": []
+    }
+  ],
+  "_meta": {
+    "io.pmcpg/curation": {
+      "tier": "approved",
+      "reviewedAt": "2026-11-28",
+      "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+      "privacy": "standard",
+      "audience": [
+        "social-impact",
+        "general"
+      ],
+      "source": "https://developers.felt.com/ai-agents-and-mcp",
+      "auth": {
+        "type": "oauth",
+        "registration": "dcr",
+        "credentials": []
+      },
+      "trust": [
+        "private-data",
+        "external-content",
+        "can-send"
+      ],
+      "categories": [
+        "maps"
+      ],
+      "approvalHints": [
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "Changes are saved to maps everyone with access can see."
+        },
+        {
+          "when": {
+            "annotation": "destructive"
+          },
+          "then": "ask",
+          "reason": "This tool can delete maps, layers or annotations."
+        }
+      ],
+      "samplePrompt": "Using Felt, make a map of our 2025 project sites from this spreadsheet.",
+      "dataRetention": "retains",
+      "retentionSource": "https://help.felt.com/terms-and-policy/privacy-policy",
+      "regions": [
+        "us",
+        "eu",
+        "other"
+      ]
+    }
+  }
+}
