@@ -36,10 +36,29 @@ One JSON file, `https://pmcpg.io/catalog/v1/catalog.json`, with a detached signa
 - Each entry in `servers` is an official MCP Registry `server.json` (schema 2025-12-11), cut to the fields pMCPg uses: `name`, `title`, `description`, `version`, `repository`, `websiteUrl`, `icons`, `packages`, `remotes`.
 - `packages[]`: `registryType` (`npm`, `pypi`, `oci`, `mcpb`), `identifier`, an exact `version` (no `latest`, no ranges), `fileSha256` (required for `mcpb`), `transport` (`stdio`), fixed `packageArguments`, and `environmentVariables` with `isSecret`. A secret variable has no default.
 - `remotes[]`: `type` (`streamable-http` or `sse`), an `https` URL, and header names. Header values are never in the file.
-- pMCPg's review sits in `_meta["io.pmcpg/curation"]`: `tier` (`baobab-built`, `approved`, `community`), `reviewedAt`, `reviewedBy`, `source`, `auth` (`none`, `oauth` with `registration` `dcr`/`cimd`/`manual`, or `header`; `credentials` are names only), `trust`, `privacy`, `approvalHints` (policy rules in `config.yaml` syntax), `audience`, `categories`, `samplePrompt`, `toolsHash`.
+- pMCPg's review sits in `_meta["io.pmcpg/curation"]`: `tier` (`baobab-built`, `approved`, `community`), `reviewedAt`, `reviewedBy`, `source`, `auth` (`none`, `oauth` with `registration` `dcr`/`cimd`/`manual`, or `header`; `credentials` are names only), `trust`, `privacy`, `approvalHints` (policy rules in `config.yaml` syntax), `audience`, `categories`, `samplePrompt`, `toolsHash`, `dataRetention` (`zdr`, `limited`, `retains`, `unknown`) with `retentionSource`, and `regions` (`us`, `eu`, `global`, `other`; empty when unknown).
 - A preset has `id`, `name`, `description`, `audience`, `servers` (entry names from the same file), `privacy` and `approvals` (`open`, `balanced`, `careful`).
 
 Entries are curated, not mirrored: each is a file under `website/catalog/`, added and changed by pull request.
+
+## Propose a server
+
+Each entry is one file, `website/catalog/servers/<slug>.json`; each preset is `website/catalog/presets/<id>.json`. Open a pull request that adds or changes one.
+
+1. If the server is in the [official registry](https://registry.modelcontextprotocol.io), start from a draft: `bun run catalog:import <registry-name>` in `website/`. Otherwise copy a similar entry.
+2. Replace every `TODO`. The build refuses a file that still has one.
+3. Run `bun run catalog:build` in `website/`. It validates every file and rewrites `public/catalog/v1/catalog.json`. Commit both.
+
+Checklist for the pull request:
+
+- [ ] **Source read.** `curation.source` links the operator's own docs or repository, not a directory listing. The URL, sign-in type and package name come from that page.
+- [ ] **URL check passed.** For a remote server, an `initialize` request to the URL answers as MCP (or with `401` and OAuth metadata). Note whether OAuth allows self-registration (`dcr`), a client metadata document (`cimd`), or needs a client ID made by hand (`manual`).
+- [ ] **Version and hash pinned.** Packages name one exact `version`. An `mcpb` bundle has its `fileSha256`. For a remote server without sign-in, add `toolsHash` from the tool list you saw.
+- [ ] **Trust labels set.** `trust` lists `private-data`, `external-content` and `can-send` where they apply; `privacy` is `strict` for donor, beneficiary, payment or health data; `approvalHints` asks before writes that move money or delete data.
+- [ ] **Retention and region from the operator's pages.** `dataRetention` (`zdr`, `limited`, `retains`) needs `retentionSource`, the operator's privacy policy, DPA or data residency page. `regions` lists `us`, `eu`, `global` or `other`. Leave `unknown` and an empty list when the pages don't say; never guess. Local packages need no region.
+- [ ] **Plain description.** One or two sentences on what the tools read and change.
+
+A maintainer reviews, signs and merges; see "Signing" below.
 
 ## What an approval covers
 
@@ -63,7 +82,7 @@ bun scripts/catalog-keygen.ts
 Put the printed public key in `CATALOG_PUBLIC_KEYS`, set `CATALOG_KEY_IS_PLACEHOLDER` to `false`, and ship a release. To sign a build:
 
 ```bash
-bun scripts/catalog-sign.ts website/out/catalog/v1/catalog.json
+bun scripts/catalog-sign.ts website/public/catalog/v1/catalog.json
 ```
 
 To rotate: make a new key with `--replace` on a second machine or after saving the old one, add its public key next to the old one, ship a release, sign with the new key, then remove the old public key in a later release.

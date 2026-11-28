@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { CatalogFile, Entry, PackageDef, RemoteDef } from "../../src/catalog/schema.ts";
+import { CatalogFile, Curation, Entry, PackageDef, RemoteDef } from "../../src/catalog/schema.ts";
 import { sampleCatalog } from "../fixtures/catalog-sample.ts";
 
 const npm = (over: Record<string, unknown> = {}) => ({
@@ -76,5 +76,30 @@ describe("catalog schema", () => {
 
   test("expires must be after generatedAt", () => {
     expect(CatalogFile.safeParse(sampleCatalog({ expires: "2026-10-01T00:00:00Z" })).success).toBe(false);
+  });
+
+  test("retention and regions are optional and default to unknown", () => {
+    const base = { tier: "approved", reviewedAt: "2026-11-28", reviewedBy: "x", auth: { type: "none" } };
+    const c = Curation.parse(base);
+    expect(c.dataRetention).toBe("unknown");
+    expect(c.regions).toEqual([]);
+    expect(c.retentionSource).toBeUndefined();
+    const full = Curation.parse({
+      ...base,
+      dataRetention: "limited",
+      retentionSource: "https://example.com/privacy",
+      regions: ["us", "eu"],
+    });
+    expect(full).toMatchObject({ dataRetention: "limited", regions: ["us", "eu"] });
+    expect(Curation.safeParse({ ...base, dataRetention: "forever" }).success).toBe(false);
+    expect(Curation.safeParse({ ...base, regions: ["mars"] }).success).toBe(false);
+    expect(Curation.safeParse({ ...base, retentionSource: "http://example.com" }).success).toBe(false);
+    expect(Curation.safeParse({ ...base, dataRetention: "zdr" }).success).toBe(false);
+    expect(Curation.parse(base).retentionNote).toBeUndefined();
+    expect(Curation.parse({ ...base, retentionNote: "Keeps only your search queries." }).retentionNote).toBe(
+      "Keeps only your search queries.",
+    );
+    expect(Curation.safeParse({ ...base, retentionNote: "x".repeat(121) }).success).toBe(false);
+    expect(Curation.safeParse({ ...base, retentionNote: "" }).success).toBe(false);
   });
 });
