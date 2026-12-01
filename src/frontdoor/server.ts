@@ -20,7 +20,7 @@ import { catchDownstreamErrors } from "../pipeline/downstream.ts";
 import { resolveStep, resolveTool } from "../pipeline/resolve.ts";
 import { type CallContext, runPipeline, type Step } from "../pipeline/step.ts";
 import { type ResetCounts, SessionStore } from "../privacy/sessions.ts";
-import { clampLimit, MAX_LIMIT } from "../search/minisearch-index.ts";
+import { clampLimit, MAX_LIMIT, MiniSearchToolIndex } from "../search/minisearch-index.ts";
 import type { ToolIndex } from "../search/search.ts";
 import { type ServedSkill, SKILL_PREFIX } from "../skills/skills.ts";
 import type { EventSink } from "../store/events.ts";
@@ -197,7 +197,7 @@ export function serverInstructions(tools: ToolRef[], skills: ServedSkill[] = [])
 function toolInstructions(tools: ToolRef[], max: number): string {
   const head =
     "pMCPg is a gateway to the user's MCP servers. Pick a tool from the list below, call search_tools " +
-    "to get its input schema, then call_tool.";
+    "to get its input schema, then call_tool. To see all of one server's tools, call search_tools with server.";
   if (tools.length === 0) return `${head}\nNo tools are connected yet.`;
   const byAccount = new Map<string, string[]>();
   for (const t of [...tools].sort((a, b) => a.qualifiedName.localeCompare(b.qualifiedName)))
@@ -219,7 +219,23 @@ function toolInstructions(tools: ToolRef[], max: number): string {
 }
 
 const SEARCH_DESCRIPTION =
-  "Find tools for a task. Returns names, descriptions and input schemas. Search before call_tool to get a tool's input schema.";
+  "Find tools for a task. Returns names, descriptions and input schemas. Search before call_tool to get a tool's input schema. " +
+  "Pass server (the account name before __) without a query to list all of that server's tools, one line each; " +
+  "with a query, only that server's tools are searched. A query that is an exact tool name returns that tool first.";
+
+/** One line per tool of one account: the full set, without schemas. */
+export function serverToolList(server: string, tools: ToolRef[]): string {
+  const lines = [...tools]
+    .sort((a, b) => a.qualifiedName.localeCompare(b.qualifiedName))
+    .map((t) => {
+      const s = menuSummary(t);
+      return s ? `- ${t.qualifiedName}: ${s}` : `- ${t.qualifiedName}`;
+    });
+  return (
+    `${server}: ${tools.length} tools. For a tool's input schema: search_tools {"query": "<tool name>"}. Then call_tool.\n` +
+    lines.join("\n")
+  );
+}
 
 function errorResult(code: string, message: string): CallToolResult {
   return {
@@ -239,17 +255,64 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
   const handlers = new Map<string, McpHttpHandler>();
   const session = (profileId: string, clientId: string | undefined) => sessions.get(profileId, clientId);
 
-  async function searchTools(profileId: string, query: string, limit?: number): Promise<CallToolResult> {
+  /** Tools of one account in the profile; undefined when the profile holds none. */
+  function serverTools(profileId: string, server: string): ToolRef[] | undefined {
+    const tools = (deps.listTools?.(profileId) ?? []).filter((t) => t.accountId === server);
+    return tools.length ? tools : undefined;
+  }
+
+  function unknownServer(profileId: string, server: string): CallToolResult {
+    const names = [...new Set((deps.listTools?.(profileId) ?? []).map((t) => t.accountId))].sort();
+    return errorResult(
+      "unknown-server",
+      `No server named ${server.slice(0, 200)} in this profile. Servers: ${names.join(", ") || "none"}`,
+    );
+  }
+
+  async function searchTools(
+    profileId: string,
+    query: string | undefined,
+    server: string | undefined,
+    limit?: number,
+  ): Promise<CallToolResult> {
     const started = performance.now();
-    const hits = deps.index.search(profileId, query, clampLimit(limit));
-    const skillHits = deps.skills?.search(profileId, query, SKILL_SEARCH_LIMIT) ?? [];
-    deps.events.emit({
-      type: "search",
-      profileId,
-      query,
-      results: hits.length + skillHits.length,
-      ms: Math.round(performance.now() - started),
-    });
+    const q = query?.trim() ?? "";
+    const emit = (results: number) =>
+      deps.events.emit({
+        type: "search",
+        profileId,
+        query: server ? `server:${server.slice(0, 200)}${q ? ` ${q}` : ""}` : q,
+        results,
+        ms: Math.round(performance.now() - started),
+      });
+    if (!q && !server) return errorResult("invalid-arguments", "Pass a query, a server, or both");
+    const scoped = server === undefined ? undefined : serverTools(profileId, server);
+    if (server !== undefined && !scoped) {
+      emit(0);
+      return unknownServer(profileId, server);
+    }
+    if (server !== undefined && scoped && !q) {
+      emit(scoped.length);
+      return { content: [{ type: "text", text: serverToolList(server, scoped) }] };
+    }
+    let hits: ToolRef[];
+    if (scoped) {
+      // Rank within the server only: a throwaway index over its tools.
+      const local = new MiniSearchToolIndex();
+      local.setTools(profileId, scoped);
+      hits = local.search(profileId, q, clampLimit(limit));
+    } else {
+      hits = deps.index.search(profileId, q, clampLimit(limit));
+    }
+    const exact = deps.index.get(profileId, q);
+    if (exact && (!scoped || exact.accountId === server)) {
+      hits = [exact, ...hits.filter((t) => t.qualifiedName !== exact.qualifiedName)].slice(
+        0,
+        clampLimit(limit),
+      );
+    }
+    const skillHits = scoped ? [] : (deps.skills?.search(profileId, q, SKILL_SEARCH_LIMIT) ?? []);
+    emit(hits.length + skillHits.length);
     return {
       content: [{ type: "text", text: JSON.stringify([...hits.map(toolView), ...skillHits.map(skillView)]) }],
     };
@@ -352,12 +415,18 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
       {
         description: `${SEARCH_DESCRIPTION}${menu}`,
         inputSchema: z.object({
-          query: z.string().describe("What you want to do, in plain words"),
+          query: z.string().optional().describe("What you want to do, in plain words, or an exact tool name"),
+          server: z
+            .string()
+            .optional()
+            .describe(
+              "Account name, such as linear. Alone: lists all its tools. With query: searches only it",
+            ),
           limit: z.number().int().min(1).max(MAX_LIMIT).optional().describe("Default 5, max 10"),
         }),
         annotations: { readOnlyHint: true },
       },
-      ({ query, limit }) => searchTools(profileId, query, limit),
+      ({ query, server, limit }) => searchTools(profileId, query, server, limit),
     );
     s.registerTool(
       "call_tool",

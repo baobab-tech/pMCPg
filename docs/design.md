@@ -87,10 +87,12 @@ Some clients only launch local stdio servers. Claude Desktop's config file is on
 
 | Tool | Input | Output |
 |---|---|---|
-| `search_tools` | `query` (string), `limit` (default 5, max 10) | Matching tools: namespaced name, description, input schema, annotations |
+| `search_tools` | `query` (string), `server` (account name), `limit` (default 5, max 10); at least one of `query` and `server` | Matching tools: namespaced name, description, input schema, annotations. With `server` alone: every tool of that account, one line each, no schemas |
 | `call_tool` | `name` (`server__tool`, or `server@account__tool` when a profile holds two accounts of one server), `arguments` | The downstream result, after the pipeline |
 
 `search_tools`' description ends with a menu of the profile's searchable tools, so a client knows what the gateway offers before it searches: one line per tool (`- account__tool: first sentence`, cut at 80 characters). Above 100 tools it lists one line per account with its tool names (cut at 200 characters). The menu is rebuilt on every `tools/list`; quarantined and policy-hidden tools are left out. It is the fixed cost every client pays: about 25 tokens per tool. Downstream descriptions reach the menu only as their first sentence, which limits the room for tool poisoning; full descriptions come back from `search_tools` as before.
+
+`search_tools` with `server` and no `query` returns all of one account's tools the profile can see, in the menu's line format, under a header that says how to get a schema. It serves tools that work as a set (list, get, update) and accounts with more tools than one search returns. With `query`, it ranks only that account's tools. A `query` that is an exact tool name returns that tool first, with its schema. The list comes from the same tool set as the index, so quarantined and policy-hidden tools stay out, and `call_tool` runs the full pipeline as before. The search event records the query as `server:<account> <query>`.
 
 The server `instructions` sent at initialize carry a shorter menu: one line per account with its tool names, capped at 2,000 characters. Accounts share that room equally (each line 60 to 200 characters), so all of them get a line before any runs long; past that, a count of the accounts left out. Clients that defer tool schemas (Claude's tool search) show instructions up front but not the `search_tools` description until they load it. Instructions are fixed per connection, so a tool added later shows only in the description and in search. The stdio bridge reads them once at start and passes them on.
 
@@ -338,7 +340,6 @@ docs/
 ## Open questions
 
 - **Small profiles.** Testing on another gateway found its search menu cost more context than listing 45 tools directly. Should profiles under some size (say 15 tools) expose their tools directly instead of `search_tools`?
-- **Soft scoping inside a profile.** Let `search_tools` take an optional group filter (for relevance only, not isolation), or keep the call to two plain tools?
 - **Default port.** 7431 is a placeholder; check for clashes.
 - **Windows signing.** Confirm Azure Artifact Signing onboarding for the organisation, or budget an OV certificate.
 - **Catalog source.** Mirror the official MCP registry and add presets and trust hints, or link to it directly.
