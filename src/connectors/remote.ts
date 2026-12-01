@@ -16,12 +16,14 @@ import {
 import type { AccountDef, ServerDef } from "../core/config.ts";
 import { type AccountState, GatewayError, type ToolResult } from "../core/types.ts";
 import { resolveSecrets } from "../vault/vault.ts";
+import { serverAbout } from "./about.ts";
 import type {
   Connector,
   ConnectorDeps,
   ConnectorFactory,
   DownstreamSkill,
   DownstreamTool,
+  ServerAbout,
 } from "./connector.ts";
 import { httpOriginOf, refreshTokens, SignInNeededError, VaultOAuthProvider } from "./oauth.ts";
 import { checkRemoteUrl } from "./remote-url.ts";
@@ -46,6 +48,7 @@ function sameState(a: AccountState, b: AccountState): boolean {
 class RemoteConnector implements Connector {
   private st: AccountState = { status: "stopped" };
   private client?: Client;
+  private about: ServerAbout | undefined;
   private connecting?: Promise<Client>;
   private refreshing?: Promise<boolean>;
   private timer?: ReturnType<typeof setTimeout>;
@@ -78,6 +81,10 @@ class RemoteConnector implements Connector {
         httpOrigin: httpOriginOf(server),
       });
     if (this.invalidUrl) this.setState({ status: "error", reason: this.invalidUrl });
+  }
+
+  describe(): ServerAbout | undefined {
+    return this.about;
   }
 
   state(): AccountState {
@@ -185,6 +192,7 @@ class RemoteConnector implements Connector {
       }
     }
     this.client = client;
+    this.about = serverAbout(client);
     this.setState({ status: "connected" });
     this.scheduleRefresh();
     return client;

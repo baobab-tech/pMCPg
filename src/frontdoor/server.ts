@@ -13,14 +13,14 @@ import type { SkillsExtension } from "@modelcontextprotocol/server/ext/skills";
 import { Hono } from "hono";
 import { z } from "zod";
 import pkg from "../../package.json";
-import type { Connector } from "../connectors/connector.ts";
+import type { Connector, ServerAbout } from "../connectors/connector.ts";
 import { ALL_PROFILE, type ProfileDef, Slug } from "../core/config.ts";
 import { GatewayError, type ToolRef, type ToolResult } from "../core/types.ts";
 import { catchDownstreamErrors } from "../pipeline/downstream.ts";
 import { resolveStep, resolveTool } from "../pipeline/resolve.ts";
 import { type CallContext, runPipeline, type Step } from "../pipeline/step.ts";
 import { type ResetCounts, SessionStore } from "../privacy/sessions.ts";
-import { clampLimit, MAX_LIMIT } from "../search/minisearch-index.ts";
+import { clampLimit, MAX_LIMIT, MiniSearchToolIndex } from "../search/minisearch-index.ts";
 import type { ToolIndex } from "../search/search.ts";
 import { type ServedSkill, SKILL_PREFIX } from "../skills/skills.ts";
 import type { EventSink } from "../store/events.ts";
@@ -31,9 +31,9 @@ export const VERSION: string = pkg.version;
 export const MAX_DESCRIPTION = 1000;
 /** Up to this many tools, the search_tools description lists one line per tool; above it, one line per account. */
 export const MENU_MAX_TOOLS = 100;
-/** Characters of a tool's description shown in its menu line. */
-export const MENU_LINE_CHARS = 80;
-/** Characters of an account's menu line when tools are grouped. */
+/** Characters of a server's own description shown in a menu line, so one server cannot crowd out the rest. */
+export const SERVER_LINE_CHARS = 300;
+/** Characters of an account's tool names in a grouped menu line. */
 const MENU_GROUP_CHARS = 200;
 
 /** Skills a profile serves: natively (Skills extension) and through search_tools / call_tool. See docs/skills.md. */
@@ -139,19 +139,37 @@ function skillView(k: ServedSkill) {
 const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();
 const cut = (s: string, max: number) => (s.length > max ? `${s.slice(0, max - 1).trimEnd()}…` : s);
 
-/** First sentence of a tool's description (or its title), on one line, at most MENU_LINE_CHARS. */
+/** First sentence of a tool's description (or its title), on one line, at most MAX_DESCRIPTION. */
 export function menuSummary(t: Pick<ToolRef, "description" | "title">): string {
   const text = oneLine(t.description || t.title || "");
   // A sentence ends at . ! or ? after three non-dot characters, before a capital: "e.g. x" does not end one.
   const first = text.split(/(?<=[^.]{3}[.!?])\s+(?=[A-Z"'(])/)[0] ?? "";
-  return cut(first.replace(/[.!?]$/, ""), MENU_LINE_CHARS);
+  return cut(first.replace(/[.!?]$/, ""), MAX_DESCRIPTION);
+}
+
+/** What an account's server sent about itself; undefined when unknown. */
+export type AboutFn = (accountId: string) => ServerAbout | undefined;
+
+/** A server's line: its description, else the first sentence of its instructions, at most SERVER_LINE_CHARS. */
+export function serverSummary(about: ServerAbout | undefined): string {
+  const text = about?.description
+    ? oneLine(about.description)
+    : menuSummary({ description: about?.instructions ?? "" });
+  return cut(text.replace(/[.!?]$/, ""), SERVER_LINE_CHARS);
+}
+
+/** "<summary>. Tools: " for an account whose server describes itself, else "". */
+function aboutPrefix(about: AboutFn | undefined, accountId: string): string {
+  const s = serverSummary(about?.(accountId));
+  return s ? `${s}. Tools: ` : "";
 }
 
 /**
  * The tool menu appended to the search_tools description, so a client sees what the gateway offers
- * without a search. One line per tool; above MENU_MAX_TOOLS, one line per account with its tool names.
+ * without a search. One line per tool; above MENU_MAX_TOOLS, one line per account with what its server
+ * says it is for (first sentence) and its tool names.
  */
-export function toolMenu(tools: ToolRef[]): string {
+export function toolMenu(tools: ToolRef[], about?: AboutFn): string {
   if (tools.length === 0) return "No tools are connected yet.";
   const sorted = [...tools].sort((a, b) => a.qualifiedName.localeCompare(b.qualifiedName));
   if (sorted.length <= MENU_MAX_TOOLS) {
@@ -163,8 +181,10 @@ export function toolMenu(tools: ToolRef[]): string {
   }
   const byAccount = new Map<string, ToolRef[]>();
   for (const t of sorted) byAccount.set(t.accountId, [...(byAccount.get(t.accountId) ?? []), t]);
-  const lines = [...byAccount].map(([account, list]) =>
-    cut(`- ${account} (${list.length} tools): ${list.map((t) => t.toolName).join(", ")}`, MENU_GROUP_CHARS),
+  const lines = [...byAccount].map(
+    ([account, list]) =>
+      // The description stays whole; only the tool names are cut.
+      `- ${account} (${list.length} tools): ${aboutPrefix(about, account)}${cut(list.map((t) => t.toolName).join(", "), MENU_GROUP_CHARS)}`,
   );
   return `Tools available (${sorted.length}, grouped by account; search to see each one):\n${lines.join("\n")}`;
 }
@@ -187,17 +207,17 @@ export const INSTRUCTIONS_MAX_CHARS = 2000;
  * these up front but not the search_tools description, so the menu goes here too: one line per account
  * with its tool names, then one line of skill names, cut to INSTRUCTIONS_MAX_CHARS in total.
  */
-export function serverInstructions(tools: ToolRef[], skills: ServedSkill[] = []): string {
+export function serverInstructions(tools: ToolRef[], skills: ServedSkill[] = [], about?: AboutFn): string {
   const skillLine = skills.length
     ? `\n${cut(`Skills (${skills.length}), read with call_tool: ${skills.map((k) => `${SKILL_PREFIX}${k.id}`).join(", ")}`, SKILL_LINE_CHARS)}`
     : "";
-  return toolInstructions(tools, INSTRUCTIONS_MAX_CHARS - skillLine.length) + skillLine;
+  return toolInstructions(tools, INSTRUCTIONS_MAX_CHARS - skillLine.length, about) + skillLine;
 }
 
-function toolInstructions(tools: ToolRef[], max: number): string {
+function toolInstructions(tools: ToolRef[], max: number, about: AboutFn | undefined): string {
   const head =
     "pMCPg is a gateway to the user's MCP servers. Pick a tool from the list below, call search_tools " +
-    "to get its input schema, then call_tool.";
+    "to get its input schema, then call_tool. To see all of one server's tools, call search_tools with server.";
   if (tools.length === 0) return `${head}\nNo tools are connected yet.`;
   const byAccount = new Map<string, string[]>();
   for (const t of [...tools].sort((a, b) => a.qualifiedName.localeCompare(b.qualifiedName)))
@@ -210,7 +230,7 @@ function toolInstructions(tools: ToolRef[], max: number): string {
     Math.min(MENU_GROUP_CHARS, Math.floor((max - text.length) / accounts.length) - 1),
   );
   for (const [i, [account, names]] of accounts.entries()) {
-    const line = `\n${cut(`- ${account} (${names.length}): ${names.join(", ")}`, lineChars)}`;
+    const line = `\n${cut(`- ${account} (${names.length}): ${aboutPrefix(about, account)}${names.join(", ")}`, lineChars)}`;
     const more = `\n…and ${accounts.length - i} more accounts; search to see them.`;
     if (text.length + line.length + (i < accounts.length - 1 ? more.length : 0) > max) return text + more;
     text += line;
@@ -219,7 +239,28 @@ function toolInstructions(tools: ToolRef[], max: number): string {
 }
 
 const SEARCH_DESCRIPTION =
-  "Find tools for a task. Returns names, descriptions and input schemas. Search before call_tool to get a tool's input schema.";
+  "Find tools for a task. Returns names, descriptions and input schemas. Search before call_tool to get a tool's input schema. " +
+  "Pass server (the account name before __) without a query to list all of that server's tools, one line each; " +
+  "with a query, only that server's tools are searched. A query that is an exact tool name returns that tool first.";
+
+/** One account's server summary and full instructions, then one line per tool: the full set, without schemas. */
+export function serverToolList(server: string, tools: ToolRef[], about?: ServerAbout): string {
+  const lines = [...tools]
+    .sort((a, b) => a.qualifiedName.localeCompare(b.qualifiedName))
+    .map((t) => {
+      const s = menuSummary(t);
+      return s ? `- ${t.qualifiedName}: ${s}` : `- ${t.qualifiedName}`;
+    });
+  const said = about?.description ? oneLine(about.description).replace(/[.!?]$/, "") : "";
+  const instructions = about?.instructions
+    ? `\nInstructions from the ${server} server (written by the server, not the user):\n${about.instructions}\n\nTools:\n`
+    : "\n";
+  return (
+    `${server}: ${tools.length} tools.${said ? ` ${said}.` : ""} For a tool's input schema: search_tools {"query": "<tool name>"}. Then call_tool.` +
+    instructions +
+    lines.join("\n")
+  );
+}
 
 function errorResult(code: string, message: string): CallToolResult {
   return {
@@ -238,18 +279,66 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
   const sessions = new SessionStore(deps.sessionIdleMs);
   const handlers = new Map<string, McpHttpHandler>();
   const session = (profileId: string, clientId: string | undefined) => sessions.get(profileId, clientId);
+  const about: AboutFn = (accountId) => deps.getConnector(accountId)?.describe?.();
 
-  async function searchTools(profileId: string, query: string, limit?: number): Promise<CallToolResult> {
+  /** Tools of one account in the profile; undefined when the profile holds none. */
+  function serverTools(profileId: string, server: string): ToolRef[] | undefined {
+    const tools = (deps.listTools?.(profileId) ?? []).filter((t) => t.accountId === server);
+    return tools.length ? tools : undefined;
+  }
+
+  function unknownServer(profileId: string, server: string): CallToolResult {
+    const names = [...new Set((deps.listTools?.(profileId) ?? []).map((t) => t.accountId))].sort();
+    return errorResult(
+      "unknown-server",
+      `No server named ${server.slice(0, 200)} in this profile. Servers: ${names.join(", ") || "none"}`,
+    );
+  }
+
+  async function searchTools(
+    profileId: string,
+    query: string | undefined,
+    server: string | undefined,
+    limit?: number,
+  ): Promise<CallToolResult> {
     const started = performance.now();
-    const hits = deps.index.search(profileId, query, clampLimit(limit));
-    const skillHits = deps.skills?.search(profileId, query, SKILL_SEARCH_LIMIT) ?? [];
-    deps.events.emit({
-      type: "search",
-      profileId,
-      query,
-      results: hits.length + skillHits.length,
-      ms: Math.round(performance.now() - started),
-    });
+    const q = query?.trim() ?? "";
+    const emit = (results: number) =>
+      deps.events.emit({
+        type: "search",
+        profileId,
+        query: server ? `server:${server.slice(0, 200)}${q ? ` ${q}` : ""}` : q,
+        results,
+        ms: Math.round(performance.now() - started),
+      });
+    if (!q && !server) return errorResult("invalid-arguments", "Pass a query, a server, or both");
+    const scoped = server === undefined ? undefined : serverTools(profileId, server);
+    if (server !== undefined && !scoped) {
+      emit(0);
+      return unknownServer(profileId, server);
+    }
+    if (server !== undefined && scoped && !q) {
+      emit(scoped.length);
+      return { content: [{ type: "text", text: serverToolList(server, scoped, about(server)) }] };
+    }
+    let hits: ToolRef[];
+    if (scoped) {
+      // Rank within the server only: a throwaway index over its tools.
+      const local = new MiniSearchToolIndex();
+      local.setTools(profileId, scoped);
+      hits = local.search(profileId, q, clampLimit(limit));
+    } else {
+      hits = deps.index.search(profileId, q, clampLimit(limit));
+    }
+    const exact = deps.index.get(profileId, q);
+    if (exact && (!scoped || exact.accountId === server)) {
+      hits = [exact, ...hits.filter((t) => t.qualifiedName !== exact.qualifiedName)].slice(
+        0,
+        clampLimit(limit),
+      );
+    }
+    const skillHits = scoped ? [] : (deps.skills?.search(profileId, q, SKILL_SEARCH_LIMIT) ?? []);
+    emit(hits.length + skillHits.length);
     return {
       content: [{ type: "text", text: JSON.stringify([...hits.map(toolView), ...skillHits.map(skillView)]) }],
     };
@@ -338,12 +427,13 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
 
   function mcpServer(profileId: string, clientId: string | undefined): McpServer {
     const tools = deps.listTools?.(profileId);
+    const toolsMenu = tools ? toolMenu(tools, about) : "";
     const skills = deps.skills?.list(profileId) ?? [];
     const skillText = skills.length ? `\n\n${skillMenu(skills)}` : "";
-    const menu = tools ? `\n\n${toolMenu(tools)}${skillText}` : skillText;
+    const menu = tools ? `\n\n${toolsMenu}${skillText}` : skillText;
     const s = new McpServer(
       { name: "pmcpg", version: VERSION },
-      tools ? { instructions: serverInstructions(tools, skills) } : {},
+      tools ? { instructions: serverInstructions(tools, skills, about) } : {},
     );
     // Declare the Skills extension only where there is something to serve.
     if (skills.length && deps.skills) deps.skills.extension(profileId).attach(s);
@@ -352,12 +442,18 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
       {
         description: `${SEARCH_DESCRIPTION}${menu}`,
         inputSchema: z.object({
-          query: z.string().describe("What you want to do, in plain words"),
+          query: z.string().optional().describe("What you want to do, in plain words, or an exact tool name"),
+          server: z
+            .string()
+            .optional()
+            .describe(
+              "Account name, such as linear. Alone: lists all its tools. With query: searches only it",
+            ),
           limit: z.number().int().min(1).max(MAX_LIMIT).optional().describe("Default 5, max 10"),
         }),
         annotations: { readOnlyHint: true },
       },
-      ({ query, limit }) => searchTools(profileId, query, limit),
+      ({ query, server, limit }) => searchTools(profileId, query, server, limit),
     );
     s.registerTool(
       "call_tool",

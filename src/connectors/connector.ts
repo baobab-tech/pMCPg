@@ -17,6 +17,14 @@ export interface DownstreamTool {
 /** A skill entry as the server lists it (MCP Skills extension, `skills/list`): SKILL.md URI, frontmatter, files. */
 export type DownstreamSkill = Skill;
 
+/** What a server sent about itself at initialize. */
+export interface ServerAbout {
+  /** serverInfo.description: a short summary. */
+  description?: string;
+  /** Server instructions: how to use its tools. */
+  instructions?: string;
+}
+
 /** One live connection to one server, signed in as one account. */
 export interface Connector {
   readonly accountId: string;
@@ -31,6 +39,11 @@ export interface Connector {
   listSkills?(signal?: AbortSignal): Promise<DownstreamSkill[]>;
   /** One file of a listed skill, checked against the entry's size and digest. Throws on a mismatch. */
   readSkillFile?(skill: DownstreamSkill, uri: string, signal?: AbortSignal): Promise<Uint8Array>;
+  /**
+   * What the server says about itself at the last connect: serverInfo.description and its instructions.
+   * Upstream text. Undefined before the first connect. Optional so fakes stay valid.
+   */
+  describe?(): ServerAbout | undefined;
   /** Called when the server reports tools/list_changed or the cached list expires. */
   onToolsChanged(listener: () => void): () => void;
   onStateChange(listener: (s: AccountState) => void): () => void;

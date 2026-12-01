@@ -3,7 +3,7 @@ import pkg from "../../package.json";
 import type { ToolRef } from "../../src/core/types.ts";
 import {
   INSTRUCTIONS_MAX_CHARS,
-  MENU_LINE_CHARS,
+  MAX_DESCRIPTION,
   MENU_MAX_TOOLS,
   menuSummary,
   serverInstructions,
@@ -37,9 +37,10 @@ describe("menuSummary", () => {
   test("falls back to the title", () => {
     expect(menuSummary({ description: "", title: "Post message" })).toBe("Post message");
   });
-  test("cuts long text", () => {
-    const s = menuSummary({ description: "x".repeat(500) });
-    expect(s.length).toBe(MENU_LINE_CHARS);
+  test("keeps a long first sentence whole, up to MAX_DESCRIPTION", () => {
+    expect(menuSummary({ description: `${"word ".repeat(40)}end. Next.` })).toBe(`${"word ".repeat(40)}end`);
+    const s = menuSummary({ description: "x".repeat(5000) });
+    expect(s.length).toBe(MAX_DESCRIPTION);
     expect(s.endsWith("…")).toBe(true);
   });
 });
@@ -62,7 +63,8 @@ describe("toolMenu", () => {
     expect(lines[0]).toContain(`Tools available (${MENU_MAX_TOOLS + 2}, grouped by account`);
     expect(lines).toHaveLength(3);
     expect(lines[1]).toStartWith(`- big (${MENU_MAX_TOOLS + 1} tools): t0, t1`);
-    expect(lines[1]?.length).toBeLessThanOrEqual(200);
+    // The tool names are cut at 200 characters, after the "- big (101 tools): " prefix.
+    expect(lines[1]?.slice(`- big (${MENU_MAX_TOOLS + 1} tools): `.length).length).toBe(200);
     expect(lines[2]).toBe("- mail (1 tools): send");
   });
 });

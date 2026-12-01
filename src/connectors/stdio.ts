@@ -4,7 +4,8 @@ import { Client, ProtocolError, SdkError, SdkErrorCode } from "@modelcontextprot
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
 import type { AccountDef, ServerDef } from "../core/config.ts";
 import { type AccountState, GatewayError, type ToolResult } from "../core/types.ts";
-import type { Connector, ConnectorDeps, DownstreamSkill, DownstreamTool } from "./connector.ts";
+import { serverAbout } from "./about.ts";
+import type { Connector, ConnectorDeps, DownstreamSkill, DownstreamTool, ServerAbout } from "./connector.ts";
 import { listServerSkills, readServerSkillFile, SKILLS_CLIENT_CAPABILITIES } from "./skills.ts";
 import { buildEnv, effectivePath, resolveArgs, resolveCommand } from "./stdio-env.ts";
 import { descendants, killAll, taskkillTree } from "./stdio-tree.ts";
@@ -53,6 +54,7 @@ interface Running {
 class Stdio implements StdioConnector {
   private current: AccountState = { status: "stopped" };
   private running: Running | undefined;
+  private about: ServerAbout | undefined;
   private starting: Promise<Running> | undefined;
   private stopping: Promise<void> | undefined;
   private started = false;
@@ -79,6 +81,10 @@ class Stdio implements StdioConnector {
     this.firstStartTimeoutMs = options.firstStartTimeoutMs ?? 120_000;
     this.startTimeoutMs = options.startTimeoutMs ?? 30_000;
     this.stderrLines = options.stderrLines ?? 200;
+  }
+
+  describe(): ServerAbout | undefined {
+    return this.about;
   }
 
   state(): AccountState {
@@ -237,6 +243,7 @@ class Stdio implements StdioConnector {
       exitCode = code;
     });
     const running: Running = { client, transport, pid };
+    this.about = serverAbout(client);
     client.onclose = () => {
       if (this.running !== running) return;
       this.running = undefined;
