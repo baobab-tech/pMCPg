@@ -31,6 +31,12 @@ export interface Connector {
   listSkills?(signal?: AbortSignal): Promise<DownstreamSkill[]>;
   /** One file of a listed skill, checked against the entry's size and digest. Throws on a mismatch. */
   readSkillFile?(skill: DownstreamSkill, uri: string, signal?: AbortSignal): Promise<Uint8Array>;
+  /**
+   * What the server says it is for: its serverInfo.description, else its instructions, as sent at the
+   * last connect. Upstream text, shown to the model only as a first sentence. Undefined before the first
+   * connect or when the server sent neither. Optional so fakes stay valid.
+   */
+  describe?(): string | undefined;
   /** Called when the server reports tools/list_changed or the cached list expires. */
   onToolsChanged(listener: () => void): () => void;
   onStateChange(listener: (s: AccountState) => void): () => void;

@@ -147,11 +147,21 @@ export function menuSummary(t: Pick<ToolRef, "description" | "title">): string {
   return cut(first.replace(/[.!?]$/, ""), MENU_LINE_CHARS);
 }
 
+/** What an account's server says it is for (raw upstream text); undefined when unknown. */
+export type AboutFn = (accountId: string) => string | undefined;
+
+/** "<first sentence>. Tools: " for an account whose server describes itself, else "". */
+function aboutPrefix(about: AboutFn | undefined, accountId: string): string {
+  const s = menuSummary({ description: about?.(accountId) ?? "" });
+  return s ? `${s}. Tools: ` : "";
+}
+
 /**
  * The tool menu appended to the search_tools description, so a client sees what the gateway offers
- * without a search. One line per tool; above MENU_MAX_TOOLS, one line per account with its tool names.
+ * without a search. One line per tool; above MENU_MAX_TOOLS, one line per account with what its server
+ * says it is for (first sentence) and its tool names.
  */
-export function toolMenu(tools: ToolRef[]): string {
+export function toolMenu(tools: ToolRef[], about?: AboutFn): string {
   if (tools.length === 0) return "No tools are connected yet.";
   const sorted = [...tools].sort((a, b) => a.qualifiedName.localeCompare(b.qualifiedName));
   if (sorted.length <= MENU_MAX_TOOLS) {
@@ -164,7 +174,10 @@ export function toolMenu(tools: ToolRef[]): string {
   const byAccount = new Map<string, ToolRef[]>();
   for (const t of sorted) byAccount.set(t.accountId, [...(byAccount.get(t.accountId) ?? []), t]);
   const lines = [...byAccount].map(([account, list]) =>
-    cut(`- ${account} (${list.length} tools): ${list.map((t) => t.toolName).join(", ")}`, MENU_GROUP_CHARS),
+    cut(
+      `- ${account} (${list.length} tools): ${aboutPrefix(about, account)}${list.map((t) => t.toolName).join(", ")}`,
+      MENU_GROUP_CHARS,
+    ),
   );
   return `Tools available (${sorted.length}, grouped by account; search to see each one):\n${lines.join("\n")}`;
 }
@@ -187,14 +200,14 @@ export const INSTRUCTIONS_MAX_CHARS = 2000;
  * these up front but not the search_tools description, so the menu goes here too: one line per account
  * with its tool names, then one line of skill names, cut to INSTRUCTIONS_MAX_CHARS in total.
  */
-export function serverInstructions(tools: ToolRef[], skills: ServedSkill[] = []): string {
+export function serverInstructions(tools: ToolRef[], skills: ServedSkill[] = [], about?: AboutFn): string {
   const skillLine = skills.length
     ? `\n${cut(`Skills (${skills.length}), read with call_tool: ${skills.map((k) => `${SKILL_PREFIX}${k.id}`).join(", ")}`, SKILL_LINE_CHARS)}`
     : "";
-  return toolInstructions(tools, INSTRUCTIONS_MAX_CHARS - skillLine.length) + skillLine;
+  return toolInstructions(tools, INSTRUCTIONS_MAX_CHARS - skillLine.length, about) + skillLine;
 }
 
-function toolInstructions(tools: ToolRef[], max: number): string {
+function toolInstructions(tools: ToolRef[], max: number, about: AboutFn | undefined): string {
   const head =
     "pMCPg is a gateway to the user's MCP servers. Pick a tool from the list below, call search_tools " +
     "to get its input schema, then call_tool. To see all of one server's tools, call search_tools with server.";
@@ -210,7 +223,7 @@ function toolInstructions(tools: ToolRef[], max: number): string {
     Math.min(MENU_GROUP_CHARS, Math.floor((max - text.length) / accounts.length) - 1),
   );
   for (const [i, [account, names]] of accounts.entries()) {
-    const line = `\n${cut(`- ${account} (${names.length}): ${names.join(", ")}`, lineChars)}`;
+    const line = `\n${cut(`- ${account} (${names.length}): ${aboutPrefix(about, account)}${names.join(", ")}`, lineChars)}`;
     const more = `\n…and ${accounts.length - i} more accounts; search to see them.`;
     if (text.length + line.length + (i < accounts.length - 1 ? more.length : 0) > max) return text + more;
     text += line;
@@ -224,15 +237,16 @@ const SEARCH_DESCRIPTION =
   "with a query, only that server's tools are searched. A query that is an exact tool name returns that tool first.";
 
 /** One line per tool of one account: the full set, without schemas. */
-export function serverToolList(server: string, tools: ToolRef[]): string {
+export function serverToolList(server: string, tools: ToolRef[], about?: string): string {
   const lines = [...tools]
     .sort((a, b) => a.qualifiedName.localeCompare(b.qualifiedName))
     .map((t) => {
       const s = menuSummary(t);
       return s ? `- ${t.qualifiedName}: ${s}` : `- ${t.qualifiedName}`;
     });
+  const said = menuSummary({ description: about ?? "" });
   return (
-    `${server}: ${tools.length} tools. For a tool's input schema: search_tools {"query": "<tool name>"}. Then call_tool.\n` +
+    `${server}: ${tools.length} tools.${said ? ` ${said}.` : ""} For a tool's input schema: search_tools {"query": "<tool name>"}. Then call_tool.\n` +
     lines.join("\n")
   );
 }
@@ -254,6 +268,7 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
   const sessions = new SessionStore(deps.sessionIdleMs);
   const handlers = new Map<string, McpHttpHandler>();
   const session = (profileId: string, clientId: string | undefined) => sessions.get(profileId, clientId);
+  const about: AboutFn = (accountId) => deps.getConnector(accountId)?.describe?.();
 
   /** Tools of one account in the profile; undefined when the profile holds none. */
   function serverTools(profileId: string, server: string): ToolRef[] | undefined {
@@ -293,7 +308,7 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
     }
     if (server !== undefined && scoped && !q) {
       emit(scoped.length);
-      return { content: [{ type: "text", text: serverToolList(server, scoped) }] };
+      return { content: [{ type: "text", text: serverToolList(server, scoped, about(server)) }] };
     }
     let hits: ToolRef[];
     if (scoped) {
@@ -401,12 +416,13 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
 
   function mcpServer(profileId: string, clientId: string | undefined): McpServer {
     const tools = deps.listTools?.(profileId);
+    const toolsMenu = tools ? toolMenu(tools, about) : "";
     const skills = deps.skills?.list(profileId) ?? [];
     const skillText = skills.length ? `\n\n${skillMenu(skills)}` : "";
-    const menu = tools ? `\n\n${toolMenu(tools)}${skillText}` : skillText;
+    const menu = tools ? `\n\n${toolsMenu}${skillText}` : skillText;
     const s = new McpServer(
       { name: "pmcpg", version: VERSION },
-      tools ? { instructions: serverInstructions(tools, skills) } : {},
+      tools ? { instructions: serverInstructions(tools, skills, about) } : {},
     );
     // Declare the Skills extension only where there is something to serve.
     if (skills.length && deps.skills) deps.skills.extension(profileId).attach(s);
