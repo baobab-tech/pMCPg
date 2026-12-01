@@ -5,7 +5,7 @@ import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
 import type { AccountDef, ServerDef } from "../core/config.ts";
 import { type AccountState, GatewayError, type ToolResult } from "../core/types.ts";
 import { serverAbout } from "./about.ts";
-import type { Connector, ConnectorDeps, DownstreamSkill, DownstreamTool } from "./connector.ts";
+import type { Connector, ConnectorDeps, DownstreamSkill, DownstreamTool, ServerAbout } from "./connector.ts";
 import { listServerSkills, readServerSkillFile, SKILLS_CLIENT_CAPABILITIES } from "./skills.ts";
 import { buildEnv, effectivePath, resolveArgs, resolveCommand } from "./stdio-env.ts";
 import { descendants, killAll, taskkillTree } from "./stdio-tree.ts";
@@ -54,7 +54,7 @@ interface Running {
 class Stdio implements StdioConnector {
   private current: AccountState = { status: "stopped" };
   private running: Running | undefined;
-  private about: string | undefined;
+  private about: ServerAbout | undefined;
   private starting: Promise<Running> | undefined;
   private stopping: Promise<void> | undefined;
   private started = false;
@@ -83,7 +83,7 @@ class Stdio implements StdioConnector {
     this.stderrLines = options.stderrLines ?? 200;
   }
 
-  describe(): string | undefined {
+  describe(): ServerAbout | undefined {
     return this.about;
   }
 

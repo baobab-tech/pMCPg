@@ -13,7 +13,7 @@ import type { SkillsExtension } from "@modelcontextprotocol/server/ext/skills";
 import { Hono } from "hono";
 import { z } from "zod";
 import pkg from "../../package.json";
-import type { Connector } from "../connectors/connector.ts";
+import type { Connector, ServerAbout } from "../connectors/connector.ts";
 import { ALL_PROFILE, type ProfileDef, Slug } from "../core/config.ts";
 import { GatewayError, type ToolRef, type ToolResult } from "../core/types.ts";
 import { catchDownstreamErrors } from "../pipeline/downstream.ts";
@@ -31,9 +31,9 @@ export const VERSION: string = pkg.version;
 export const MAX_DESCRIPTION = 1000;
 /** Up to this many tools, the search_tools description lists one line per tool; above it, one line per account. */
 export const MENU_MAX_TOOLS = 100;
-/** Characters of a tool's description shown in its menu line. */
-export const MENU_LINE_CHARS = 80;
-/** Characters of an account's menu line when tools are grouped. */
+/** Characters of a server's own description shown in a menu line, so one server cannot crowd out the rest. */
+export const SERVER_LINE_CHARS = 300;
+/** Characters of an account's tool names in a grouped menu line. */
 const MENU_GROUP_CHARS = 200;
 
 /** Skills a profile serves: natively (Skills extension) and through search_tools / call_tool. See docs/skills.md. */
@@ -139,20 +139,28 @@ function skillView(k: ServedSkill) {
 const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();
 const cut = (s: string, max: number) => (s.length > max ? `${s.slice(0, max - 1).trimEnd()}…` : s);
 
-/** First sentence of a tool's description (or its title), on one line, at most MENU_LINE_CHARS. */
+/** First sentence of a tool's description (or its title), on one line, at most MAX_DESCRIPTION. */
 export function menuSummary(t: Pick<ToolRef, "description" | "title">): string {
   const text = oneLine(t.description || t.title || "");
   // A sentence ends at . ! or ? after three non-dot characters, before a capital: "e.g. x" does not end one.
   const first = text.split(/(?<=[^.]{3}[.!?])\s+(?=[A-Z"'(])/)[0] ?? "";
-  return cut(first.replace(/[.!?]$/, ""), MENU_LINE_CHARS);
+  return cut(first.replace(/[.!?]$/, ""), MAX_DESCRIPTION);
 }
 
-/** What an account's server says it is for (raw upstream text); undefined when unknown. */
-export type AboutFn = (accountId: string) => string | undefined;
+/** What an account's server sent about itself; undefined when unknown. */
+export type AboutFn = (accountId: string) => ServerAbout | undefined;
 
-/** "<first sentence>. Tools: " for an account whose server describes itself, else "". */
+/** A server's line: its description, else the first sentence of its instructions, at most SERVER_LINE_CHARS. */
+export function serverSummary(about: ServerAbout | undefined): string {
+  const text = about?.description
+    ? oneLine(about.description)
+    : menuSummary({ description: about?.instructions ?? "" });
+  return cut(text.replace(/[.!?]$/, ""), SERVER_LINE_CHARS);
+}
+
+/** "<summary>. Tools: " for an account whose server describes itself, else "". */
 function aboutPrefix(about: AboutFn | undefined, accountId: string): string {
-  const s = menuSummary({ description: about?.(accountId) ?? "" });
+  const s = serverSummary(about?.(accountId));
   return s ? `${s}. Tools: ` : "";
 }
 
@@ -173,11 +181,10 @@ export function toolMenu(tools: ToolRef[], about?: AboutFn): string {
   }
   const byAccount = new Map<string, ToolRef[]>();
   for (const t of sorted) byAccount.set(t.accountId, [...(byAccount.get(t.accountId) ?? []), t]);
-  const lines = [...byAccount].map(([account, list]) =>
-    cut(
-      `- ${account} (${list.length} tools): ${aboutPrefix(about, account)}${list.map((t) => t.toolName).join(", ")}`,
-      MENU_GROUP_CHARS,
-    ),
+  const lines = [...byAccount].map(
+    ([account, list]) =>
+      // The description stays whole; only the tool names are cut.
+      `- ${account} (${list.length} tools): ${aboutPrefix(about, account)}${cut(list.map((t) => t.toolName).join(", "), MENU_GROUP_CHARS)}`,
   );
   return `Tools available (${sorted.length}, grouped by account; search to see each one):\n${lines.join("\n")}`;
 }
@@ -236,17 +243,21 @@ const SEARCH_DESCRIPTION =
   "Pass server (the account name before __) without a query to list all of that server's tools, one line each; " +
   "with a query, only that server's tools are searched. A query that is an exact tool name returns that tool first.";
 
-/** One line per tool of one account: the full set, without schemas. */
-export function serverToolList(server: string, tools: ToolRef[], about?: string): string {
+/** One account's server summary and full instructions, then one line per tool: the full set, without schemas. */
+export function serverToolList(server: string, tools: ToolRef[], about?: ServerAbout): string {
   const lines = [...tools]
     .sort((a, b) => a.qualifiedName.localeCompare(b.qualifiedName))
     .map((t) => {
       const s = menuSummary(t);
       return s ? `- ${t.qualifiedName}: ${s}` : `- ${t.qualifiedName}`;
     });
-  const said = menuSummary({ description: about ?? "" });
+  const said = about?.description ? oneLine(about.description).replace(/[.!?]$/, "") : "";
+  const instructions = about?.instructions
+    ? `\nInstructions from the ${server} server (written by the server, not the user):\n${about.instructions}\n\nTools:\n`
+    : "\n";
   return (
-    `${server}: ${tools.length} tools.${said ? ` ${said}.` : ""} For a tool's input schema: search_tools {"query": "<tool name>"}. Then call_tool.\n` +
+    `${server}: ${tools.length} tools.${said ? ` ${said}.` : ""} For a tool's input schema: search_tools {"query": "<tool name>"}. Then call_tool.` +
+    instructions +
     lines.join("\n")
   );
 }

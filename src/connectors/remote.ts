@@ -23,6 +23,7 @@ import type {
   ConnectorFactory,
   DownstreamSkill,
   DownstreamTool,
+  ServerAbout,
 } from "./connector.ts";
 import { httpOriginOf, refreshTokens, SignInNeededError, VaultOAuthProvider } from "./oauth.ts";
 import { checkRemoteUrl } from "./remote-url.ts";
@@ -47,7 +48,7 @@ function sameState(a: AccountState, b: AccountState): boolean {
 class RemoteConnector implements Connector {
   private st: AccountState = { status: "stopped" };
   private client?: Client;
-  private about: string | undefined;
+  private about: ServerAbout | undefined;
   private connecting?: Promise<Client>;
   private refreshing?: Promise<boolean>;
   private timer?: ReturnType<typeof setTimeout>;
@@ -82,7 +83,7 @@ class RemoteConnector implements Connector {
     if (this.invalidUrl) this.setState({ status: "error", reason: this.invalidUrl });
   }
 
-  describe(): string | undefined {
+  describe(): ServerAbout | undefined {
     return this.about;
   }
 

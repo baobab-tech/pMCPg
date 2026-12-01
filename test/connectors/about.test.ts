@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import path from "node:path";
 import type { Client } from "@modelcontextprotocol/client";
-import { serverAbout } from "../../src/connectors/about.ts";
+import { ABOUT_MAX_CHARS, serverAbout } from "../../src/connectors/about.ts";
 import { createStdioConnector, type StdioConnector } from "../../src/connectors/stdio.ts";
 import { AccountDef, ServerDef } from "../../src/core/config.ts";
 
@@ -14,18 +14,20 @@ const client = (description?: string, instructions?: string) =>
   }) as unknown as Client;
 
 describe("serverAbout", () => {
-  test("prefers serverInfo.description", () => {
-    expect(serverAbout(client("Tracks issues.", "Use list first."))).toBe("Tracks issues.");
+  test("keeps description and instructions, trimmed", () => {
+    expect(serverAbout(client(" Tracks issues. ", "Use list first.\nThen get."))).toEqual({
+      description: "Tracks issues.",
+      instructions: "Use list first.\nThen get.",
+    });
   });
-  test("falls back to the instructions", () => {
-    expect(serverAbout(client(undefined, "  Use list first. "))).toBe("Use list first.");
-    expect(serverAbout(client("   ", "Use list first."))).toBe("Use list first.");
+  test("leaves out empty fields", () => {
+    expect(serverAbout(client("   ", "Use list first."))).toEqual({ instructions: "Use list first." });
+    expect(serverAbout(client())).toEqual({});
   });
-  test("undefined when the server sent neither", () => {
-    expect(serverAbout(client())).toBeUndefined();
-  });
-  test("keeps at most 2,000 characters", () => {
-    expect(serverAbout(client("x".repeat(5000)))?.length).toBe(2000);
+  test("bounds each field", () => {
+    const got = serverAbout(client("x".repeat(30_000), "y".repeat(30_000)));
+    expect(got.description?.length).toBe(ABOUT_MAX_CHARS);
+    expect(got.instructions?.length).toBe(ABOUT_MAX_CHARS);
   });
 });
 
@@ -61,16 +63,19 @@ describe("stdio connector describe()", () => {
     const c = connector("both");
     expect(c.describe?.()).toBeUndefined();
     await c.listTools();
-    expect(c.describe?.()).toBe("Short links and upload links. Second sentence.");
+    expect(c.describe?.()).toEqual({
+      description: "Short links and upload links. Second sentence.",
+      instructions: "Use shorten_url for links.\nMore rules here.",
+    });
   });
   test("the instructions when the server has no description", async () => {
     const c = connector("instructions");
     await c.listTools();
-    expect(c.describe?.()).toBe("Use shorten_url for links.\nMore rules here.");
+    expect(c.describe?.()).toEqual({ instructions: "Use shorten_url for links.\nMore rules here." });
   });
-  test("undefined when the server sent neither", async () => {
+  test("empty when the server sent neither", async () => {
     const c = connector("none");
     await c.listTools();
-    expect(c.describe?.()).toBeUndefined();
+    expect(c.describe?.()).toEqual({});
   });
 });
