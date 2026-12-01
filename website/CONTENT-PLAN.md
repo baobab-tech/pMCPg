@@ -24,7 +24,7 @@ Right side: the **3D layer stack**. Three stacked, tilted glass panels:
 
 The stack plays one real example in 5 steps, with a caption card under it and step bars: Claude Desktop, a Research profile, DevExplorer (IATI aid data) and OpenAlex (papers). A glowing packet travels between the chips: ask → `search_tools` (OpenAlex has no matching tools, so it stays out) → `call_tool` to DevExplorer through policy and keychain → `call_tool` to a custom CRM MCP, contact email masked → answer, activity log records 1 search and 2 calls. The stack tilts with the pointer and spreads apart as you scroll.
 
-Under the hero: install command block with a copy button, OS tabs (macOS/Linux · Windows).
+Under the hero: the install command for the visitor's computer (detected), with a copy button and an "On Windows?" / "On a Mac or Linux?" switch.
 
 ## 2. Before / after
 
@@ -79,11 +79,15 @@ Two columns.
 
 Logos/wordmarks as text chips: Claude Desktop, Claude Code, VS Code, LM Studio. Note: claude.ai, ChatGPT and Gemini are on the roadmap (opt-in tunnel); their connectors can be pasted as URLs today.
 
-## 9. Install
+## 9. What's new
 
-Tabs: One line (macOS/Linux, Windows) · npm · Homebrew · Docker (compose snippet). Commands copied verbatim from `docs/install.md`. Note: v0.1 binaries are not code-signed; the one-line installer handles this.
+The last two releases, 2 to 4 plain-words lines each, newest first, and a link to every release on GitHub. Lines live in `components/whats-new.tsx`: add the newest release at the top and drop the oldest.
 
-## 10. Footer
+## 10. Install
+
+One card: "Install on <detected OS>" and that OS's one-line command. Under it, three buttons, each opening one panel: Download the file instead (steps for that computer) · Another computer (all platforms, Alpine / musl, all releases) · npm, Homebrew, Docker. Commands copied verbatim from `docs/install.md`. Note: v0.1 binaries are not code-signed; the one-line installer handles this.
+
+## 11. Footer
 
 Apache 2.0 · GitHub · Docs · Security · Roadmap · "Built by Baobab Tech, with a focus on social impact organizations."
 

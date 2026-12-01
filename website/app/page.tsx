@@ -6,7 +6,9 @@ import { AskAi } from "@/components/ask-ai";
 import { BeforeAfter } from "@/components/before-after";
 import { HeroCta } from "@/components/hero-cta";
 import { LiveExample } from "@/components/live-example";
-import { Features, HowItWorks, Install, InstallTabs, Privacy, Teams } from "@/components/sections";
+import { QuickInstall } from "@/components/download";
+import { Features, HowItWorks, Install, Privacy, Teams } from "@/components/sections";
+import { WhatsNew } from "@/components/whats-new";
 
 export default async function Home() {
   const release = await latestRelease();
@@ -33,7 +35,7 @@ export default async function Home() {
               </div>
               <HeroCta />
               <div className="mt-7 max-w-xl">
-                <InstallTabs compact />
+                <QuickInstall />
               </div>
             </div>
             <BeforeAfter />
@@ -58,6 +60,7 @@ export default async function Home() {
         <Features />
         <Privacy />
         <Teams />
+        <WhatsNew />
         <Install release={release} />
       </main>
     </AudienceProvider>
