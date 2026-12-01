@@ -76,7 +76,7 @@ const UNPACK: Record<Os, React.ReactNode> = {
   ),
 };
 
-type Panel = "file" | "other" | "dev";
+type Panel = "file" | "dev";
 
 export function Download({ release }: { release: Release }) {
   const guess = useDetected();
@@ -94,7 +94,6 @@ export function Download({ release }: { release: Release }) {
 
   const PANELS: { id: Panel; label: string }[] = [
     { id: "file", label: "Download the file instead" },
-    { id: "other", label: "Another computer" },
     { id: "dev", label: "npm, Homebrew, Docker" },
   ];
 
@@ -198,67 +197,6 @@ export function Download({ release }: { release: Release }) {
           </ol>
         )}
 
-        {panel === "other" && (
-          <div id="dl-other" className="mt-5">
-            <p className="mb-3 text-sm text-muted-foreground">
-              Pick a computer to see its install command, or download its file.
-            </p>
-            <div className="grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-2 md:grid-cols-3">
-              {MAIN.map((x) => {
-                const I = OS_ICON[osOf(x.id)];
-                const href = release.files[x.id];
-                return (
-                  <div
-                    key={x.id}
-                    className={cn(
-                      "flex items-center justify-between gap-2 rounded-xl border py-1.5 pr-1.5 pl-3 text-sm",
-                      x.id === target && "border-brand",
-                    )}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setPicked(x.id)}
-                      className="flex min-w-0 items-center gap-2.5 text-left hover:text-brand"
-                    >
-                      <I className="size-4 shrink-0 text-muted-foreground" />
-                      <span className="truncate">{x.label}</span>
-                    </button>
-                    {href && (
-                      <a
-                        href={href}
-                        aria-label={`Download for ${x.label}`}
-                        className="grid size-8 shrink-0 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-brand"
-                      >
-                        <DownloadIcon className="size-4" />
-                      </a>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-            <p className="mt-3 text-xs text-muted-foreground">
-              <AlpineIcon className="mr-1 inline size-3.5 align-[-2px]" />
-              Alpine / musl:{" "}
-              {MUSL.map((x, i) => (
-                <span key={x.id}>
-                  {i > 0 && " · "}
-                  {release.files[x.id] ? (
-                    <a href={release.files[x.id]} className="text-brand underline underline-offset-3">
-                      {x.id.includes("arm64") ? "ARM64" : "x64"}
-                    </a>
-                  ) : (
-                    x.label
-                  )}
-                </span>
-              ))}
-              {" · "}
-              <a href={RELEASE} className="text-brand underline underline-offset-3">
-                All releases and checksums
-              </a>
-            </p>
-          </div>
-        )}
-
         {panel === "dev" && (
           <div id="dl-dev" className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-3">
             {[
@@ -276,6 +214,44 @@ export function Download({ release }: { release: Release }) {
             ))}
           </div>
         )}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-2 rounded-xl border bg-card/60 px-3 py-2 text-sm">
+        <span className="mr-1 text-xs text-muted-foreground">Other platforms</span>
+        {MAIN.map((x) => {
+          const I = OS_ICON[osOf(x.id)];
+          return (
+            <button
+              key={x.id}
+              type="button"
+              aria-pressed={x.id === target}
+              onClick={() => setPicked(x.id)}
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs transition-colors",
+                x.id === target
+                  ? "border-brand bg-brand-soft text-foreground"
+                  : "border-transparent text-muted-foreground hover:border-brand/50 hover:text-foreground",
+              )}
+            >
+              <I className="size-3.5" />
+              {x.label}
+            </button>
+          );
+        })}
+        <span className="inline-flex items-center gap-1.5 px-1 text-xs text-muted-foreground">
+          <AlpineIcon className="size-3.5" />
+          Alpine:
+          {MUSL.map((x) =>
+            release.files[x.id] ? (
+              <a key={x.id} href={release.files[x.id]} className="text-brand underline underline-offset-3">
+                {x.id.includes("arm64") ? "ARM64" : "x64"}
+              </a>
+            ) : null,
+          )}
+        </span>
+        <a href={RELEASE} className="ml-auto px-1 text-xs text-brand underline underline-offset-3">
+          All releases and checksums
+        </a>
       </div>
     </div>
   );

@@ -4,7 +4,7 @@ One page. Dark by default, light supported (follows the OS, toggle in the header
 
 ## 0. Header (sticky, blurred)
 
-Logo · How it works · Privacy · Teams · Install · GitHub (star link) · `v0.1.3` badge linking to the latest release.
+Logo · `v0.1.8 ⤓` badge (jumps to Install) · "What's new" pill that wiggles every few seconds (jumps to What's new; still with reduced motion) · How it works · Privacy · Teams · Catalog · Guides · Why · GitHub icon · theme toggle.
 
 ## 1. Hero
 
@@ -85,7 +85,7 @@ The last two releases, 2 to 4 plain-words lines each, newest first, and a link t
 
 ## 10. Install
 
-One card: "Install on <detected OS>" and that OS's one-line command. Under it, three buttons, each opening one panel: Download the file instead (steps for that computer) · Another computer (all platforms, Alpine / musl, all releases) · npm, Homebrew, Docker. Commands copied verbatim from `docs/install.md`. Note: v0.1 binaries are not code-signed; the one-line installer handles this.
+One card: "Install on <detected OS>" and that OS's one-line command. Under it, two buttons, each opening one panel: Download the file instead (steps for that computer) · npm, Homebrew, Docker. Under the card, an "Other platforms" bar: one chip per platform (switches the card), Alpine / musl links, all releases and checksums. Commands copied verbatim from `docs/install.md`. Note: v0.1 binaries are not code-signed; the one-line installer handles this.
 
 ## 11. Footer
 
