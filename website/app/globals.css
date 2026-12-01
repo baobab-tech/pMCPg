@@ -207,3 +207,16 @@
     transition-duration: 0.001ms !important;
   }
 }
+
+/* The header's "What's new" pill: a short wiggle every few seconds. */
+@keyframes wiggle {
+  0%, 88%, 100% { transform: rotate(0); }
+  90% { transform: rotate(-6deg); }
+  92% { transform: rotate(5deg); }
+  94% { transform: rotate(-4deg); }
+  96% { transform: rotate(2deg); }
+}
+.animate-wiggle { animation: wiggle 5s ease-in-out 1.5s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-wiggle { animation: none; }
+}

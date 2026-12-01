@@ -8,8 +8,7 @@ import { useAudience } from "@/components/audience";
 import { CopyLine } from "@/components/copy-line";
 import { Download } from "@/components/download";
 import SpotlightCard from "@/components/SpotlightCard";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { FORK, INSTALL, ISSUES, LICENSE, PRIVACY, ROADMAP, SECURITY, VERIFY } from "@/lib/site";
+import { FORK, ISSUES, LICENSE, PRIVACY, ROADMAP, SECURITY, VERIFY } from "@/lib/site";
 import type { Release } from "@/lib/release";
 import { cn } from "@/lib/utils";
 import { useTheme } from "next-themes";
@@ -275,44 +274,13 @@ export function Teams() {
   );
 }
 
-export function InstallTabs({ compact = false }: { compact?: boolean }) {
-  const tabs = compact
-    ? [
-        { v: "unix", label: "macOS / Linux", cmd: INSTALL.unix },
-        { v: "windows", label: "Windows", cmd: INSTALL.windows },
-      ]
-    : [
-        { v: "unix", label: "macOS / Linux", cmd: INSTALL.unix },
-        { v: "windows", label: "Windows", cmd: INSTALL.windows },
-        { v: "npm", label: "npm", cmd: INSTALL.npm },
-        { v: "brew", label: "Homebrew", cmd: INSTALL.brew },
-        { v: "docker", label: "Docker", cmd: INSTALL.docker },
-      ];
-  return (
-    <Tabs defaultValue="unix" className="gap-2.5">
-      <TabsList variant="line" className="h-auto! flex-wrap">
-        {tabs.map((t) => (
-          <TabsTrigger key={t.v} value={t.v} className="flex-none px-2.5 text-[13px]">
-            {t.label}
-          </TabsTrigger>
-        ))}
-      </TabsList>
-      {tabs.map((t) => (
-        <TabsContent key={t.v} value={t.v}>
-          <CopyLine text={t.cmd} />
-        </TabsContent>
-      ))}
-    </Tabs>
-  );
-}
-
 export function Install({ release }: { release: Release }) {
   return (
     <Section
       id="download"
       eyebrow="Download"
-      title="One binary for macOS, Windows and Linux"
-      lead="Works with Claude Desktop, Claude Code, VS Code, LM Studio, and other apps that can run an MCP command. claude.ai, ChatGPT and Gemini in the browser can't reach pMCPg yet: it's on the roadmap."
+      title="Install pMCPg"
+      lead="Works with Claude Desktop, Claude Code, VS Code, LM Studio and other apps that can run an MCP command. claude.ai, ChatGPT and Gemini in the browser can't reach pMCPg yet: it's on the roadmap."
     >
       <Download release={release} />
       <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-4 rounded-2xl border border-dashed border-brand/50 bg-card p-6 sm:grid-cols-[44px_minmax(0,1fr)]">
