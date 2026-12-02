@@ -244,6 +244,33 @@ describe("token refresh", () => {
     fx.revokeAll();
     await until(() => c.state().status === "sign-in-needed");
     expect(s.events.some((e) => e.type === "account-state" && e.status === "sign-in-needed")).toBe(true);
+    expect(c.state()).toEqual({
+      status: "sign-in-needed",
+      reason: "token refresh was rejected (invalid_grant); sign in again",
+    });
+  });
+
+  test("timer that fires late after sleep: no background refresh; the next request refreshes", async () => {
+    fx = startOAuthServer({ accessTtlSec: 2 });
+    const s = setup(fx);
+    await signIn(s);
+    let offset = 0;
+    const c = remoteConnectorFactory({ refreshLeadMs: 1500, now: () => Date.now() + offset })(
+      ACCOUNT,
+      oauthAccount,
+      s.server,
+      s.deps,
+    );
+    closers.push(() => c.close());
+    await c.listTools();
+    offset = 10 * 60_000; // The wall clock jumps, as after the lid was closed for 10 minutes.
+    await Bun.sleep(900);
+    expect(fx.counters.refreshes).toBe(0);
+    expect(c.state()).toEqual({ status: "connected" });
+
+    expect((await c.callTool("whoami", {})).content).toEqual([{ type: "text", text: "you are signed in" }]);
+    expect(fx.counters.refreshes).toBe(1);
+    expect(fx.reusedRefreshTokens).toEqual([]);
   });
 });
 

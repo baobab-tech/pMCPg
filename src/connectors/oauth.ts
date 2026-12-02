@@ -41,6 +41,14 @@ export class ClientIssuerMismatchError extends Error {
 
 export const STATE_TTL_MS = 10 * 60 * 1000;
 const REVOKE_TIMEOUT_MS = 5000;
+/**
+ * Timeout for a refresh request. Aborting does not undo a rotation the server already made,
+ * so a short timeout can lose the new refresh token; wait longer than for other OAuth requests.
+ */
+export const REFRESH_TIMEOUT_MS = 30_000;
+
+/** Result of a refresh: new tokens stored, or why a person must sign in again. */
+export type RefreshResult = { ok: true } | { ok: false; reason: string };
 
 /**
  * Stored client registration. `entered` marks a client ID and secret the user typed in; its
@@ -220,17 +228,27 @@ function issuerOf(disc: OAuthDiscoveryState): string {
   return disc.authorizationServerMetadata?.issuer ?? disc.authorizationServerUrl;
 }
 
+/** OAuth error code safe to show: lowercase letters and underscores, at most 40 characters. */
+function safeErrorCode(code: unknown): string | undefined {
+  return typeof code === "string" && /^[a-z_]{1,40}$/.test(code) ? code : undefined;
+}
+
 /**
- * Exchanges the stored refresh token for new tokens. Returns false when a person must sign in
- * again (no refresh token, or the server rejected it). Throws on network and server errors.
+ * Exchanges the stored refresh token for new tokens. Returns `ok: false` when a person must sign in
+ * again (no refresh token, or the server rejected it), with the OAuth error code in the reason.
+ * Throws on network and server errors.
  */
-export async function refreshTokens(provider: VaultOAuthProvider, fetchFn?: FetchLike): Promise<boolean> {
+export async function refreshTokens(
+  provider: VaultOAuthProvider,
+  fetchFn?: FetchLike,
+): Promise<RefreshResult> {
   const [tokens, disc] = await Promise.all([provider.tokens(), provider.discoveryState()]);
-  if (!tokens?.refresh_token || !disc) return false;
+  const missing = { ok: false, reason: "no refresh token; sign in again" } as const;
+  if (!tokens?.refresh_token || !disc) return missing;
   const issuer = issuerOf(disc);
-  if (tokens.issuer && tokens.issuer !== issuer) return false;
+  if (tokens.issuer && tokens.issuer !== issuer) return missing;
   const clientInformation = await provider.clientInformation({ issuer });
-  if (!clientInformation) return false;
+  if (!clientInformation) return missing;
   let next: StoredOAuthTokens;
   try {
     next = await refreshAuthorization(disc.authorizationServerUrl, {
@@ -238,17 +256,18 @@ export async function refreshTokens(provider: VaultOAuthProvider, fetchFn?: Fetc
       clientInformation,
       refreshToken: tokens.refresh_token,
       resource: disc.resourceMetadata?.resource ? new URL(disc.resourceMetadata.resource) : undefined,
-      fetchFn: provider.guardFetch(fetchFn),
+      fetchFn: provider.guardFetch(fetchFn, REFRESH_TIMEOUT_MS),
     });
   } catch (e) {
     if (e instanceof OAuthError && e.code !== OAuthErrorCode.ServerError) {
       await provider.invalidateCredentials("tokens");
-      return false;
+      const code = safeErrorCode(e.code);
+      return { ok: false, reason: `token refresh was rejected${code ? ` (${code})` : ""}; sign in again` };
     }
     throw e;
   }
   await provider.saveTokens({ ...next, issuer });
-  return true;
+  return { ok: true };
 }
 
 /**

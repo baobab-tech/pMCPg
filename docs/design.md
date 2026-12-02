@@ -113,6 +113,8 @@ The front door speaks the 2026-07-28 spec and older revisions, using the SDK's v
 - Streamable HTTP through the SDK client, with fallback to legacy SSE when the server only offers that.
 - OAuth through the SDK's `OAuthClientProvider`. The gateway implements the provider's storage hooks against the vault, so tokens, client registrations and discovery state live in the vault under the account. Credentials are keyed by the authorization server's issuer, as the 2026-07-28 spec requires.
 - A background job refreshes access tokens shortly before expiry. On a `401`, refresh once and retry; on failure, mark the account "sign-in needed" and drop its tools from search.
+- A refresh timer that fires over 60 s late means the computer slept. The background refresh is skipped and the next request refreshes inline. A refresh sent during a brief dark wake can rotate the token at the server and lose the response; servers with refresh-token reuse detection then reject the retry.
+- Refresh requests time out after 30 s, other OAuth requests after 10 s. A rejected refresh puts the OAuth error code (such as `invalid_grant`) in the account state's reason.
 - HTTPS only, except `localhost` and private addresses the user marks as trusted.
 
 ### Stdio servers
