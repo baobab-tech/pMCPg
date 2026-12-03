@@ -34,6 +34,13 @@ export interface RemoteConnectorOptions {
   refreshLeadMs?: number;
   /** Retry delay after a refresh failed on a network or server error. Default 30 s. */
   refreshRetryMs?: number;
+  /**
+   * A refresh timer that fires this much later than planned means the computer was asleep.
+   * Then the background refresh is skipped; the next request refreshes inline. Default 60 s.
+   */
+  sleepSlackMs?: number;
+  /** Wall clock, for tests. Default Date.now. */
+  now?: () => number;
   /** Fetch used for every request (MCP and OAuth). Default global fetch. */
   fetch?: FetchLike;
   clientVersion?: string;
@@ -286,15 +293,15 @@ class RemoteConnector implements Connector {
     if (!oauth) return Promise.resolve(false);
     this.refreshing ??= (async () => {
       try {
-        const ok = await refreshTokens(oauth, this.baseFetch);
-        if (ok) {
+        const result = await refreshTokens(oauth, this.baseFetch);
+        if (result.ok) {
           this.deps.events.emit({ type: "token-refreshed", accountId: this.accountId });
           this.scheduleRefresh();
         } else {
           this.clearTimer();
-          this.setState({ status: "sign-in-needed", reason: "token refresh was rejected; sign in again" });
+          this.setState({ status: "sign-in-needed", reason: result.reason });
         }
-        return ok;
+        return result.ok;
       } finally {
         this.refreshing = undefined;
       }
@@ -310,11 +317,17 @@ class RemoteConnector implements Connector {
   private scheduleRefresh(delayOverride?: number) {
     if (!this.oauth || this.closed) return;
     this.clearTimer();
+    const now = this.opts.now ?? Date.now;
     void this.oauth.tokens().then((t) => {
       if (this.closed || !t?.refresh_token || !t.expires_at) return;
-      const delay = delayOverride ?? Math.max(0, t.expires_at - Date.now() - this.lead);
+      const delay = delayOverride ?? Math.max(0, t.expires_at - now() - this.lead);
+      const due = now() + delay;
       this.timer = setTimeout(() => {
         this.timer = undefined;
+        // Timers fire late after sleep, often during a brief dark wake. A refresh then can reach the
+        // server and lose its response, and servers that detect refresh-token reuse reject the retry.
+        // Leave it to the next request, made while someone is using the computer.
+        if (now() - due > (this.opts.sleepSlackMs ?? 60_000)) return;
         this.refresh().catch(() => {
           // Network or server error: keep the tokens and try again later.
           this.setState({ status: "unreachable", reason: "token refresh failed; retrying" });
