@@ -1,10 +1,22 @@
 // ToolIndex on MiniSearch (BM25). One index per profile, rebuilt on setTools.
 import MiniSearch from "minisearch";
+import type { ServerAbout } from "../connectors/connector.ts";
 import type { ToolRef } from "../core/types.ts";
 import type { ToolIndex } from "./search.ts";
 
 export const DEFAULT_LIMIT = 5;
 export const MAX_LIMIT = 10;
+/** Characters of a server's description or instructions added to each of its tools' search text. */
+export const SERVER_TEXT_CHARS = 300;
+/** Typo matching starts at this word length: shorter words such as "brain" would match "drain". */
+export const FUZZY_MIN_LENGTH = 6;
+
+export interface MiniSearchToolIndexOptions {
+  /** What each account's server says about itself; its name and summary make its tools findable by topic. */
+  about?: (accountId: string) => ServerAbout | undefined;
+  /** At most this many results from one account, unless fewer other matches exist. Default: no cap. */
+  perServer?: number;
+}
 
 interface Doc {
   id: string;
@@ -12,6 +24,7 @@ interface Doc {
   title: string;
   description: string;
   params: string;
+  server: string;
 }
 
 interface ProfileIndex {
@@ -80,6 +93,13 @@ function paramNames(schema: Record<string, unknown>): string {
   return Object.keys(props).join(" ");
 }
 
+/** An account's name, server id and the start of what its server says about itself. */
+function serverText(t: ToolRef, about: MiniSearchToolIndexOptions["about"]): string {
+  const a = about?.(t.accountId);
+  const said = (a?.description ?? a?.instructions ?? "").slice(0, SERVER_TEXT_CHARS);
+  return [t.accountId, t.serverId, said].join(" ");
+}
+
 export function clampLimit(limit: number | undefined): number {
   if (limit === undefined || !Number.isFinite(limit)) return DEFAULT_LIMIT;
   return Math.min(MAX_LIMIT, Math.max(1, Math.floor(limit)));
@@ -88,16 +108,18 @@ export function clampLimit(limit: number | undefined): number {
 export class MiniSearchToolIndex implements ToolIndex {
   private profiles = new Map<string, ProfileIndex>();
 
+  constructor(private readonly opts: MiniSearchToolIndexOptions = {}) {}
+
   setTools(profileId: string, tools: ToolRef[]): void {
     const search = new MiniSearch<Doc>({
-      fields: ["name", "title", "description", "params"],
+      fields: ["name", "title", "description", "params", "server"],
       tokenize,
       processTerm,
       searchOptions: {
         processTerm: processQueryTerm,
-        boost: { name: 4, title: 3, description: 2, params: 1 },
+        boost: { name: 4, title: 3, description: 2, params: 1, server: 1 },
         prefix: (term) => term.length >= 3,
-        fuzzy: (term) => (term.length >= 5 ? 0.2 : false),
+        fuzzy: (term) => (term.length >= FUZZY_MIN_LENGTH ? 0.2 : false),
         combineWith: "OR",
       },
     });
@@ -111,6 +133,7 @@ export class MiniSearchToolIndex implements ToolIndex {
         title: t.title ?? t.annotations?.title ?? "",
         description: t.description,
         params: paramNames(t.inputSchema),
+        server: serverText(t, this.opts.about),
       });
     }
     this.profiles.set(profileId, { search, byName });
@@ -119,13 +142,25 @@ export class MiniSearchToolIndex implements ToolIndex {
   search(profileId: string, query: string, limit?: number): ToolRef[] {
     const p = this.profiles.get(profileId);
     if (!p || query.trim() === "") return [];
+    const max = clampLimit(limit);
+    const cap = this.opts.perServer;
     const out: ToolRef[] = [];
+    const held: ToolRef[] = [];
+    const perAccount = new Map<string, number>();
     for (const hit of p.search.search(query)) {
       const t = p.byName.get(hit.id as string);
-      if (t) out.push(t);
-      if (out.length >= clampLimit(limit)) break;
+      if (!t) continue;
+      const n = perAccount.get(t.accountId) ?? 0;
+      if (cap !== undefined && n >= cap) {
+        held.push(t);
+        continue;
+      }
+      perAccount.set(t.accountId, n + 1);
+      out.push(t);
+      if (out.length >= max) return out;
     }
-    return out;
+    // Not enough other matches: fill from the capped accounts, best first.
+    return [...out, ...held].slice(0, max);
   }
 
   get(profileId: string, qualifiedName: string): ToolRef | undefined {
