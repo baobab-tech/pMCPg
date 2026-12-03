@@ -126,7 +126,8 @@ export async function startGateway(opts: GatewayOptions = {}): Promise<Gateway> 
   };
 
   const connectors = new Map<string, Connector>();
-  const index = new MiniSearchToolIndex();
+  // Unscoped search: at most 3 tools per server, so one large server cannot fill every slot.
+  const index = new MiniSearchToolIndex({ about: (id) => connectors.get(id)?.describe?.(), perServer: 3 });
   const catalog = new ToolCatalog(db, index, () => config, getConnector, events, pinStore);
   // Approving or rejecting a quarantined tool changes what search shows.
   const pins: typeof pinStore = Object.assign(Object.create(pinStore), {

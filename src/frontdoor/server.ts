@@ -324,7 +324,7 @@ export function createFrontDoor(deps: FrontDoorDeps): FrontDoor {
     let hits: ToolRef[];
     if (scoped) {
       // Rank within the server only: a throwaway index over its tools.
-      const local = new MiniSearchToolIndex();
+      const local = new MiniSearchToolIndex({ about });
       local.setTools(profileId, scoped);
       hits = local.search(profileId, q, clampLimit(limit));
     } else {
