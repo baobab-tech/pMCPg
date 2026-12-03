@@ -1,75 +1,94 @@
 import { ArrowRightIcon } from "lucide-react";
 import Link from "next/link";
 import { Section } from "@/components/sections";
+import { recentReleases } from "@/lib/recent-releases";
 import { GITHUB } from "@/lib/site";
 
-// The last two releases, in plain words. Add the newest at the top and drop the oldest.
-const RELEASES: { version: string; date: string; items: React.ReactNode[] }[] = [
-  {
-    version: "0.1.8",
-    date: "1 Dec 2026",
-    items: [
-      <>
-        Your AI can ask for every tool of one connector at once, with what the connector says it is for and how to use
-        it. Tools that work together, like list, get and update, now turn up as a set.
-      </>,
-      <>Menus show each connector's own description and whole tool descriptions, no longer cut short.</>,
-      <>
-        A <Link href="/catalog/" className="text-brand underline underline-offset-3">catalog of 53 checked connectors</Link>,
-        signed by us. Pick one in the web UI to add it.
-      </>,
-      <>pMCPg tells you when a new version is out. It checks once a day, sends nothing about you, and you can turn it off.</>,
-    ],
-  },
-  {
-    version: "0.1.7",
-    date: "27 Nov 2026",
-    items: [
-      <>
-        Skills: keep a library of{" "}
-        <Link href="/help/skills/" className="text-brand underline underline-offset-3">Agent Skills</Link> and choose
-        which profile gets which. Every connected AI app can use them.
-      </>,
-      <>
-        <Link href="/help/export-import-servers/" className="text-brand underline underline-offset-3">
-          Export your server list
-        </Link>{" "}
-        for Claude Desktop, Claude Code, VS Code, Gemini CLI, Zed and more, or import one.
-      </>,
-    ],
-  },
-];
+const link = "text-brand underline underline-offset-3";
 
-export function WhatsNew() {
+// Plain-words entries by version, newest first. A release without an entry here shows its release-note
+// titles instead, so the list never stops at an old version. Add a line here when you want better words.
+const PLAIN: Record<string, React.ReactNode[]> = {
+  "0.1.9": [
+    <>Sign-ins stay signed in after your computer sleeps. pMCPg no longer loses a refresh around sleep and wake.</>,
+    <>
+      Search finds tools by the connector they belong to, so "brain" finds your knowledge base. One big connector can
+      no longer fill every result.
+    </>,
+  ],
+  "0.1.8": [
+    <>
+      Your AI can ask for every tool of one connector at once. Tools that work together, like list, get and update,
+      turn up as a set.
+    </>,
+    <>
+      A{" "}
+      <Link href="/catalog/" className={link}>
+        catalog of checked connectors
+      </Link>
+      , signed by us. Pick one in the web UI to add it.
+    </>,
+    <>pMCPg tells you when a new version is out. It checks once a day, sends nothing about you, and you can turn it off.</>,
+  ],
+  "0.1.7": [
+    <>
+      Skills: keep a library of{" "}
+      <Link href="/help/skills/" className={link}>
+        Agent Skills
+      </Link>{" "}
+      and choose which profile gets which.
+    </>,
+    <>
+      <Link href="/help/export-import-servers/" className={link}>
+        Export your server list
+      </Link>{" "}
+      for Claude Desktop, Claude Code, VS Code, Gemini CLI, Zed and more, or import one.
+    </>,
+  ],
+};
+
+/** At most this many lines, newest release first. */
+const MAX_ITEMS = 8;
+
+export async function WhatsNew() {
+  const releases = await recentReleases();
+  // Offline build: fall back to the curated versions, newest first.
+  const versions = releases.length
+    ? releases
+    : Object.keys(PLAIN).map((version) => ({ version, date: "", url: `${GITHUB}/releases/tag/v${version}`, changes: [] }));
+  const items = versions
+    .flatMap((r) =>
+      (PLAIN[r.version] ?? r.changes.map((c) => <>{c.title}</>)).map((text, i) => ({
+        key: `${r.version}-${i}`,
+        version: r.version,
+        url: r.url,
+        text,
+      })),
+    )
+    .slice(0, MAX_ITEMS);
+
   return (
-    <Section id="whats-new" eyebrow="What's new" title="Recent releases">
-      <div className="grid gap-4 md:grid-cols-2">
-        {RELEASES.map((r, i) => (
-          <div key={r.version} className={i === 0 ? "rounded-2xl border border-brand/40 bg-card p-6" : "rounded-2xl border bg-card p-6"}>
-            <p className="flex items-baseline gap-2">
-              <a
-                href={`${GITHUB}/releases/tag/v${r.version}`}
-                className="font-heading text-lg font-bold tracking-tight hover:text-brand"
-              >
-                v{r.version}
-              </a>
-              <span className="text-xs text-muted-foreground">{r.date}</span>
-            </p>
-            <ul className="mt-3 grid gap-2.5 text-sm text-muted-foreground">
-              {r.items.map((item, j) => (
-                <li key={j} className="flex gap-2.5">
-                  <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+    <Section id="whats-new" eyebrow="What's new" title="Recent changes">
+      <ul className="grid max-w-3xl gap-3">
+        {items.map((it, i) => (
+          <li key={it.key} className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-baseline gap-3 text-sm">
+            <a
+              href={it.url}
+              className={
+                i > 0 && items[i - 1]?.version === it.version
+                  ? "invisible font-mono text-xs"
+                  : "justify-self-start rounded-full border px-2 py-0.5 font-mono text-xs text-muted-foreground hover:border-brand hover:text-brand"
+              }
+              aria-hidden={i > 0 && items[i - 1]?.version === it.version ? true : undefined}
+              tabIndex={i > 0 && items[i - 1]?.version === it.version ? -1 : undefined}
+            >
+              v{it.version}
+            </a>
+            <span className="text-muted-foreground">{it.text}</span>
+          </li>
         ))}
-      </div>
-      <a
-        href={`${GITHUB}/releases`}
-        className="group mt-5 inline-flex items-center gap-1 text-sm font-medium text-brand"
-      >
+      </ul>
+      <a href={`${GITHUB}/releases`} className="group mt-5 inline-flex items-center gap-1 text-sm font-medium text-brand">
         Every release, in full, on GitHub
         <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" />
       </a>
