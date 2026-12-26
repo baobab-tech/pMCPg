@@ -1,10 +1,10 @@
 {
   "name": "com.stripe/mcp",
   "title": "Stripe",
-  "description": "Reads and writes Stripe objects such as customers, invoices, subscriptions, refunds and payment links, and searches Stripe docs.",
+  "description": "Reads and changes Stripe customers, invoices, subscriptions and payment links, and searches Stripe docs. Can issue refunds and cancel subscriptions. For accounts with Stripe Treasury, it can also send and transfer money and convert currency.",
   "version": "0.2.4",
   "repository": {
-    "url": "https://github.com/stripe/agent-toolkit",
+    "url": "https://github.com/stripe/ai",
     "source": "github"
   },
   "websiteUrl": "https://docs.stripe.com/mcp",
@@ -18,19 +18,35 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-27",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "source": "https://docs.stripe.com/mcp",
       "auth": {
         "type": "oauth",
+        "registration": "dcr",
         "credentials": []
       },
       "trust": [
         "private-data",
+        "external-content",
         "can-send"
       ],
       "privacy": "strict",
       "approvalHints": [
+        {
+          "when": {
+            "tool": [
+              "stripe_api_write",
+              "send_money",
+              "transfer_money",
+              "convert_currency",
+              "setup_recipient",
+              "atlas_company_formation"
+            ]
+          },
+          "then": "ask",
+          "reason": "This can send money, issue refunds, bill customers, or change your Stripe account."
+        },
         {
           "when": {
             "annotation": "write"
@@ -46,9 +62,12 @@
         "fundraising-crm"
       ],
       "samplePrompt": "Using Stripe, list this month's failed payments.",
-      "dataRetention": "unknown",
+      "dataRetention": "retains",
+      "retentionSource": "https://stripe.com/privacy",
+      "retentionNote": "Stripe's general policy: data is kept while it provides the service, and longer for legal reasons.",
       "regions": [
-        "us"
+        "us",
+        "other"
       ]
     }
   }

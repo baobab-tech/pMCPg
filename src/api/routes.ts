@@ -5,6 +5,8 @@ import type { Database } from "bun:sqlite";
 import { type Context, Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { z } from "zod";
+import { changedSinceReview, reviewedEntry } from "../catalog/reviewed.ts";
+import type { Entry } from "../catalog/schema.ts";
 import { VERSION } from "../cli/version.ts";
 import { checkGuardedUrl } from "../connectors/guarded-fetch.ts";
 import {
@@ -576,8 +578,9 @@ export function createUiApi(handle: GatewayHandle, opts: UiApiOptions): Hono {
     for (const key of await handle.vault.list(`account/${aid}/`)) await handle.vault.delete(key);
   }
 
-  async function accountView(cfg: Config, aid: string, a: AccountDef) {
+  async function accountView(cfg: Config, aid: string, a: AccountDef, entries?: readonly Entry[]) {
     const server = cfg.servers[a.server];
+    const reviewed = entries ?? (await handle.catalog()).entries;
     const stored = new Set(await handle.vault.list(`account/${aid}/`));
     const secretRef = (v: string) => /^vault:|\{\{vault:/.test(v);
     const refKey = (v: string) =>
@@ -612,6 +615,8 @@ export function createUiApi(handle: GatewayHandle, opts: UiApiOptions): Hono {
       clientId: a.auth.type === "oauth" ? (a.auth.clientId ?? null) : null,
       state: handle.accountState(aid),
       tools: handle.toolCount(aid),
+      /** Review date, when the catalog recorded a different tool list for this server. */
+      changedSinceReview: changedSinceReview(reviewedEntry(reviewed, server), handle.tools(aid)),
       skills: a.skills ?? "off",
       profiles: profileIds(cfg).filter((p) => resolveProfile(cfg, p)?.accounts.includes(aid)),
     };
@@ -619,8 +624,9 @@ export function createUiApi(handle: GatewayHandle, opts: UiApiOptions): Hono {
 
   api.get("/accounts", async (c) => {
     const cfg = handle.config();
+    const { entries } = await handle.catalog();
     return c.json(
-      await Promise.all(Object.entries(cfg.accounts).map(([aid, a]) => accountView(cfg, aid, a))),
+      await Promise.all(Object.entries(cfg.accounts).map(([aid, a]) => accountView(cfg, aid, a, entries))),
     );
   });
 

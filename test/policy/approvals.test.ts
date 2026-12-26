@@ -183,6 +183,23 @@ describe("policyStep", () => {
     expect(approvals.list()).toEqual([]);
   });
 
+  test("the catalog's rules for the tool's server hold the call", async () => {
+    const approvals = memStore();
+    const seen: string[] = [];
+    const step = policyStep({
+      approvals,
+      timeoutMs: 20,
+      catalogRules: (t) => {
+        seen.push(t.serverId);
+        // biome-ignore lint/suspicious/noThenProperty: the config.yaml rule syntax
+        return [{ when: { tool: "send_email" }, then: "ask", reason: "Sends mail." }];
+      },
+    });
+    expect((await rejection(step.run(ctx()))).code).toBe("approval-required");
+    expect(seen).toEqual(["gmail"]);
+    expect(approvals.list()[0]?.reason).toBe("Sends mail.");
+  });
+
   test("ask after external content: approved by the user", async () => {
     const approvals = memStore();
     approvals.subscribe((r) => {

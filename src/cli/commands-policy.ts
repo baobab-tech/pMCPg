@@ -1,6 +1,9 @@
 // CLI commands for policy and approvals. Owner: p2-policy. Registered in commands.ts.
 // They read config.yaml and state.db directly (no vault), so they work with or without a running gateway.
 import type { Database } from "bun:sqlite";
+import { join } from "node:path";
+import { reviewedEntry, reviewRules } from "../catalog/reviewed.ts";
+import { CatalogService } from "../catalog/service.ts";
 import type { Config, ProfileDef } from "../core/config.ts";
 import { ensureDataDir, loadConfig } from "../core/config-store.ts";
 import { paths } from "../core/paths.ts";
@@ -37,6 +40,7 @@ function profileOrFail(config: Config, id: string, io: Io): ProfileDef | undefin
 export function ruleSource(label: string): string {
   const [kind, n] = label.split(" #");
   if (kind === "custom") return `your rule ${n}`;
+  if (kind === "catalog") return "catalog review of this server";
   if (kind === "deny-list") return "deny list";
   if (kind === "read-only") return "read-only profile";
   if (kind === "default") return "no rule matched";
@@ -59,6 +63,10 @@ export function explainLines(id: string, def: ProfileDef): string[] {
   lines.push(
     `Approval requests wait ${duration(policy.approvalTimeout * 1000)}; no answer counts as declined.`,
   );
+  if (policy.preset !== "open")
+    lines.push(
+      "Servers from the catalog can add questions of their own, checked just before the preset's rules.",
+    );
   return lines;
 }
 
@@ -124,7 +132,12 @@ async function testCall(profileId: string, name: string, after: string[], io: Io
       trust: config.servers[account.server]?.trust ?? [],
       ...(annotations ? { annotations } : {}),
     };
-    const d = decide({ profile: resolved.def, tool, seenTrust: new Set(after) });
+    const reviewed = await new CatalogService({
+      dir: join(paths().dir, "catalog"),
+      enabled: () => config.catalog.enabled,
+    }).reviewed();
+    const catalogRules = reviewRules(reviewedEntry(reviewed, config.servers[account.server]));
+    const d = decide({ profile: resolved.def, tool, seenTrust: new Set(after), catalogRules });
     io.out(`${name} in profile ${profileId}: ${d.outcome.toUpperCase()}`);
     io.out(`Why:   ${d.reason}`);
     const n = d.rule.split(" #")[1];

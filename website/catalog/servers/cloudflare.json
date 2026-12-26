@@ -1,10 +1,10 @@
 {
   "name": "com.cloudflare/api",
   "title": "Cloudflare",
-  "description": "Reaches the whole Cloudflare API through search and execute tools, so it can read and change account resources you grant.",
+  "description": "Reads and changes anything you grant in your Cloudflare account, including DNS, websites, access rules, email settings and stored data. It can delete these and start a paid subscription. Logs can contain text written by strangers, so grant read-only access if you only need to look.",
   "version": "1.0.0",
   "repository": {
-    "url": "https://github.com/cloudflare/mcp-server-cloudflare",
+    "url": "https://github.com/cloudflare/mcp",
     "source": "github"
   },
   "websiteUrl": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/",
@@ -18,8 +18,8 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-27",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "source": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/",
       "auth": {
         "type": "oauth",
@@ -27,16 +27,26 @@
       },
       "trust": [
         "private-data",
+        "external-content",
         "can-send"
       ],
       "privacy": "standard",
       "approvalHints": [
         {
           "when": {
+            "tool": [
+              "submit_feedback"
+            ]
+          },
+          "then": "ask",
+          "reason": "This sends a written report about your session to Cloudflare."
+        },
+        {
+          "when": {
             "annotation": "destructive"
           },
           "then": "ask",
-          "reason": "This tool can delete projects or data."
+          "reason": "This tool can change or delete anything you granted: DNS, websites, access rules, data. It asks even when only reading."
         }
       ],
       "audience": [

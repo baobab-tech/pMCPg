@@ -1,7 +1,7 @@
 {
   "name": "app.linear/linear",
   "title": "Linear",
-  "description": "Finds, creates and updates Linear issues, projects and comments.",
+  "description": "Finds, creates and updates Linear issues, projects and comments, including requests written by customers. It can also delete comments, attachments and customer records, approve and merge code changes, and share issues with other people.",
   "version": "1.0.2",
   "websiteUrl": "https://linear.app",
   "remotes": [
@@ -14,8 +14,8 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-27",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "source": "https://linear.app/docs/mcp",
       "auth": {
         "type": "oauth",
@@ -24,9 +24,26 @@
       },
       "trust": [
         "private-data",
+        "external-content",
         "can-send"
       ],
       "privacy": "standard",
+      "approvalHints": [
+        {
+          "when": {
+            "annotation": "destructive"
+          },
+          "then": "ask",
+          "reason": "This can delete or overwrite Linear content, such as comments, attachments and customer records."
+        },
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "This can post or change Linear content, merge code changes or change who can see an issue."
+        }
+      ],
       "audience": [
         "general",
         "developers"
@@ -35,7 +52,9 @@
         "projects-automation"
       ],
       "samplePrompt": "Using Linear, show the issues assigned to me.",
-      "dataRetention": "unknown",
+      "dataRetention": "retains",
+      "retentionSource": "https://linear.app/dpa",
+      "retentionNote": "Kept while the workspace is in use; deleted issues are removed after 30 days.",
       "regions": [
         "us",
         "eu"

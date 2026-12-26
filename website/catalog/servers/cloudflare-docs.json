@@ -7,7 +7,7 @@
     "url": "https://github.com/cloudflare/mcp-server-cloudflare",
     "source": "github"
   },
-  "websiteUrl": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/",
+  "websiteUrl": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
   "remotes": [
     {
       "type": "streamable-http",
@@ -18,9 +18,9 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-27",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
-      "source": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
+      "source": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
       "auth": {
         "type": "none",
         "credentials": []
@@ -40,7 +40,8 @@
       "regions": [
         "us",
         "eu"
-      ]
+      ],
+      "toolsHash": "af07e74d463926babf89a02f2f6c5489002f05420a7e75d9b19b458ac9d9c096"
     }
   }
 }

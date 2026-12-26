@@ -1,7 +1,7 @@
 {
   "name": "ai.devexplorer/devexplorer",
   "title": "DevExplorer",
-  "description": "Searches IATI international development programmes and their documents, and saves results to your DevExplorer workspaces. Sign in with a DevExplorer account.",
+  "description": "Searches IATI international development programmes and their documents, and saves results to your DevExplorer workspaces. Sign in with a DevExplorer account. Leave beneficiary and donor details out of searches, because DevExplorer sends search text to outside AI providers.",
   "version": "1.0.0",
   "websiteUrl": "https://devexplorer.ai",
   "remotes": [
@@ -14,9 +14,9 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "baobab-built",
-      "reviewedAt": "2026-11-27",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
-      "source": "https://app.devexplorer.ai",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
+      "source": "https://www.devexplorer.ai/",
       "auth": {
         "type": "oauth",
         "registration": "dcr",
@@ -35,7 +35,9 @@
         "open-data-research"
       ],
       "samplePrompt": "Using DevExplorer, find UK-funded water and sanitation programmes in Kenya.",
-      "dataRetention": "unknown",
+      "dataRetention": "retains",
+      "retentionSource": "https://www.devexplorer.ai/ai-transparency",
+      "retentionNote": "Saved analyses are kept, with no stated period; deletion on request by email.",
       "regions": []
     }
   }

@@ -1,8 +1,8 @@
 {
   "name": "com.notion/mcp",
   "title": "Notion",
-  "description": "Searches and reads your Notion workspace, and creates or updates pages and comments.",
-  "version": "1.0.1",
+  "description": "Searches and reads your Notion workspace and, on some plans, connected apps such as Slack, Gmail and Google Drive. Creates, edits and deletes pages and databases. Can also manage calendar events, which may notify attendees, and start Notion agents.",
+  "version": "1.2.0",
   "websiteUrl": "https://developers.notion.com/docs/get-started-with-mcp",
   "remotes": [
     {
@@ -14,18 +14,36 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-27",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "source": "https://developers.notion.com/docs/get-started-with-mcp",
       "auth": {
         "type": "oauth",
+        "registration": "dcr",
         "credentials": []
       },
       "trust": [
         "private-data",
+        "external-content",
         "can-send"
       ],
       "privacy": "standard",
+      "approvalHints": [
+        {
+          "when": {
+            "annotation": "destructive"
+          },
+          "then": "ask",
+          "reason": "This can delete or overwrite Notion pages, databases or calendar events."
+        },
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "This can change shared pages or who can see them, notify calendar attendees, or start a Notion agent."
+        }
+      ],
       "audience": [
         "general",
         "social-impact"
@@ -34,7 +52,9 @@
         "files-docs"
       ],
       "samplePrompt": "Using Notion, list the pages I edited this week.",
-      "dataRetention": "unknown",
+      "dataRetention": "retains",
+      "retentionSource": "https://www.notion.com/trust/privacy-policy",
+      "retentionNote": "Notion's general policy: data is kept for as long as you use the service.",
       "regions": [
         "us",
         "eu",

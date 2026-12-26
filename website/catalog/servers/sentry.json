@@ -1,10 +1,10 @@
 {
   "name": "io.github.getsentry/sentry-mcp",
   "title": "Sentry",
-  "description": "Searches Sentry errors and performance data, reads docs, and helps triage issues.",
-  "version": "0.51.0",
+  "description": "Searches Sentry errors and performance data, and reads docs. If you grant access, it can change issues, projects, team access, alerts and dashboards, and permanently delete some of them. Outsiders can write error text, so check any command or install it suggests before running it.",
+  "version": "4.9.0",
   "repository": {
-    "url": "https://github.com/getsentry/sentry-mcp",
+    "url": "https://github.com/getsentry/toolkit",
     "source": "github"
   },
   "websiteUrl": "https://mcp.sentry.dev",
@@ -18,18 +18,36 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-27",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "source": "https://mcp.sentry.dev/",
       "auth": {
         "type": "oauth",
+        "registration": "cimd",
         "credentials": []
       },
       "trust": [
         "private-data",
+        "external-content",
         "can-send"
       ],
       "privacy": "standard",
+      "approvalHints": [
+        {
+          "when": {
+            "annotation": "destructive"
+          },
+          "then": "ask",
+          "reason": "This can delete alerts, dashboards or monitors, and a deleted dashboard cannot be restored."
+        },
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "This can change projects or team access, post comments, or create alerts that send Slack messages or email."
+        }
+      ],
       "audience": [
         "developers"
       ],

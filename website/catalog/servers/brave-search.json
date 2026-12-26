@@ -2,7 +2,7 @@
   "name": "io.github.brave/brave-search-mcp-server",
   "title": "Brave Search",
   "version": "2.2.0",
-  "description": "Searches the web, news, images, videos and local places with Brave's independent index. Read-only; runs on your computer and needs a Brave Search API key.",
+  "description": "Searches the web, news, images, videos and places, reads page extracts and can write AI answers. Read-only; runs on your computer. Needs a Brave Search API key; Brave asks for payment details and charges for use beyond the monthly free credit.",
   "repository": {
     "url": "https://github.com/brave/brave-search-mcp-server",
     "source": "github"
@@ -37,8 +37,8 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-28",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "privacy": "standard",
       "audience": [
         "social-impact",
@@ -59,7 +59,9 @@
         "search-news"
       ],
       "samplePrompt": "Using Brave Search, find news from the last 7 days about floods in Bangladesh.",
-      "dataRetention": "unknown",
+      "dataRetention": "limited",
+      "retentionSource": "https://api-dashboard.search.brave.com/documentation/resources/privacy-notice",
+      "retentionNote": "Search queries are kept for up to 90 days.",
       "regions": []
     }
   }

@@ -1,9 +1,9 @@
 {
   "name": "com.mailchimp/mcp",
   "title": "Mailchimp",
-  "description": "Reads Mailchimp audiences, contacts, campaigns and reports, and can create or change them. Holds donor and supporter email lists.",
+  "description": "Reads Mailchimp audiences, contacts, survey responses, campaigns and reports, including donor and supporter email lists. It can create or change them and schedule emails to your supporters. Leave Mailchimp's Send permission off unless you need it.",
   "version": "1.0.0",
-  "websiteUrl": "https://mailchimp.com/developer/",
+  "websiteUrl": "https://mailchimp.com/developer/mcp",
   "remotes": [
     {
       "type": "streamable-http",
@@ -14,9 +14,9 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "community",
-      "reviewedAt": "2026-11-28",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
-      "source": "https://mcp.mailchimp.com/.well-known/oauth-protected-resource/mcp",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
+      "source": "https://mailchimp.com/developer/mcp/guides/connect",
       "auth": {
         "type": "oauth",
         "registration": "dcr",
@@ -24,23 +24,33 @@
       },
       "trust": [
         "private-data",
+        "external-content",
         "can-send"
       ],
       "privacy": "strict",
       "approvalHints": [
         {
           "when": {
-            "annotation": "write"
+            "tool": [
+              "mailchimp_call_tool"
+            ]
           },
           "then": "ask",
-          "reason": "Changes here can email your supporters or edit your lists."
+          "reason": "This can run any Mailchimp action, including changes and sends."
         },
         {
           "when": {
             "annotation": "destructive"
           },
           "then": "ask",
-          "reason": "This tool can delete contacts or campaigns."
+          "reason": "This tool may overwrite or remove data, such as the members of a segment."
+        },
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "Changes here can email your supporters or edit your lists."
         }
       ],
       "audience": [
@@ -52,8 +62,12 @@
         "fundraising-crm"
       ],
       "samplePrompt": "Using Mailchimp, summarise open and click rates for my last 5 campaigns.",
-      "dataRetention": "unknown",
-      "regions": []
+      "dataRetention": "retains",
+      "retentionSource": "https://mailchimp.com/legal/privacy/",
+      "retentionNote": "Kept as long as needed to provide the service, unless you ask for deletion.",
+      "regions": [
+        "us"
+      ]
     }
   }
 }

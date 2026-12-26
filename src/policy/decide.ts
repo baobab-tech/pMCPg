@@ -1,5 +1,5 @@
 // The policy evaluator: a pure function from (profile, tool, session trust) to allow / ask / deny.
-// Order: profile deny list, read-only profile, custom rules, preset rules, then allow.
+// Order: profile deny list, read-only profile, custom rules, catalog rules, preset rules, then allow.
 import type { ProfileDef } from "../core/config.ts";
 import { NAME_SEPARATOR, type ToolRef } from "../core/types.ts";
 import type { Annotation, PolicyPreset, Rule, RuleThen, RuleWhen } from "./schema.ts";
@@ -11,13 +11,15 @@ export interface DecideInput {
   tool: Pick<ToolRef, "qualifiedName" | "toolName" | "annotations" | "trust">;
   /** Trust levels of results seen earlier in this client session. */
   seenTrust?: ReadonlySet<string>;
+  /** The catalog's approval hints for this tool's server. Not used with the open preset. */
+  catalogRules?: readonly Rule[];
 }
 
 export interface PolicyDecision {
   outcome: RuleThen;
   /** One plain sentence. */
   reason: string;
-  /** Which rule fired: "deny-list", "read-only", "custom #2", "balanced #1" or "default". */
+  /** Which rule fired: "deny-list", "read-only", "custom #2", "catalog #1", "balanced #1" or "default". */
   rule: string;
 }
 
@@ -51,7 +53,8 @@ export const PRESET_RULES: Record<PolicyPreset, Rule[]> = {
   balanced: [
     rule({ annotation: "destructive" }, "ask", "This tool may delete or overwrite data."),
     rule(
-      { trust: "can-send", after: "external-content" },
+      // Read-only tools pass: a server that both reads and sends would otherwise ask on every read.
+      { annotation: "write", trust: "can-send", after: "external-content" },
       "ask",
       "This tool can send data out, and this session has read outside content that could steer it.",
     ),
@@ -76,7 +79,7 @@ const PRESET_DEFAULT_REASON: Record<PolicyPreset, string> = {
   careful: "This tool only reads data, so the call is allowed.",
 };
 
-export function decide({ profile, tool, seenTrust = new Set() }: DecideInput): PolicyDecision {
+export function decide({ profile, tool, seenTrust = new Set(), catalogRules }: DecideInput): PolicyDecision {
   if (profile.deny.some((g) => matchGlob(g, tool.qualifiedName)))
     return { outcome: "deny", reason: "This tool is on this profile's deny list.", rule: "deny-list" };
   if (profile.readOnly && !hasAnnotation(tool, "read-only"))
@@ -85,17 +88,24 @@ export function decide({ profile, tool, seenTrust = new Set() }: DecideInput): P
       reason: "This profile is read-only, and this tool may change data.",
       rule: "read-only",
     };
-  for (const { rule, label } of effectiveRules(profile.policy)) {
+  for (const { rule, label } of effectiveRules(profile.policy, catalogRules)) {
     if (matches(rule.when, tool, seenTrust))
       return { outcome: rule.then, reason: rule.reason ?? describeRule(rule), rule: label };
   }
   return { outcome: "allow", reason: PRESET_DEFAULT_REASON[profile.policy.preset], rule: "default" };
 }
 
-/** Custom rules, then preset rules, each with a label for explanations. */
-export function effectiveRules(policy: ProfileDef["policy"]): { rule: Rule; label: string }[] {
+/** Custom rules, then the catalog's for one server, then preset rules, each with a label for explanations. */
+export function effectiveRules(
+  policy: ProfileDef["policy"],
+  catalogRules: readonly Rule[] = [],
+): { rule: Rule; label: string }[] {
   return [
     ...policy.rules.map((rule, i) => ({ rule, label: `custom #${i + 1}` })),
+    ...(policy.preset === "open" ? [] : catalogRules).map((rule, i) => ({
+      rule,
+      label: `catalog #${i + 1}`,
+    })),
     ...PRESET_RULES[policy.preset].map((rule, i) => ({ rule, label: `${policy.preset} #${i + 1}` })),
   ];
 }

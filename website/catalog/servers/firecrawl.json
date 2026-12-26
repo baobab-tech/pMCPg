@@ -1,8 +1,8 @@
 {
   "name": "dev.firecrawl/mcp",
   "title": "Firecrawl",
-  "version": "3.42.0",
-  "description": "Scrapes, crawls, maps and searches websites. Can also drive a live browser (clicks, form fills) and set up recurring page monitors.",
+  "version": "3.47.0",
+  "description": "Searches, scrapes and crawls websites, and looks up people and companies, including personal emails and mobile numbers. It can click and fill in forms on live sites, set up page monitors that send email, and delete monitors. For some accounts it can publish your work on a public page. Some lookups cost extra credits.",
   "repository": {
     "url": "https://github.com/firecrawl/firecrawl-mcp-server",
     "source": "github"
@@ -18,8 +18,8 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-28",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "privacy": "standard",
       "audience": [
         "social-impact",
@@ -41,22 +41,45 @@
       "approvalHints": [
         {
           "when": {
-            "annotation": "write"
+            "tool": [
+              "people_company_enrich",
+              "people_company_search",
+              "alexandria_library_read",
+              "jobs_search",
+              "shopping_search"
+            ]
           },
           "then": "ask",
-          "reason": "This tool can fill in forms or change monitors on Firecrawl."
+          "reason": "This lookup spends Firecrawl credits, and people lookups can return personal contact details."
+        },
+        {
+          "when": {
+            "tool": [
+              "firecrawl_alexandria_save"
+            ]
+          },
+          "then": "ask",
+          "reason": "This tool can publish your work on a public page."
         },
         {
           "when": {
             "annotation": "destructive"
           },
           "then": "ask",
-          "reason": "This tool can delete a monitor."
+          "reason": "This tool can delete or overwrite monitors or team skills, or stop running jobs."
+        },
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "This tool can submit forms, start paid jobs, or set up monitors that send email."
         }
       ],
       "samplePrompt": "Using Firecrawl, collect the open calls for proposals listed on this funder's website.",
       "dataRetention": "unknown",
       "retentionSource": "https://docs.firecrawl.dev/security",
+      "retentionNote": "Results stay viewable in activity logs; zero retention is for Enterprise plans only.",
       "regions": [
         "us"
       ]

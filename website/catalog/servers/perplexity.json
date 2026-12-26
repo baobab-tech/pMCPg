@@ -2,7 +2,7 @@
   "name": "ai.perplexity/mcp",
   "title": "Perplexity",
   "version": "1.0.0",
-  "description": "Searches the web and answers questions with cited sources, from quick answers to longer research. Read-only; each call is billed to your Perplexity API account.",
+  "description": "Searches the web, reads web pages and answers questions with sources. Changes nothing, but each call is billed; you must be an admin of a Perplexity API organization with billing. Perplexity may keep and reuse searches and forbids personal data in them: leave out names, contact and health details.",
   "repository": {
     "url": "https://github.com/perplexityai/modelcontextprotocol",
     "source": "github"
@@ -18,9 +18,9 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-28",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
-      "privacy": "standard",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
+      "privacy": "strict",
       "audience": [
         "social-impact",
         "general"
@@ -38,8 +38,9 @@
         "search-news"
       ],
       "samplePrompt": "Using Perplexity, what changed in USAID funding rules for NGOs this year? Cite sources.",
-      "dataRetention": "unknown",
-      "retentionSource": "https://docs.perplexity.ai/docs/resources/privacy-security",
+      "dataRetention": "retains",
+      "retentionSource": "https://www.perplexity.ai/hub/legal/dpa",
+      "retentionNote": "Kept until you delete it or 30 days after service ends; Perplexity may keep and reuse searches.",
       "regions": []
     }
   }

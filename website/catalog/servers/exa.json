@@ -1,8 +1,8 @@
 {
   "name": "ai.exa/exa",
   "title": "Exa",
-  "description": "Searches the web and fetches page content. Read-only.",
-  "version": "3.5.1",
+  "description": "Searches the web and reads web pages. It changes nothing. Exa uses searches to train its models and asks you not to include personal information, so leave out names and details of donors, staff or the people you serve.",
+  "version": "3.7.0",
   "repository": {
     "url": "https://github.com/exa-labs/exa-mcp-server",
     "source": "github"
@@ -18,8 +18,8 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-27",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "source": "https://docs.exa.ai/reference/exa-mcp",
       "auth": {
         "type": "none",
@@ -28,7 +28,7 @@
       "trust": [
         "external-content"
       ],
-      "privacy": "standard",
+      "privacy": "strict",
       "audience": [
         "general",
         "social-impact",
@@ -40,10 +40,9 @@
       "samplePrompt": "Using Exa, find recent reports on cash transfer programmes in East Africa.",
       "dataRetention": "retains",
       "retentionSource": "https://exa.ai/privacy-policy",
-      "regions": [
-        "us",
-        "eu"
-      ]
+      "retentionNote": "Searches are used to train Exa's models. Do not search for names or personal details.",
+      "regions": [],
+      "toolsHash": "21831df8587b66ec2925b967fa64196eaab50a795d957ad9d03e99ecdc5d5015"
     }
   }
 }

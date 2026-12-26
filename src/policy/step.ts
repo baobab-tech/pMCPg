@@ -1,15 +1,18 @@
 // Pipeline steps for policy: the check before forwarding, and data-flow tracking after.
-import { GatewayError } from "../core/types.ts";
+import { GatewayError, type ToolRef } from "../core/types.ts";
 import type { CallContext, Step } from "../pipeline/step.ts";
 import { SECRET_PLACEHOLDER } from "../privacy/mask.ts";
 import { findSecrets } from "../privacy/secrets/scan.ts";
 import type { ApprovalStore } from "../store/approvals.ts";
 import { decide, sourceTrust } from "./decide.ts";
+import type { Rule } from "./schema.ts";
 
 export interface PolicyStepDeps {
   approvals: ApprovalStore;
   /** Overrides the profile's `policy.approvalTimeout` (tests). */
   timeoutMs?: number;
+  /** The catalog's approval hints for the tool's server. */
+  catalogRules?: (tool: ToolRef) => readonly Rule[];
 }
 
 /**
@@ -21,7 +24,12 @@ export function policyStep(deps: PolicyStepDeps): Step {
     name: "policy",
     phase: "before",
     async run(ctx: CallContext) {
-      const d = decide({ profile: ctx.profile, tool: ctx.tool, seenTrust: ctx.session.seenTrust });
+      const d = decide({
+        profile: ctx.profile,
+        tool: ctx.tool,
+        seenTrust: ctx.session.seenTrust,
+        catalogRules: deps.catalogRules?.(ctx.tool),
+      });
       ctx.decisions.push({ step: "policy", outcome: d.outcome, reason: d.reason });
       const tool = ctx.tool.qualifiedName;
       if (d.outcome === "allow") return;

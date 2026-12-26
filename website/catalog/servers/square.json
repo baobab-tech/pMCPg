@@ -1,7 +1,7 @@
 {
   "name": "com.squareup/mcp",
   "title": "Square",
-  "description": "Calls the Square API for customers, orders, catalog items and payments. Production accounts only.",
+  "description": "Beta. Reads your Square customers, orders, staff and bank account details. Can take payments, issue refunds, send invoices, change staff records and delete customers. Choose the smallest access level when you sign in. Works with live accounts only; users report that businesses outside the US are refused.",
   "version": "1.0.0",
   "repository": {
     "url": "https://github.com/square/square-mcp-server",
@@ -18,25 +18,36 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-27",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "source": "https://developer.squareup.com/docs/mcp",
       "auth": {
         "type": "oauth",
+        "registration": "dcr",
         "credentials": []
       },
       "trust": [
         "private-data",
+        "external-content",
         "can-send"
       ],
       "privacy": "strict",
       "approvalHints": [
         {
           "when": {
+            "tool": [
+              "make_api_request"
+            ]
+          },
+          "then": "ask",
+          "reason": "This can charge, refund or bill customers, or delete records; after a timeout, check Square before approving a repeat payment or refund."
+        },
+        {
+          "when": {
             "annotation": "write"
           },
           "then": "ask",
-          "reason": "Changes here can move money or bill customers."
+          "reason": "This can move money, bill customers, change staff records or delete customers."
         }
       ],
       "audience": [
@@ -46,9 +57,13 @@
         "fundraising-crm"
       ],
       "samplePrompt": "Using Square, list yesterday's orders.",
-      "dataRetention": "unknown",
+      "dataRetention": "retains",
+      "retentionSource": "https://squareup.com/us/en/legal/general/privacy",
+      "retentionNote": "Square keeps account data for as long as the account exists.",
       "regions": [
-        "us"
+        "us",
+        "eu",
+        "other"
       ]
     }
   }

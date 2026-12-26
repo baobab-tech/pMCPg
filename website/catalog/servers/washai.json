@@ -1,7 +1,7 @@
 {
   "name": "org.washai/washai",
   "title": "WASH AI",
-  "description": "Searches and reads the WASH AI knowledge base, including your organisation's private documents, and answers questions with sources. Read-only.",
+  "description": "Searches and reads the WASH AI knowledge base, including your organisation's private documents, and answers questions with sources. Read-only. Data is stored in the EU, but some processing can happen outside it.",
   "version": "1.0.0",
   "websiteUrl": "https://app.washai.org/mcp",
   "remotes": [
@@ -14,9 +14,9 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "baobab-built",
-      "reviewedAt": "2026-11-28",
-      "reviewedBy": "baobab-tech (Baobab Tech repos + live 401/RFC 9728 check, 2026-11-28)",
-      "source": "https://app.washai.org/mcp",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
+      "source": "https://washai.org/llms.txt",
       "auth": {
         "type": "oauth",
         "registration": "dcr",

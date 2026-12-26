@@ -1,7 +1,7 @@
 {
   "name": "ai.granola/mcp",
   "title": "Granola",
-  "description": "Searches and reads your meeting notes and transcripts. Paid plans can also edit titles, notes and folders.",
+  "description": "Searches and reads your meeting notes, and transcripts on paid plans. It can also import transcripts and share notes with other people. Paid plans can edit titles, notes and folders. Free plans cover the last 30 days.",
   "version": "1.0.0",
   "websiteUrl": "https://www.granola.ai",
   "remotes": [
@@ -14,8 +14,8 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-27",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "source": "https://docs.granola.ai/help-center/sharing/integrations/mcp",
       "auth": {
         "type": "oauth",
@@ -23,9 +23,31 @@
         "credentials": []
       },
       "trust": [
-        "private-data"
+        "private-data",
+        "external-content",
+        "can-send"
       ],
       "privacy": "strict",
+      "approvalHints": [
+        {
+          "when": {
+            "tool": [
+              "share_meeting",
+              "confirm_share_meeting",
+              "add_note_to_folder"
+            ]
+          },
+          "then": "ask",
+          "reason": "This can let other people see your meeting notes."
+        },
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "This tool can change or share your meeting notes."
+        }
+      ],
       "audience": [
         "general",
         "social-impact"
@@ -36,6 +58,7 @@
       "samplePrompt": "Using Granola, list the action items from my meetings this week.",
       "dataRetention": "retains",
       "retentionSource": "https://www.granola.ai/security",
+      "retentionNote": "Kept until deleted. Anonymized data may train Granola's models unless you opt out (off on Enterprise).",
       "regions": [
         "us"
       ]

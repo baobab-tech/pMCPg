@@ -91,7 +91,7 @@ Each server gets a trust level:
 
 A server with no trust level is treated as unknown: its results count as private data and outside content, and its tools count as able to send data out, except tools the server marks read-only. Label servers to make this more precise.
 
-Rules are written against these levels. The default rule: after a session reads from an `external-content` server, calls to `can-send` tools need approval for the rest of that session. This breaks the "private data + untrusted content + a way out" combination that prompt-injection attacks rely on.
+Rules are written against these levels. The default rule: after a session reads from an `external-content` server, calls to `can-send` tools need approval for the rest of that session, except tools the server marks read-only. This breaks the "private data + untrusted content + a way out" combination that prompt-injection attacks rely on.
 
 Cross-profile flows cannot happen: a client on one profile cannot reach another profile's tools.
 

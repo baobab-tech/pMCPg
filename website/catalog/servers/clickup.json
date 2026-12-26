@@ -1,7 +1,7 @@
 {
   "name": "com.clickup/mcp",
   "title": "ClickUp",
-  "description": "Searches and manages ClickUp tasks across lists and spaces. No delete tools.",
+  "description": "Searches, creates, changes, merges and deletes ClickUp tasks, comments and Docs, and sends chat messages as you. Deleted comments and merged tasks cannot be restored with these tools. Can also ask ClickUp Brain, a second AI, to make changes with your permissions.",
   "version": "1.0.0",
   "websiteUrl": "https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server",
   "remotes": [
@@ -14,18 +14,46 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-27",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
-      "source": "https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
+      "source": "https://developer.clickup.com/docs/mcp-tools",
       "auth": {
         "type": "oauth",
+        "registration": "cimd",
         "credentials": []
       },
       "trust": [
         "private-data",
+        "external-content",
         "can-send"
       ],
       "privacy": "standard",
+      "approvalHints": [
+        {
+          "when": {
+            "tool": [
+              "clickup_ask_brain",
+              "clickup_execute_operator"
+            ]
+          },
+          "then": "ask",
+          "reason": "This can make many kinds of changes in ClickUp in one call, including through ClickUp's own AI."
+        },
+        {
+          "when": {
+            "annotation": "destructive"
+          },
+          "then": "ask",
+          "reason": "This can delete, merge or overwrite tasks, comments or Docs, sometimes with no undo."
+        },
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "This can change shared work or post messages and comments as you."
+        }
+      ],
       "audience": [
         "general",
         "social-impact"

@@ -1,8 +1,12 @@
 {
   "name": "ai.fireflies/fireflies",
   "title": "Fireflies",
-  "description": "Reads meeting transcripts and summaries, and can share meetings by email and change titles or privacy.",
-  "version": "1.1.0",
+  "description": "Reads meeting transcripts and summaries. It can share meetings by email, open them to anyone with the link, make clips, upload recordings and change titles or privacy. Its assistant, Fred, can send messages, book meetings and change records in connected apps, and delete Knowledge Base files.",
+  "version": "1.2.2",
+  "repository": {
+    "url": "https://github.com/firefliesai/fireflies-plugin",
+    "source": "github"
+  },
   "websiteUrl": "https://docs.fireflies.ai/mcp-tools/overview",
   "remotes": [
     {
@@ -14,15 +18,17 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-27",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "source": "https://docs.fireflies.ai/getting-started/mcp-configuration",
       "auth": {
         "type": "oauth",
+        "registration": "dcr",
         "credentials": []
       },
       "trust": [
         "private-data",
+        "external-content",
         "can-send"
       ],
       "privacy": "strict",
@@ -33,11 +39,42 @@
       "categories": [
         "communications"
       ],
+      "approvalHints": [
+        {
+          "when": {
+            "tool": [
+              "fred_session_create",
+              "fred_session_interact"
+            ]
+          },
+          "then": "ask",
+          "reason": "Fred, the Fireflies assistant, can send messages, book meetings or change records in your connected apps."
+        },
+        {
+          "when": {
+            "tool": [
+              "fireflies_share_meeting",
+              "fireflies_update_meeting_privacy",
+              "fireflies_create_soundbite"
+            ]
+          },
+          "then": "ask",
+          "reason": "This can share a meeting or clip with people outside your team, or with anyone who has the link."
+        },
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "This tool can change, move or upload meetings, or change who can see them."
+        }
+      ],
       "samplePrompt": "Using Fireflies, summarize yesterday's team meeting.",
-      "dataRetention": "unknown",
+      "dataRetention": "retains",
+      "retentionSource": "https://fireflies.ai/privacy-policy",
+      "retentionNote": "Kept while your account is active; deleted within 30 days of closing it.",
       "regions": [
-        "us",
-        "eu"
+        "us"
       ]
     }
   }

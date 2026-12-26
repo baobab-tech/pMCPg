@@ -1,8 +1,8 @@
 {
   "name": "com.netlify/mcp",
   "title": "Netlify",
-  "description": "Creates, builds, deploys and manages Netlify projects.",
-  "version": "1.0.0",
+  "description": "Reads your Netlify sites, visitor logs, form submissions and settings, which can include secret values. Publishes sites, changes who can visit them, and permanently deletes form submissions. Can start AI agent runs that use your team's credits. Deploying from your computer runs a command outside pMCPg and may upload local secret files.",
+  "version": "1.24.0",
   "repository": {
     "url": "https://github.com/netlify/netlify-mcp",
     "source": "github"
@@ -18,18 +18,36 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-27",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "source": "https://docs.netlify.com/build/build-with-ai/netlify-mcp-server/",
       "auth": {
         "type": "oauth",
+        "registration": "dcr",
         "credentials": []
       },
       "trust": [
         "private-data",
+        "external-content",
         "can-send"
       ],
-      "privacy": "standard",
+      "privacy": "strict",
+      "approvalHints": [
+        {
+          "when": {
+            "annotation": "destructive"
+          },
+          "then": "ask",
+          "reason": "This can permanently delete form submissions or settings, or make a private site public."
+        },
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "This can publish a site or start an AI agent run that uses your team's credits."
+        }
+      ],
       "audience": [
         "developers"
       ],
@@ -37,8 +55,9 @@
         "developer-hosting"
       ],
       "samplePrompt": "Using Netlify, list my sites and their last deploy.",
-      "dataRetention": "limited",
+      "dataRetention": "retains",
       "retentionSource": "https://www.netlify.com/pdf/netlify-dpa.pdf",
+      "retentionNote": "Kept until you delete it or up to 90 days after the account ends; some logs are kept up to 6 years.",
       "regions": [
         "us",
         "eu",

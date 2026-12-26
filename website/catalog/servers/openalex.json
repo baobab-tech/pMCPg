@@ -1,7 +1,7 @@
 {
   "name": "org.openalex/openalex",
   "title": "OpenAlex",
-  "description": "Searches scholarly works, authors, institutions and funders in OpenAlex. Read-only; queries use your OpenAlex account's API budget.",
+  "description": "Searches scholarly works, authors, institutions and funders in OpenAlex. It can also claim your public author profile and correct it, including removing works or your ORCID. Queries use your OpenAlex account's API budget.",
   "version": "0.5.0",
   "repository": {
     "url": "https://github.com/ourresearch/openalex-mcp-server",
@@ -18,8 +18,8 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-27",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "source": "https://github.com/ourresearch/openalex-mcp-server",
       "auth": {
         "type": "oauth",
@@ -30,6 +30,22 @@
         "external-content"
       ],
       "privacy": "standard",
+      "approvalHints": [
+        {
+          "when": {
+            "annotation": "destructive"
+          },
+          "then": "ask",
+          "reason": "This can add or remove works, or change your name or ORCID, on your public author profile."
+        },
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "This can claim or change your public OpenAlex author profile."
+        }
+      ],
       "audience": [
         "social-impact",
         "general"
@@ -40,6 +56,7 @@
       "samplePrompt": "Using OpenAlex, find the most cited 2025 papers on community health workers.",
       "dataRetention": "limited",
       "retentionSource": "https://openalex.org/OpenAlex_privacy_policy.pdf",
+      "retentionNote": "Searches are logged with your API key for 3 months. Account data is kept until you delete the account.",
       "regions": []
     }
   }

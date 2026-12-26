@@ -1,7 +1,7 @@
 {
   "name": "com.airtable/mcp",
   "title": "Airtable",
-  "description": "Reads Airtable bases, and creates and updates records within your base permissions.",
+  "description": "Reads your Airtable bases. Adds, changes and deletes records and whole tables, submits forms, and changes base structure, interfaces and automations. It can only do what your Airtable permissions allow.",
   "version": "0.1.0",
   "websiteUrl": "https://support.airtable.com/docs/using-the-airtable-mcp-server",
   "remotes": [
@@ -14,8 +14,8 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-27",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "source": "https://support.airtable.com/docs/using-the-airtable-mcp-server",
       "auth": {
         "type": "oauth",
@@ -24,9 +24,26 @@
       },
       "trust": [
         "private-data",
+        "external-content",
         "can-send"
       ],
       "privacy": "strict",
+      "approvalHints": [
+        {
+          "when": {
+            "annotation": "destructive"
+          },
+          "then": "ask",
+          "reason": "This can delete records, whole tables, interfaces or automations."
+        },
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "This can change shared records or submit a form, which may start automations that are already on."
+        }
+      ],
       "audience": [
         "general",
         "social-impact"
@@ -35,7 +52,9 @@
         "projects-automation"
       ],
       "samplePrompt": "Using Airtable, summarize the records added to my tracker this month.",
-      "dataRetention": "unknown",
+      "dataRetention": "retains",
+      "retentionSource": "https://www.airtable.com/company/privacy",
+      "retentionNote": "Kept until you delete it; deleted content may stay in backup copies.",
       "regions": [
         "us",
         "eu",

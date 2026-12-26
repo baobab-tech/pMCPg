@@ -1,7 +1,7 @@
 {
   "name": "com.dropbox/mcp",
   "title": "Dropbox",
-  "description": "Searches and reads files and folders in your Dropbox, and can create, move, copy, share or delete them (deleted files go to Deleted files).",
+  "description": "Reads your Dropbox files, and can create, edit, move, share, delete or restore them. It can also email documents to people for signature, cancel signature requests and create file requests. In beta. Needs your own Dropbox app's key and secret; a team admin may block creating one.",
   "version": "1.0.0",
   "websiteUrl": "https://help.dropbox.com/integrations/connect-dropbox-mcp-server",
   "remotes": [
@@ -14,12 +14,12 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-28",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "source": "https://help.dropbox.com/integrations/connect-dropbox-mcp-server",
       "auth": {
         "type": "oauth",
-        "registration": "dcr",
+        "registration": "manual",
         "credentials": []
       },
       "trust": [
@@ -31,17 +31,17 @@
       "approvalHints": [
         {
           "when": {
-            "annotation": "write"
-          },
-          "then": "ask",
-          "reason": "This tool can share files outside your team."
-        },
-        {
-          "when": {
             "annotation": "destructive"
           },
           "then": "ask",
-          "reason": "This tool can delete or move files."
+          "reason": "This tool can delete, move or overwrite files, or roll them back to an older version."
+        },
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "This tool can share files or send documents for signature outside your team."
         }
       ],
       "audience": [

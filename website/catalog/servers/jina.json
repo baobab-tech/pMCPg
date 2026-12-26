@@ -1,8 +1,8 @@
 {
   "name": "ai.jina/mcp",
   "title": "Jina AI",
-  "version": "1.11.1",
-  "description": "Reads web pages and PDFs as clean text, takes screenshots, and searches the web, arXiv and SSRN. Read-only; reading works without a key, search needs a Jina API key.",
+  "version": "1.17.5",
+  "description": "Reads web pages as clean text, takes screenshots, finds page dates and searches the Jina blog. Web, arXiv and SSRN search and PDF extraction need a Jina API key, which this entry does not ask for. With a key, its scoring tools can send your text, commands and documents to Jina.",
   "repository": {
     "url": "https://github.com/jina-ai/MCP",
     "source": "github"
@@ -18,8 +18,8 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-28",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "privacy": "standard",
       "audience": [
         "social-impact",
@@ -33,13 +33,26 @@
       "trust": [
         "external-content"
       ],
+      "approvalHints": [
+        {
+          "when": {
+            "tool": [
+              "decide",
+              "security_check",
+              "sort_by_relevance",
+              "deduplicate_strings"
+            ]
+          },
+          "then": "ask",
+          "reason": "This sends the text, commands or documents you give it to Jina for scoring."
+        }
+      ],
       "categories": [
         "search-news"
       ],
       "samplePrompt": "Using Jina, read this report URL and list its main recommendations.",
-      "toolsHash": "225ded7fe36c8f2bf92aa1aa73fdb6f6baf23b4af1df7a83d1234e228f35f070",
-      "dataRetention": "limited",
-      "retentionSource": "https://jina.ai/legal",
+      "toolsHash": "5aa82bc409337d99d819bb7eb73e3c05195c184a5e1e409ea337cf99b20ee60f",
+      "dataRetention": "unknown",
       "regions": []
     }
   }

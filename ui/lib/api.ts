@@ -70,6 +70,8 @@ export interface Account {
   skills: SkillMode;
   state: AccountState;
   tools: number;
+  /** Review date, when the server's tools differ from the ones the catalog reviewed. */
+  changedSinceReview: string | null;
   profiles: string[];
 }
 
@@ -418,6 +420,8 @@ interface CatalogEntryBase {
   tier: CatalogTier;
   auth: { type: "none" | "oauth" | "header"; registration: "dcr" | "cimd" | "manual" | null };
   trust: TrustLabel[];
+  /** Why pMCPg asks first on some calls, one sentence per rule. */
+  asksFirst: string[];
   privacy: Privacy;
   audience: string[];
   categories: string[];

@@ -103,6 +103,10 @@ jobs:
           path: ui/out
       - name: Embed the web UI (static export from the ui job)
         run: bun scripts/embed-ui.ts
+      - name: Embed the signed catalog (fails when it does not verify)
+        run: |
+          bun scripts/embed-catalog.ts
+          ! grep -q '= null;' src/catalog/snapshot.gen.ts
       - name: Compile
         run: |
           exe=pmcpg; [[ "$TARGET" == windows-* ]] && exe=pmcpg.exe

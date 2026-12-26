@@ -4,7 +4,7 @@ import type { FetchLike } from "../connectors/guarded-fetch.ts";
 import { CatalogCache, type Verified } from "./cache.ts";
 import { fetchCatalog } from "./fetch.ts";
 import { CATALOG_KEY_IS_PLACEHOLDER, CATALOG_PUBLIC_KEYS, CATALOG_SIG_URL, CATALOG_URL } from "./key.ts";
-import type { CatalogView } from "./schema.ts";
+import type { CatalogView, Entry } from "./schema.ts";
 import { embeddedSnapshot, loadSnapshot, type SnapshotBytes } from "./snapshot.ts";
 import { emptyCatalogView } from "./view.ts";
 
@@ -99,6 +99,14 @@ export class CatalogService {
   async view(): Promise<CatalogView> {
     if (!this.opts.enabled()) return toView(undefined, undefined, CATALOG_OFF);
     return toView((await this.held()).best);
+  }
+
+  /**
+   * Entries used to protect servers already added (approval hints, tool-list hashes). Reads disk or the
+   * binary only, so it also works with the catalog turned off.
+   */
+  async reviewed(): Promise<Entry[]> {
+    return (await this.held()).best?.file.servers ?? [];
   }
 
   /** Fetch now. On any failure: the held view with `error`. Concurrent calls share one fetch. */

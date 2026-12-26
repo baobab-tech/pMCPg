@@ -1,13 +1,13 @@
 {
   "name": "io.github.mapbox/mcp-server",
   "title": "Mapbox",
-  "description": "Geocodes addresses, searches places, and computes directions, travel-time areas and distance matrices; also draws static maps. Read-only.",
-  "version": "0.18.1",
+  "description": "Finds addresses and places, works out directions, travel times and distances, and draws maps. It can send feedback to Mapbox that cannot be withdrawn. Newer versions can also add to or overwrite map data in your Mapbox account.",
+  "version": "0.20.1",
   "repository": {
     "url": "https://github.com/mapbox/mcp-server",
     "source": "github"
   },
-  "websiteUrl": "https://github.com/mapbox/mcp-server/blob/main/docs/hosted-mcp-guide.md",
+  "websiteUrl": "https://docs.mapbox.com/location-ai/mcp-servers/mcp-server/",
   "remotes": [
     {
       "type": "streamable-http",
@@ -18,8 +18,8 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-28",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "source": "https://github.com/mapbox/mcp-server",
       "auth": {
         "type": "oauth",
@@ -27,7 +27,8 @@
         "credentials": []
       },
       "trust": [
-        "external-content"
+        "external-content",
+        "can-send"
       ],
       "privacy": "standard",
       "audience": [
@@ -37,9 +38,36 @@
       "categories": [
         "maps"
       ],
+      "approvalHints": [
+        {
+          "when": {
+            "tool": [
+              "feedback_tool",
+              "report_tool"
+            ]
+          },
+          "then": "ask",
+          "reason": "This sends text to Mapbox, and a report cannot be read back or withdrawn."
+        },
+        {
+          "when": {
+            "annotation": "destructive"
+          },
+          "then": "ask",
+          "reason": "This tool can overwrite or delete map data in your Mapbox account."
+        },
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "This tool can send text to Mapbox or change your Mapbox account."
+        }
+      ],
       "samplePrompt": "Using Mapbox, show which of our 12 clinic addresses are within 30 minutes' drive of Gulu.",
-      "dataRetention": "limited",
+      "dataRetention": "unknown",
       "retentionSource": "https://www.mapbox.com/legal/privacy/",
+      "retentionNote": "IP addresses are kept 30 days; no fixed period is given for searches or locations.",
       "regions": [
         "us"
       ]

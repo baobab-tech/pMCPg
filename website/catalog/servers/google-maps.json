@@ -1,9 +1,9 @@
 {
   "name": "com.googleapis.mapstools/mcp",
   "title": "Google Maps",
-  "description": "Searches places, plans routes, finds places along a route and looks up weather from Google Maps. Read-only; needs a Google Cloud API key with billing on.",
+  "description": "Looks up places, routes, weather, air quality, pollen and Google Maps links. Read-only, but it needs a Google Cloud API key with billing on, and use above the free monthly allowance costs money. Google's terms bar sending personal data about your users or HIPAA health data, so leave out home addresses of beneficiaries, donors or patients.",
   "version": "1.0.0",
-  "websiteUrl": "https://developers.google.com/maps/ai/grounding-lite",
+  "websiteUrl": "https://developers.google.com/maps/ai/maps-experience-agent-tools",
   "remotes": [
     {
       "type": "streamable-http",
@@ -11,7 +11,7 @@
       "headers": [
         {
           "name": "X-Goog-Api-Key",
-          "description": "Google Cloud API key with Maps Experience agent tools enabled",
+          "description": "Google Cloud API key restricted to Maps Experience agent tools only, preferably in its own Google Cloud project",
           "isRequired": true,
           "isSecret": true
         }
@@ -21,9 +21,9 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-28",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
-      "source": "https://developers.google.com/maps/ai/grounding-lite",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
+      "source": "https://developers.google.com/maps/ai/maps-experience-agent-tools",
       "auth": {
         "type": "header",
         "credentials": [
@@ -34,6 +34,17 @@
         "external-content"
       ],
       "privacy": "standard",
+      "approvalHints": [
+        {
+          "when": {
+            "tool": [
+              "search_along_route"
+            ]
+          },
+          "then": "ask",
+          "reason": "Each search along a route is billed at Google's higher Pro rate once the free monthly allowance is used."
+        }
+      ],
       "audience": [
         "social-impact",
         "general"
@@ -42,8 +53,11 @@
         "maps"
       ],
       "samplePrompt": "Using Google Maps, list pharmacies within 2 km of our Nairobi office.",
-      "dataRetention": "unknown",
-      "regions": []
+      "dataRetention": "retains",
+      "retentionSource": "https://cloud.google.com/maps-platform/terms",
+      "retentionNote": "Google may keep search terms, IP addresses and coordinates to improve its products. EEA terms differ.",
+      "regions": [],
+      "toolsHash": "ab26669ba43ddc9eff1013df5989792ee9825ee917e3637cc6f5e19a14f440e9"
     }
   }
 }

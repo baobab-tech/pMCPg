@@ -1,7 +1,7 @@
 {
   "name": "com.deepwiki/mcp",
   "title": "DeepWiki",
-  "description": "Reads generated documentation for public GitHub repositories and answers questions about them. Read-only.",
+  "description": "Reads generated documentation for public GitHub repositories and answers questions about them. Read-only. Do not put personal or confidential information in questions.",
   "version": "1.0.0",
   "websiteUrl": "https://deepwiki.com",
   "remotes": [
@@ -14,8 +14,8 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-27",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "source": "https://docs.devin.ai/work-with-devin/deepwiki-mcp",
       "auth": {
         "type": "none",
@@ -34,7 +34,8 @@
       ],
       "samplePrompt": "Using DeepWiki, explain what the modelcontextprotocol/typescript-sdk repository does.",
       "dataRetention": "unknown",
-      "regions": []
+      "regions": [],
+      "toolsHash": "43edbbb1862d8ce3a4e3b630787914147491329ee29c1bfaa4ba0c31f7a4b24f"
     }
   }
 }

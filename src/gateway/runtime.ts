@@ -7,6 +7,7 @@ import { Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { embeddedAssets, type UiAssets } from "../api/assets.ts";
 import { createUiApi } from "../api/routes.ts";
+import { reviewedEntry, reviewRules } from "../catalog/reviewed.ts";
 import { CatalogService } from "../catalog/service.ts";
 import { VERSION } from "../cli/version.ts";
 import type { Connector, ConnectorDeps, OAuthController } from "../connectors/connector.ts";
@@ -209,6 +210,12 @@ export async function startGateway(opts: GatewayOptions = {}): Promise<Gateway> 
   await ensureProfileTokens();
   await ensureToken(vault, vaultKeys.adminToken());
 
+  const publicCatalog = new CatalogService({
+    dir: join(state.paths.dir, "catalog"),
+    enabled: () => config.catalog.enabled,
+  });
+  let reviewed = await publicCatalog.reviewed();
+
   const getProfile = (id: string): ProfileDef | undefined => resolveProfile(config, id)?.def;
   const frontDoor = createFrontDoor({
     index,
@@ -223,7 +230,11 @@ export async function startGateway(opts: GatewayOptions = {}): Promise<Gateway> 
     steps: [
       rehydrateStep,
       secretScanStep,
-      policyStep({ approvals, ...(opts.approvalTimeoutMs ? { timeoutMs: opts.approvalTimeoutMs } : {}) }),
+      policyStep({
+        approvals,
+        catalogRules: (tool) => reviewRules(reviewedEntry(reviewed, config.servers[tool.serverId])),
+        ...(opts.approvalTimeoutMs ? { timeoutMs: opts.approvalTimeoutMs } : {}),
+      }),
       dataFlowStep,
       maskStep,
     ],
@@ -343,10 +354,6 @@ export async function startGateway(opts: GatewayOptions = {}): Promise<Gateway> 
   catalog.loadCache();
   catalog.rebuild();
   await skills.rebuild();
-  const publicCatalog = new CatalogService({
-    dir: join(state.paths.dir, "catalog"),
-    enabled: () => config.catalog.enabled,
-  });
   const handle: GatewayHandle = {
     url,
     config: () => config,
@@ -374,7 +381,11 @@ export async function startGateway(opts: GatewayOptions = {}): Promise<Gateway> 
     pins,
     skills: skills.handle(),
     catalog: () => publicCatalog.view(),
-    refreshCatalog: () => publicCatalog.refresh(),
+    refreshCatalog: async () => {
+      const view = await publicCatalog.refresh();
+      reviewed = await publicCatalog.reviewed();
+      return view;
+    },
   };
 
   // The UI answers / and /api/ui/* itself, ahead of the CLI's /api/* admin-token check.

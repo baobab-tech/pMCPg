@@ -1,13 +1,13 @@
 {
   "format": 1,
-  "serial": 8,
-  "generatedAt": "2026-11-28T19:18:16.000Z",
-  "expires": "2027-02-26T19:18:16.000Z",
+  "serial": 9,
+  "generatedAt": "2026-12-26T19:39:58.000Z",
+  "expires": "2027-03-26T19:39:58.000Z",
   "servers": [
     {
       "name": "ai.devexplorer/devexplorer",
       "title": "DevExplorer",
-      "description": "Searches IATI international development programmes and their documents, and saves results to your DevExplorer workspaces. Sign in with a DevExplorer account.",
+      "description": "Searches IATI international development programmes and their documents, and saves results to your DevExplorer workspaces. Sign in with a DevExplorer account. Leave beneficiary and donor details out of searches, because DevExplorer sends search text to outside AI providers.",
       "version": "1.0.0",
       "websiteUrl": "https://devexplorer.ai",
       "packages": [],
@@ -21,9 +21,9 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "baobab-built",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
-          "source": "https://app.devexplorer.ai",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
+          "source": "https://www.devexplorer.ai/",
           "auth": {
             "type": "oauth",
             "registration": "dcr",
@@ -42,7 +42,9 @@
             "open-data-research"
           ],
           "samplePrompt": "Using DevExplorer, find UK-funded water and sanitation programmes in Kenya.",
-          "dataRetention": "unknown",
+          "dataRetention": "retains",
+          "retentionSource": "https://www.devexplorer.ai/ai-transparency",
+          "retentionNote": "Saved analyses are kept, with no stated period; deletion on request by email.",
           "regions": []
         }
       }
@@ -50,8 +52,8 @@
     {
       "name": "ai.exa/exa",
       "title": "Exa",
-      "description": "Searches the web and fetches page content. Read-only.",
-      "version": "3.5.1",
+      "description": "Searches the web and reads web pages. It changes nothing. Exa uses searches to train its models and asks you not to include personal information, so leave out names and details of donors, staff or the people you serve.",
+      "version": "3.7.0",
       "repository": {
         "url": "https://github.com/exa-labs/exa-mcp-server",
         "source": "github"
@@ -68,8 +70,8 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://docs.exa.ai/reference/exa-mcp",
           "auth": {
             "type": "none",
@@ -78,7 +80,7 @@
           "trust": [
             "external-content"
           ],
-          "privacy": "standard",
+          "privacy": "strict",
           "audience": [
             "general",
             "social-impact",
@@ -88,20 +90,23 @@
             "search-news"
           ],
           "samplePrompt": "Using Exa, find recent reports on cash transfer programmes in East Africa.",
+          "toolsHash": "21831df8587b66ec2925b967fa64196eaab50a795d957ad9d03e99ecdc5d5015",
           "dataRetention": "retains",
           "retentionSource": "https://exa.ai/privacy-policy",
-          "regions": [
-            "us",
-            "eu"
-          ]
+          "retentionNote": "Searches are used to train Exa's models. Do not search for names or personal details.",
+          "regions": []
         }
       }
     },
     {
       "name": "ai.fireflies/fireflies",
       "title": "Fireflies",
-      "description": "Reads meeting transcripts and summaries, and can share meetings by email and change titles or privacy.",
-      "version": "1.1.0",
+      "description": "Reads meeting transcripts and summaries. It can share meetings by email, open them to anyone with the link, make clips, upload recordings and change titles or privacy. Its assistant, Fred, can send messages, book meetings and change records in connected apps, and delete Knowledge Base files.",
+      "version": "1.2.2",
+      "repository": {
+        "url": "https://github.com/firefliesai/fireflies-plugin",
+        "source": "github"
+      },
       "websiteUrl": "https://docs.fireflies.ai/mcp-tools/overview",
       "packages": [],
       "remotes": [
@@ -114,18 +119,50 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://docs.fireflies.ai/getting-started/mcp-configuration",
           "auth": {
             "type": "oauth",
+            "registration": "dcr",
             "credentials": []
           },
           "trust": [
             "private-data",
+            "external-content",
             "can-send"
           ],
           "privacy": "strict",
+          "approvalHints": [
+            {
+              "when": {
+                "tool": [
+                  "fred_session_create",
+                  "fred_session_interact"
+                ]
+              },
+              "then": "ask",
+              "reason": "Fred, the Fireflies assistant, can send messages, book meetings or change records in your connected apps."
+            },
+            {
+              "when": {
+                "tool": [
+                  "fireflies_share_meeting",
+                  "fireflies_update_meeting_privacy",
+                  "fireflies_create_soundbite"
+                ]
+              },
+              "then": "ask",
+              "reason": "This can share a meeting or clip with people outside your team, or with anyone who has the link."
+            },
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "This tool can change, move or upload meetings, or change who can see them."
+            }
+          ],
           "audience": [
             "general",
             "social-impact"
@@ -134,10 +171,11 @@
             "communications"
           ],
           "samplePrompt": "Using Fireflies, summarize yesterday's team meeting.",
-          "dataRetention": "unknown",
+          "dataRetention": "retains",
+          "retentionSource": "https://fireflies.ai/privacy-policy",
+          "retentionNote": "Kept while your account is active; deleted within 30 days of closing it.",
           "regions": [
-            "us",
-            "eu"
+            "us"
           ]
         }
       }
@@ -145,7 +183,7 @@
     {
       "name": "ai.granola/mcp",
       "title": "Granola",
-      "description": "Searches and reads your meeting notes and transcripts. Paid plans can also edit titles, notes and folders.",
+      "description": "Searches and reads your meeting notes, and transcripts on paid plans. It can also import transcripts and share notes with other people. Paid plans can edit titles, notes and folders. Free plans cover the last 30 days.",
       "version": "1.0.0",
       "websiteUrl": "https://www.granola.ai",
       "packages": [],
@@ -159,8 +197,8 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://docs.granola.ai/help-center/sharing/integrations/mcp",
           "auth": {
             "type": "oauth",
@@ -168,9 +206,31 @@
             "credentials": []
           },
           "trust": [
-            "private-data"
+            "private-data",
+            "external-content",
+            "can-send"
           ],
           "privacy": "strict",
+          "approvalHints": [
+            {
+              "when": {
+                "tool": [
+                  "share_meeting",
+                  "confirm_share_meeting",
+                  "add_note_to_folder"
+                ]
+              },
+              "then": "ask",
+              "reason": "This can let other people see your meeting notes."
+            },
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "This tool can change or share your meeting notes."
+            }
+          ],
           "audience": [
             "general",
             "social-impact"
@@ -181,6 +241,7 @@
           "samplePrompt": "Using Granola, list the action items from my meetings this week.",
           "dataRetention": "retains",
           "retentionSource": "https://www.granola.ai/security",
+          "retentionNote": "Kept until deleted. Anonymized data may train Granola's models unless you opt out (off on Enterprise).",
           "regions": [
             "us"
           ]
@@ -190,8 +251,8 @@
     {
       "name": "ai.jina/mcp",
       "title": "Jina AI",
-      "description": "Reads web pages and PDFs as clean text, takes screenshots, and searches the web, arXiv and SSRN. Read-only; reading works without a key, search needs a Jina API key.",
-      "version": "1.11.1",
+      "description": "Reads web pages as clean text, takes screenshots, finds page dates and searches the Jina blog. Web, arXiv and SSRN search and PDF extraction need a Jina API key, which this entry does not ask for. With a key, its scoring tools can send your text, commands and documents to Jina.",
+      "version": "1.17.5",
       "repository": {
         "url": "https://github.com/jina-ai/MCP",
         "source": "github"
@@ -208,8 +269,8 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-28",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://github.com/jina-ai/MCP",
           "auth": {
             "type": "none",
@@ -219,6 +280,20 @@
             "external-content"
           ],
           "privacy": "standard",
+          "approvalHints": [
+            {
+              "when": {
+                "tool": [
+                  "decide",
+                  "security_check",
+                  "sort_by_relevance",
+                  "deduplicate_strings"
+                ]
+              },
+              "then": "ask",
+              "reason": "This sends the text, commands or documents you give it to Jina for scoring."
+            }
+          ],
           "audience": [
             "social-impact",
             "general"
@@ -227,9 +302,8 @@
             "search-news"
           ],
           "samplePrompt": "Using Jina, read this report URL and list its main recommendations.",
-          "toolsHash": "225ded7fe36c8f2bf92aa1aa73fdb6f6baf23b4af1df7a83d1234e228f35f070",
-          "dataRetention": "limited",
-          "retentionSource": "https://jina.ai/legal",
+          "toolsHash": "5aa82bc409337d99d819bb7eb73e3c05195c184a5e1e409ea337cf99b20ee60f",
+          "dataRetention": "unknown",
           "regions": []
         }
       }
@@ -237,7 +311,7 @@
     {
       "name": "ai.parallel/mcp",
       "title": "Parallel Search",
-      "description": "Searches the web, fetches pages as clean text, and searches images and specialist sources. Read-only; works without an account at low limits.",
+      "description": "Searches the web, fetches pages as clean text, and searches images and specialist sources. Can also score or rate a subject from web evidence; a person should review those answers. Read-only; works without an account at low limits.",
       "version": "1.0.0",
       "websiteUrl": "https://docs.parallel.ai/integrations/mcp/quickstart",
       "packages": [],
@@ -251,8 +325,8 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-28",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://docs.parallel.ai/integrations/mcp/quickstart",
           "auth": {
             "type": "none",
@@ -270,9 +344,10 @@
             "search-news"
           ],
           "samplePrompt": "Using Parallel, find foundations that funded girls' education programmes in Malawi in 2025.",
-          "toolsHash": "92ebbed35dbdf60be20e41eabd3eaf8312c44ae0b6d901790c0e5405fbf803bc",
+          "toolsHash": "1a434b1175a88260b3b9e3fc2bb19e095c023821e7158820b2a86508250ef11a",
           "dataRetention": "retains",
           "retentionSource": "https://docs.parallel.ai/resources/faqs",
+          "retentionNote": "Searches and results may be used to train Parallel's models. Leave out names and case details.",
           "regions": [
             "us"
           ]
@@ -282,7 +357,7 @@
     {
       "name": "ai.parallel/task-mcp",
       "title": "Parallel Task",
-      "description": "Runs deep web research and bulk enrichment jobs on Parallel, then reads their status and results. Each job is billed to your Parallel account.",
+      "description": "Runs long web research reports and fills in details for lists of people or organisations. Each job is billed to your Parallel account. This is Parallel's older server; it points new users to its main one. Do not submit donor, staff or beneficiary data: Parallel requires a signed agreement before it handles personal data.",
       "version": "1.0.0",
       "websiteUrl": "https://docs.parallel.ai/integrations/mcp/task-mcp",
       "packages": [],
@@ -296,8 +371,8 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-28",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://docs.parallel.ai/integrations/mcp/task-mcp",
           "auth": {
             "type": "oauth",
@@ -309,6 +384,16 @@
           ],
           "privacy": "standard",
           "approvalHints": [
+            {
+              "when": {
+                "tool": [
+                  "createDeepResearch",
+                  "createTaskGroup"
+                ]
+              },
+              "then": "ask",
+              "reason": "This is billed to your Parallel account. One list can start many paid jobs, and Parallel's spend limit does not stop them."
+            },
             {
               "when": {
                 "annotation": "write"
@@ -328,6 +413,7 @@
           "samplePrompt": "Using Parallel Task, research the 10 largest funders of WASH programmes in East Africa.",
           "dataRetention": "retains",
           "retentionSource": "https://docs.parallel.ai/resources/faqs",
+          "retentionNote": "May be used to train Parallel's models unless you have an enterprise zero-retention plan.",
           "regions": [
             "us"
           ]
@@ -337,7 +423,7 @@
     {
       "name": "ai.perplexity/mcp",
       "title": "Perplexity",
-      "description": "Searches the web and answers questions with cited sources, from quick answers to longer research. Read-only; each call is billed to your Perplexity API account.",
+      "description": "Searches the web, reads web pages and answers questions with sources. Changes nothing, but each call is billed; you must be an admin of a Perplexity API organization with billing. Perplexity may keep and reuse searches and forbids personal data in them: leave out names, contact and health details.",
       "version": "1.0.0",
       "repository": {
         "url": "https://github.com/perplexityai/modelcontextprotocol",
@@ -355,8 +441,8 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-28",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://docs.perplexity.ai/docs/getting-started/integrations/mcp-server",
           "auth": {
             "type": "oauth",
@@ -366,7 +452,7 @@
           "trust": [
             "external-content"
           ],
-          "privacy": "standard",
+          "privacy": "strict",
           "audience": [
             "social-impact",
             "general"
@@ -375,8 +461,9 @@
             "search-news"
           ],
           "samplePrompt": "Using Perplexity, what changed in USAID funding rules for NGOs this year? Cite sources.",
-          "dataRetention": "unknown",
-          "retentionSource": "https://docs.perplexity.ai/docs/resources/privacy-security",
+          "dataRetention": "retains",
+          "retentionSource": "https://www.perplexity.ai/hub/legal/dpa",
+          "retentionNote": "Kept until you delete it or 30 days after service ends; Perplexity may keep and reuse searches.",
           "regions": []
         }
       }
@@ -384,7 +471,7 @@
     {
       "name": "app.linear/linear",
       "title": "Linear",
-      "description": "Finds, creates and updates Linear issues, projects and comments.",
+      "description": "Finds, creates and updates Linear issues, projects and comments, including requests written by customers. It can also delete comments, attachments and customer records, approve and merge code changes, and share issues with other people.",
       "version": "1.0.2",
       "websiteUrl": "https://linear.app",
       "packages": [],
@@ -398,8 +485,8 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://linear.app/docs/mcp",
           "auth": {
             "type": "oauth",
@@ -408,9 +495,26 @@
           },
           "trust": [
             "private-data",
+            "external-content",
             "can-send"
           ],
           "privacy": "standard",
+          "approvalHints": [
+            {
+              "when": {
+                "annotation": "destructive"
+              },
+              "then": "ask",
+              "reason": "This can delete or overwrite Linear content, such as comments, attachments and customer records."
+            },
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "This can post or change Linear content, merge code changes or change who can see an issue."
+            }
+          ],
           "audience": [
             "general",
             "developers"
@@ -419,7 +523,9 @@
             "projects-automation"
           ],
           "samplePrompt": "Using Linear, show the issues assigned to me.",
-          "dataRetention": "unknown",
+          "dataRetention": "retains",
+          "retentionSource": "https://linear.app/dpa",
+          "retentionNote": "Kept while the workspace is in use; deleted issues are removed after 30 days.",
           "regions": [
             "us",
             "eu"
@@ -430,8 +536,8 @@
     {
       "name": "co.huggingface/hf-mcp-server",
       "title": "Hugging Face",
-      "description": "Searches models, datasets, Spaces, papers and docs on the Hugging Face Hub. Without sign-in it gets the public read-only tools.",
-      "version": "0.2.33",
+      "description": "Searches and reads public models, datasets, Spaces, papers and docs on the Hugging Face Hub. Works without an account or token, and cannot change anything.",
+      "version": "0.5.9",
       "repository": {
         "url": "https://github.com/huggingface/hf-mcp-server",
         "source": "github"
@@ -448,8 +554,8 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://github.com/huggingface/hf-mcp-server",
           "auth": {
             "type": "none",
@@ -469,6 +575,7 @@
             "open-data-research"
           ],
           "samplePrompt": "Using Hugging Face, find three small open models for translating French to English.",
+          "toolsHash": "1fc5fb2bc24bfe41a1b3b3a001a7f7e14a8e4e43f824554d2e2e16446c2d694c",
           "dataRetention": "unknown",
           "regions": [
             "us"
@@ -479,7 +586,7 @@
     {
       "name": "com.airtable/mcp",
       "title": "Airtable",
-      "description": "Reads Airtable bases, and creates and updates records within your base permissions.",
+      "description": "Reads your Airtable bases. Adds, changes and deletes records and whole tables, submits forms, and changes base structure, interfaces and automations. It can only do what your Airtable permissions allow.",
       "version": "0.1.0",
       "websiteUrl": "https://support.airtable.com/docs/using-the-airtable-mcp-server",
       "packages": [],
@@ -493,8 +600,8 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://support.airtable.com/docs/using-the-airtable-mcp-server",
           "auth": {
             "type": "oauth",
@@ -503,9 +610,26 @@
           },
           "trust": [
             "private-data",
+            "external-content",
             "can-send"
           ],
           "privacy": "strict",
+          "approvalHints": [
+            {
+              "when": {
+                "annotation": "destructive"
+              },
+              "then": "ask",
+              "reason": "This can delete records, whole tables, interfaces or automations."
+            },
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "This can change shared records or submit a form, which may start automations that are already on."
+            }
+          ],
           "audience": [
             "general",
             "social-impact"
@@ -514,7 +638,9 @@
             "projects-automation"
           ],
           "samplePrompt": "Using Airtable, summarize the records added to my tracker this month.",
-          "dataRetention": "unknown",
+          "dataRetention": "retains",
+          "retentionSource": "https://www.airtable.com/company/privacy",
+          "retentionNote": "Kept until you delete it; deleted content may stay in backup copies.",
           "regions": [
             "us",
             "eu",
@@ -526,7 +652,7 @@
     {
       "name": "com.arcgis/location-services-mcp",
       "title": "ArcGIS Location Services",
-      "description": "Geocodes and reverse-geocodes addresses, plans routes and service areas, looks up elevation and demographics, and draws static maps. Read-only; calls may be billed to your ArcGIS account.",
+      "description": "Finds addresses and coordinates, plans routes and service areas, looks up elevation and demographics, and draws static maps. Read-only; calls may be billed to your ArcGIS account. Demographics need a pay-as-you-go account.",
       "version": "1.0.0",
       "websiteUrl": "https://developers.arcgis.com/ai/mcp-arcgis-location-services/",
       "packages": [],
@@ -537,7 +663,7 @@
           "headers": [
             {
               "name": "Authorization",
-              "description": "Bearer followed by an ArcGIS API key with the location-service privileges you need",
+              "description": "Bearer followed by an ArcGIS API key. When creating the key, choose 'Private application with selected privileges' and tick only the location services you need, never 'all owner privileges'. Keys last up to 1 year, so renew yours before it expires.",
               "isRequired": true,
               "isSecret": true
             }
@@ -547,8 +673,8 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-28",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://developers.arcgis.com/ai/mcp-arcgis-location-services/",
           "auth": {
             "type": "header",
@@ -576,7 +702,7 @@
     {
       "name": "com.asana/mcp",
       "title": "Asana",
-      "description": "Reads and searches Asana work, and creates and manages tasks and projects. Needs an MCP app registered in Asana's developer console.",
+      "description": "Reads and searches Asana tasks, projects and comments. Creates and changes work, up to 50 items at once, posts comments and status updates, and can delete tasks and permanently delete records. Needs an MCP app registered in Asana's developer console.",
       "version": "2.0.0",
       "websiteUrl": "https://developers.asana.com/docs/using-asanas-mcp-server",
       "packages": [],
@@ -590,8 +716,8 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://developers.asana.com/docs/integrating-with-asanas-mcp-server",
           "auth": {
             "type": "oauth",
@@ -600,9 +726,29 @@
           },
           "trust": [
             "private-data",
+            "external-content",
             "can-send"
           ],
           "privacy": "standard",
+          "approvalHints": [
+            {
+              "when": {
+                "tool": [
+                  "delete_task",
+                  "delete_record"
+                ]
+              },
+              "then": "ask",
+              "reason": "This deletes a task with its subtasks, or permanently deletes a record."
+            },
+            {
+              "when": {
+                "annotation": "destructive"
+              },
+              "then": "ask",
+              "reason": "This can delete or overwrite work in Asana."
+            }
+          ],
           "audience": [
             "general",
             "social-impact"
@@ -624,13 +770,13 @@
     {
       "name": "com.atlassian/atlassian-mcp-server",
       "title": "Atlassian (Jira and Confluence)",
-      "description": "Searches and reads Jira and Confluence, and creates or updates work items, pages and comments.",
+      "description": "Reads and changes Jira, Confluence, Bitbucket, Loom and other Atlassian content, including customer requests and staff details. It can share pages publicly, change who has access, merge code and, if an admin allows it, permanently delete Jira items. Some searches use paid Rovo credits.",
       "version": "2.0.0",
       "repository": {
         "url": "https://github.com/atlassian/atlassian-mcp-server",
         "source": "github"
       },
-      "websiteUrl": "https://support.atlassian.com/atlassian-rovo-mcp-server/",
+      "websiteUrl": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/",
       "packages": [],
       "remotes": [
         {
@@ -642,18 +788,46 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
-          "source": "https://support.atlassian.com/atlassian-rovo-mcp-server/docs/getting-started-with-the-atlassian-remote-mcp-server/",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
+          "source": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/",
           "auth": {
             "type": "oauth",
+            "registration": "cimd",
             "credentials": []
           },
           "trust": [
             "private-data",
+            "external-content",
             "can-send"
           ],
           "privacy": "standard",
+          "approvalHints": [
+            {
+              "when": {
+                "tool": [
+                  "executeDestructive",
+                  "executeWrite"
+                ]
+              },
+              "then": "ask",
+              "reason": "This can run any Atlassian tool that changes or deletes content, including public sharing and permanent deletion."
+            },
+            {
+              "when": {
+                "annotation": "destructive"
+              },
+              "then": "ask",
+              "reason": "This can permanently delete or overwrite Atlassian content, such as Jira items, comments and attachments."
+            },
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "This can share pages publicly, change who has access, merge code or post comments others see."
+            }
+          ],
           "audience": [
             "general",
             "developers"
@@ -663,7 +837,9 @@
             "files-docs"
           ],
           "samplePrompt": "Using Jira, list my open issues.",
-          "dataRetention": "unknown",
+          "dataRetention": "retains",
+          "retentionSource": "https://www.atlassian.com/trust/ai/data-contribution/faqs",
+          "retentionNote": "Free and Standard plans share content to improve Atlassian AI by default; admins can opt out of in-app data.",
           "regions": [
             "global",
             "us",
@@ -676,7 +852,7 @@
     {
       "name": "com.box/mcp",
       "title": "Box",
-      "description": "Searches, reads and uploads Box files and folders, and runs Box AI. An admin creates the client ID and secret in the Box Admin Console.",
+      "description": "Searches, reads, uploads and organizes Box files and folders, adds comments, and runs Box AI. If an admin turns it on, it can also replace files, create public links and invite people outside your organization. An admin creates the client ID and secret in the Box Admin Console.",
       "version": "1.0.0",
       "websiteUrl": "https://developer.box.com/guides/box-mcp/",
       "packages": [],
@@ -690,9 +866,9 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
-          "source": "https://developer.box.com/guides/box-mcp/remote/",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
+          "source": "https://developer.box.com/guides/box-mcp/setup",
           "auth": {
             "type": "oauth",
             "registration": "manual",
@@ -700,9 +876,26 @@
           },
           "trust": [
             "private-data",
+            "external-content",
             "can-send"
           ],
           "privacy": "strict",
+          "approvalHints": [
+            {
+              "when": {
+                "annotation": "destructive"
+              },
+              "then": "ask",
+              "reason": "This can overwrite or remove Box files, folders or access."
+            },
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "This can change Box files, create public links or give people outside your organization access."
+            }
+          ],
           "audience": [
             "general",
             "social-impact"
@@ -723,7 +916,7 @@
     {
       "name": "com.canva.mcp/mcp",
       "title": "Canva",
-      "description": "Searches, creates, edits, resizes and exports your Canva designs, uploads assets and reads comments. Brand kits, templates and autofill need Canva Pro.",
+      "description": "Searches, creates, edits, resizes and exports your Canva designs, uploads assets, and reads and posts comments. It can permanently delete pages and publish brand templates to your organization. Brand kits, templates and autofill need a paid Canva plan.",
       "version": "1.0.0",
       "websiteUrl": "https://www.canva.dev/docs/apps/mcp/",
       "packages": [],
@@ -737,8 +930,8 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-28",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://www.canva.dev/docs/apps/mcp/",
           "auth": {
             "type": "oauth",
@@ -747,9 +940,39 @@
           },
           "trust": [
             "private-data",
+            "external-content",
             "can-send"
           ],
           "privacy": "standard",
+          "approvalHints": [
+            {
+              "when": {
+                "tool": [
+                  "merge-designs"
+                ]
+              },
+              "then": "ask",
+              "reason": "This tool can permanently delete pages from a design."
+            },
+            {
+              "when": {
+                "tool": [
+                  "comment-on-design",
+                  "reply-to-comment",
+                  "publish-brand-template"
+                ]
+              },
+              "then": "ask",
+              "reason": "This posts a comment that others with access to the design can see, or publishes a template to your organization."
+            },
+            {
+              "when": {
+                "annotation": "destructive"
+              },
+              "then": "ask",
+              "reason": "This tool can delete or overwrite your designs."
+            }
+          ],
           "audience": [
             "social-impact",
             "general"
@@ -758,15 +981,21 @@
             "communications"
           ],
           "samplePrompt": "Using Canva, make three Instagram post drafts announcing our volunteer day.",
-          "dataRetention": "unknown",
-          "regions": []
+          "dataRetention": "retains",
+          "retentionSource": "https://www.canva.com/policies/privacy-policy/",
+          "retentionNote": "Kept with no fixed end date. Canva may train its AI on your content; check your privacy settings.",
+          "regions": [
+            "us",
+            "eu",
+            "other"
+          ]
         }
       }
     },
     {
       "name": "com.clickup/mcp",
       "title": "ClickUp",
-      "description": "Searches and manages ClickUp tasks across lists and spaces. No delete tools.",
+      "description": "Searches, creates, changes, merges and deletes ClickUp tasks, comments and Docs, and sends chat messages as you. Deleted comments and merged tasks cannot be restored with these tools. Can also ask ClickUp Brain, a second AI, to make changes with your permissions.",
       "version": "1.0.0",
       "websiteUrl": "https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server",
       "packages": [],
@@ -780,18 +1009,46 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
-          "source": "https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
+          "source": "https://developer.clickup.com/docs/mcp-tools",
           "auth": {
             "type": "oauth",
+            "registration": "cimd",
             "credentials": []
           },
           "trust": [
             "private-data",
+            "external-content",
             "can-send"
           ],
           "privacy": "standard",
+          "approvalHints": [
+            {
+              "when": {
+                "tool": [
+                  "clickup_ask_brain",
+                  "clickup_execute_operator"
+                ]
+              },
+              "then": "ask",
+              "reason": "This can make many kinds of changes in ClickUp in one call, including through ClickUp's own AI."
+            },
+            {
+              "when": {
+                "annotation": "destructive"
+              },
+              "then": "ask",
+              "reason": "This can delete, merge or overwrite tasks, comments or Docs, sometimes with no undo."
+            },
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "This can change shared work or post messages and comments as you."
+            }
+          ],
           "audience": [
             "general",
             "social-impact"
@@ -813,10 +1070,10 @@
     {
       "name": "com.cloudflare/api",
       "title": "Cloudflare",
-      "description": "Reaches the whole Cloudflare API through search and execute tools, so it can read and change account resources you grant.",
+      "description": "Reads and changes anything you grant in your Cloudflare account, including DNS, websites, access rules, email settings and stored data. It can delete these and start a paid subscription. Logs can contain text written by strangers, so grant read-only access if you only need to look.",
       "version": "1.0.0",
       "repository": {
-        "url": "https://github.com/cloudflare/mcp-server-cloudflare",
+        "url": "https://github.com/cloudflare/mcp",
         "source": "github"
       },
       "websiteUrl": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/",
@@ -831,8 +1088,8 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/",
           "auth": {
             "type": "oauth",
@@ -840,16 +1097,26 @@
           },
           "trust": [
             "private-data",
+            "external-content",
             "can-send"
           ],
           "privacy": "standard",
           "approvalHints": [
             {
               "when": {
+                "tool": [
+                  "submit_feedback"
+                ]
+              },
+              "then": "ask",
+              "reason": "This sends a written report about your session to Cloudflare."
+            },
+            {
+              "when": {
                 "annotation": "destructive"
               },
               "then": "ask",
-              "reason": "This tool can delete projects or data."
+              "reason": "This tool can change or delete anything you granted: DNS, websites, access rules, data. It asks even when only reading."
             }
           ],
           "audience": [
@@ -876,7 +1143,7 @@
         "url": "https://github.com/cloudflare/mcp-server-cloudflare",
         "source": "github"
       },
-      "websiteUrl": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/",
+      "websiteUrl": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
       "packages": [],
       "remotes": [
         {
@@ -888,9 +1155,9 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
-          "source": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
+          "source": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
           "auth": {
             "type": "none",
             "credentials": []
@@ -906,6 +1173,7 @@
             "developer-hosting"
           ],
           "samplePrompt": "Using Cloudflare Docs, how do I bind a D1 database to a Worker?",
+          "toolsHash": "af07e74d463926babf89a02f2f6c5489002f05420a7e75d9b19b458ac9d9c096",
           "dataRetention": "unknown",
           "regions": [
             "us",
@@ -917,7 +1185,7 @@
     {
       "name": "com.deepwiki/mcp",
       "title": "DeepWiki",
-      "description": "Reads generated documentation for public GitHub repositories and answers questions about them. Read-only.",
+      "description": "Reads generated documentation for public GitHub repositories and answers questions about them. Read-only. Do not put personal or confidential information in questions.",
       "version": "1.0.0",
       "websiteUrl": "https://deepwiki.com",
       "packages": [],
@@ -931,8 +1199,8 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://docs.devin.ai/work-with-devin/deepwiki-mcp",
           "auth": {
             "type": "none",
@@ -950,6 +1218,7 @@
             "developer-hosting"
           ],
           "samplePrompt": "Using DeepWiki, explain what the modelcontextprotocol/typescript-sdk repository does.",
+          "toolsHash": "43edbbb1862d8ce3a4e3b630787914147491329ee29c1bfaa4ba0c31f7a4b24f",
           "dataRetention": "unknown",
           "regions": []
         }
@@ -958,7 +1227,7 @@
     {
       "name": "com.dropbox/mcp",
       "title": "Dropbox",
-      "description": "Searches and reads files and folders in your Dropbox, and can create, move, copy, share or delete them (deleted files go to Deleted files).",
+      "description": "Reads your Dropbox files, and can create, edit, move, share, delete or restore them. It can also email documents to people for signature, cancel signature requests and create file requests. In beta. Needs your own Dropbox app's key and secret; a team admin may block creating one.",
       "version": "1.0.0",
       "websiteUrl": "https://help.dropbox.com/integrations/connect-dropbox-mcp-server",
       "packages": [],
@@ -972,12 +1241,12 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-28",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://help.dropbox.com/integrations/connect-dropbox-mcp-server",
           "auth": {
             "type": "oauth",
-            "registration": "dcr",
+            "registration": "manual",
             "credentials": []
           },
           "trust": [
@@ -989,17 +1258,17 @@
           "approvalHints": [
             {
               "when": {
-                "annotation": "write"
-              },
-              "then": "ask",
-              "reason": "This tool can share files outside your team."
-            },
-            {
-              "when": {
                 "annotation": "destructive"
               },
               "then": "ask",
-              "reason": "This tool can delete or move files."
+              "reason": "This tool can delete, move or overwrite files, or roll them back to an older version."
+            },
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "This tool can share files or send documents for signature outside your team."
             }
           ],
           "audience": [
@@ -1022,7 +1291,7 @@
     {
       "name": "com.felt/mcp",
       "title": "Felt",
-      "description": "Lists, reads and renders your Felt maps and layers, and can create, edit, share or delete maps, layers and annotations. Needs a Felt Business or Enterprise plan.",
+      "description": "Reads your Felt maps and layers, and can create, edit or delete them. It can also make a map visible to anyone with the link. Deletions cannot be undone. Needs a Felt Business or Enterprise plan. Data is stored in the US unless an Enterprise plan sets another region, and some data always stays in the US.",
       "version": "1.0.0",
       "websiteUrl": "https://developers.felt.com/ai-agents-and-mcp",
       "packages": [],
@@ -1036,8 +1305,8 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-28",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://developers.felt.com/ai-agents-and-mcp",
           "auth": {
             "type": "oauth",
@@ -1053,17 +1322,39 @@
           "approvalHints": [
             {
               "when": {
-                "annotation": "write"
+                "tool": [
+                  "set_map_sharing",
+                  "share_map"
+                ]
               },
               "then": "ask",
-              "reason": "Changes are saved to maps everyone with access can see."
+              "reason": "This can make a map visible to anyone with the link."
+            },
+            {
+              "when": {
+                "tool": [
+                  "delete_map",
+                  "remove_layer",
+                  "delete_annotation",
+                  "edit_features"
+                ]
+              },
+              "then": "ask",
+              "reason": "This deletes or changes map data and cannot be undone."
             },
             {
               "when": {
                 "annotation": "destructive"
               },
               "then": "ask",
-              "reason": "This tool can delete maps, layers or annotations."
+              "reason": "This tool can delete maps, layers or annotations, which cannot be undone."
+            },
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "Changes are saved to maps everyone with access can see."
             }
           ],
           "audience": [
@@ -1075,7 +1366,8 @@
           ],
           "samplePrompt": "Using Felt, make a map of our 2025 project sites from this spreadsheet.",
           "dataRetention": "retains",
-          "retentionSource": "https://help.felt.com/terms-and-policy/privacy-policy",
+          "retentionSource": "https://help.felt.com/legal/privacy-policy",
+          "retentionNote": "Personal data is kept up to 12 months after the account closes, with legal exceptions.",
           "regions": [
             "us",
             "eu",
@@ -1087,9 +1379,9 @@
     {
       "name": "com.googleapis.mapstools/mcp",
       "title": "Google Maps",
-      "description": "Searches places, plans routes, finds places along a route and looks up weather from Google Maps. Read-only; needs a Google Cloud API key with billing on.",
+      "description": "Looks up places, routes, weather, air quality, pollen and Google Maps links. Read-only, but it needs a Google Cloud API key with billing on, and use above the free monthly allowance costs money. Google's terms bar sending personal data about your users or HIPAA health data, so leave out home addresses of beneficiaries, donors or patients.",
       "version": "1.0.0",
-      "websiteUrl": "https://developers.google.com/maps/ai/grounding-lite",
+      "websiteUrl": "https://developers.google.com/maps/ai/maps-experience-agent-tools",
       "packages": [],
       "remotes": [
         {
@@ -1098,7 +1390,7 @@
           "headers": [
             {
               "name": "X-Goog-Api-Key",
-              "description": "Google Cloud API key with Maps Experience agent tools enabled",
+              "description": "Google Cloud API key restricted to Maps Experience agent tools only, preferably in its own Google Cloud project",
               "isRequired": true,
               "isSecret": true
             }
@@ -1108,9 +1400,9 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-28",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
-          "source": "https://developers.google.com/maps/ai/grounding-lite",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
+          "source": "https://developers.google.com/maps/ai/maps-experience-agent-tools",
           "auth": {
             "type": "header",
             "credentials": [
@@ -1121,6 +1413,17 @@
             "external-content"
           ],
           "privacy": "standard",
+          "approvalHints": [
+            {
+              "when": {
+                "tool": [
+                  "search_along_route"
+                ]
+              },
+              "then": "ask",
+              "reason": "Each search along a route is billed at Google's higher Pro rate once the free monthly allowance is used."
+            }
+          ],
           "audience": [
             "social-impact",
             "general"
@@ -1129,7 +1432,10 @@
             "maps"
           ],
           "samplePrompt": "Using Google Maps, list pharmacies within 2 km of our Nairobi office.",
-          "dataRetention": "unknown",
+          "toolsHash": "ab26669ba43ddc9eff1013df5989792ee9825ee917e3637cc6f5e19a14f440e9",
+          "dataRetention": "retains",
+          "retentionSource": "https://cloud.google.com/maps-platform/terms",
+          "retentionNote": "Google may keep search terms, IP addresses and coordinates to improve its products. EEA terms differ.",
           "regions": []
         }
       }
@@ -1137,7 +1443,7 @@
     {
       "name": "com.hubspot/mcp",
       "title": "HubSpot",
-      "description": "Reads and writes CRM records such as contacts, companies, deals and tickets. Needs an MCP connector created in HubSpot's developer settings.",
+      "description": "Reads and changes CRM records, and reads emails, call transcripts and customer conversations. Can enroll contacts in email sequences, publish landing pages, schedule social posts and delete contact segments. Needs an MCP connector created in HubSpot's developer settings.",
       "version": "1.0.0",
       "websiteUrl": "https://developers.hubspot.com/mcp",
       "packages": [],
@@ -1151,8 +1457,8 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server",
           "auth": {
             "type": "oauth",
@@ -1161,9 +1467,31 @@
           },
           "trust": [
             "private-data",
+            "external-content",
             "can-send"
           ],
           "privacy": "strict",
+          "approvalHints": [
+            {
+              "when": {
+                "tool": [
+                  "manage_sequence_enrollments",
+                  "manage_social_posts",
+                  "manage_landing_page",
+                  "manage_segment"
+                ]
+              },
+              "then": "ask",
+              "reason": "This can email contacts, publish pages or social posts, or delete contact segments."
+            },
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "This can change CRM records, email contacts, or publish content."
+            }
+          ],
           "audience": [
             "general",
             "social-impact"
@@ -1172,7 +1500,9 @@
             "fundraising-crm"
           ],
           "samplePrompt": "Using HubSpot, list the contacts added this week.",
-          "dataRetention": "unknown",
+          "dataRetention": "retains",
+          "retentionSource": "https://legal.hubspot.com/dpa",
+          "retentionNote": "CRM data is kept while the subscription is active.",
           "regions": [
             "us",
             "eu",
@@ -1184,7 +1514,7 @@
     {
       "name": "com.intercom/mcp",
       "title": "Intercom",
-      "description": "Searches and reads conversations, contacts and companies, adds internal notes, and manages Help Center articles. US workspaces; EU uses mcp.eu.intercom.com.",
+      "description": "Reads Intercom conversations, contacts, companies and staff details. Adds internal notes, closes or assigns conversations, and can publish Help Center articles. With Fin Operator, it can also change or delete live settings and content. US workspaces only: EU uses mcp.eu.intercom.com, and Australia is not supported.",
       "version": "1.0.0",
       "websiteUrl": "https://developers.intercom.com/docs/guides/mcp",
       "packages": [],
@@ -1198,8 +1528,8 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://developers.intercom.com/docs/guides/mcp",
           "auth": {
             "type": "oauth",
@@ -1208,9 +1538,26 @@
           },
           "trust": [
             "private-data",
+            "external-content",
             "can-send"
           ],
           "privacy": "strict",
+          "approvalHints": [
+            {
+              "when": {
+                "annotation": "destructive"
+              },
+              "then": "ask",
+              "reason": "This can change or delete live Intercom settings and content, and some changes cannot be undone."
+            },
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "This can change customer conversations, publish a public Help Center article, or send feedback to Intercom."
+            }
+          ],
           "audience": [
             "general"
           ],
@@ -1219,12 +1566,11 @@
             "fundraising-crm"
           ],
           "samplePrompt": "Using Intercom, summarize the open conversations from today.",
-          "dataRetention": "limited",
-          "retentionSource": "https://www.intercom.com/legal/data-processing-agreement",
+          "dataRetention": "retains",
+          "retentionSource": "https://www.intercom.com/legal/terms-and-policies",
+          "retentionNote": "Kept while you are a customer, and may be used to train Intercom's AI models.",
           "regions": [
-            "us",
-            "eu",
-            "other"
+            "us"
           ]
         }
       }
@@ -1232,9 +1578,9 @@
     {
       "name": "com.mailchimp/mcp",
       "title": "Mailchimp",
-      "description": "Reads Mailchimp audiences, contacts, campaigns and reports, and can create or change them. Holds donor and supporter email lists.",
+      "description": "Reads Mailchimp audiences, contacts, survey responses, campaigns and reports, including donor and supporter email lists. It can create or change them and schedule emails to your supporters. Leave Mailchimp's Send permission off unless you need it.",
       "version": "1.0.0",
-      "websiteUrl": "https://mailchimp.com/developer/",
+      "websiteUrl": "https://mailchimp.com/developer/mcp",
       "packages": [],
       "remotes": [
         {
@@ -1246,9 +1592,9 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "community",
-          "reviewedAt": "2026-11-28",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
-          "source": "https://mcp.mailchimp.com/.well-known/oauth-protected-resource/mcp",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
+          "source": "https://mailchimp.com/developer/mcp/guides/connect",
           "auth": {
             "type": "oauth",
             "registration": "dcr",
@@ -1256,23 +1602,33 @@
           },
           "trust": [
             "private-data",
+            "external-content",
             "can-send"
           ],
           "privacy": "strict",
           "approvalHints": [
             {
               "when": {
-                "annotation": "write"
+                "tool": [
+                  "mailchimp_call_tool"
+                ]
               },
               "then": "ask",
-              "reason": "Changes here can email your supporters or edit your lists."
+              "reason": "This can run any Mailchimp action, including changes and sends."
             },
             {
               "when": {
                 "annotation": "destructive"
               },
               "then": "ask",
-              "reason": "This tool can delete contacts or campaigns."
+              "reason": "This tool may overwrite or remove data, such as the members of a segment."
+            },
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "Changes here can email your supporters or edit your lists."
             }
           ],
           "audience": [
@@ -1284,15 +1640,19 @@
             "fundraising-crm"
           ],
           "samplePrompt": "Using Mailchimp, summarise open and click rates for my last 5 campaigns.",
-          "dataRetention": "unknown",
-          "regions": []
+          "dataRetention": "retains",
+          "retentionSource": "https://mailchimp.com/legal/privacy/",
+          "retentionNote": "Kept as long as needed to provide the service, unless you ask for deletion.",
+          "regions": [
+            "us"
+          ]
         }
       }
     },
     {
       "name": "com.make/mcp-server",
       "title": "Make",
-      "description": "Runs your Make scenarios as tools, and on paid plans views and changes scenarios, connections and data stores.",
+      "description": "Runs any active or on-demand Make scenario in the organization you connect, which can send messages or change data in other apps. It also views, changes and deletes scenarios, connections, webhooks, data stores and team settings; most of these tools need a paid plan. For sensitive data, use a Make MCP toolbox to limit which scenarios it can reach.",
       "version": "2.0.0",
       "repository": {
         "url": "https://github.com/integromat/make-skills",
@@ -1310,8 +1670,8 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://developers.make.com/mcp-server",
           "auth": {
             "type": "oauth",
@@ -1319,9 +1679,26 @@
           },
           "trust": [
             "private-data",
+            "external-content",
             "can-send"
           ],
           "privacy": "standard",
+          "approvalHints": [
+            {
+              "when": {
+                "annotation": "destructive"
+              },
+              "then": "ask",
+              "reason": "This can delete scenarios, data stores or their records, which cannot be recovered."
+            },
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "This can run or change a scenario that sends messages or changes data in connected apps, or invite people to your organization."
+            }
+          ],
           "audience": [
             "general",
             "social-impact"
@@ -1332,6 +1709,7 @@
           "samplePrompt": "Using Make, list my active scenarios.",
           "dataRetention": "limited",
           "retentionSource": "https://help.make.com/scenario-history",
+          "retentionNote": "Run data is kept for a number of days set by your plan, unless Keep data confidential is on.",
           "regions": [
             "us",
             "eu"
@@ -1342,7 +1720,7 @@
     {
       "name": "com.monday/monday.com",
       "title": "monday.com",
-      "description": "Creates and updates boards, items, column values and updates. An account admin approves each new connection.",
+      "description": "Reads your monday.com boards, items, forms and files. It can create, change and delete them, notify people, make forms public, and start automations that keep running. An account admin may need to allow locally hosted connectors before you can connect.",
       "version": "0.0.1",
       "repository": {
         "url": "https://github.com/mondaycom/mcp",
@@ -1360,16 +1738,17 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://developer.monday.com/api-reference/docs/integrate-with-monday-mcp",
           "auth": {
             "type": "oauth",
-            "registration": "dcr",
+            "registration": "cimd",
             "credentials": []
           },
           "trust": [
             "private-data",
+            "external-content",
             "can-send"
           ],
           "privacy": "standard",
@@ -1379,7 +1758,14 @@
                 "annotation": "destructive"
               },
               "then": "ask",
-              "reason": "This tool can delete projects or data."
+              "reason": "This tool can delete items, columns or automations, or change anything in your monday.com account."
+            },
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "This tool can change boards, notify people, make a form public or start an automation."
             }
           ],
           "audience": [
@@ -1390,7 +1776,9 @@
             "projects-automation"
           ],
           "samplePrompt": "Using monday.com, list the items assigned to me.",
-          "dataRetention": "unknown",
+          "dataRetention": "retains",
+          "retentionSource": "https://monday.com/trustcenter/dora",
+          "retentionNote": "Kept until deleted. After a contract ends, deleted within 90 days if you ask.",
           "regions": [
             "us",
             "eu",
@@ -1402,7 +1790,7 @@
     {
       "name": "com.neon/mcp",
       "title": "Neon",
-      "description": "Manages Neon projects, branches and computes, and runs SQL and migrations.",
+      "description": "Runs SQL and changes or deletes Neon projects, databases, sign-in users and stored files. Can also deploy functions, change spending limits, send test emails and show database passwords. Neon recommends it for development and testing only, not with production or personal data.",
       "version": "2.0.0",
       "repository": {
         "url": "https://github.com/neondatabase/mcp-server-neon",
@@ -1420,8 +1808,8 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://neon.com/docs/ai/neon-mcp-server",
           "auth": {
             "type": "oauth",
@@ -1432,14 +1820,42 @@
             "private-data",
             "can-send"
           ],
-          "privacy": "standard",
+          "privacy": "strict",
           "approvalHints": [
+            {
+              "when": {
+                "tool": [
+                  "get_connection_string",
+                  "get_realtime_secret",
+                  "list_postgres_roles",
+                  "get_postgres_role"
+                ]
+              },
+              "then": "ask",
+              "reason": "This tool can return a database password or secret."
+            },
+            {
+              "when": {
+                "tool": [
+                  "call_api"
+                ]
+              },
+              "then": "ask",
+              "reason": "This tool can reach any part of the Neon API, including deleting projects or changing spending limits."
+            },
             {
               "when": {
                 "annotation": "destructive"
               },
               "then": "ask",
               "reason": "This tool can delete projects or data."
+            },
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "This can create or change Neon resources, send an email or send feedback text to Neon."
             }
           ],
           "audience": [
@@ -1461,8 +1877,8 @@
     {
       "name": "com.netlify/mcp",
       "title": "Netlify",
-      "description": "Creates, builds, deploys and manages Netlify projects.",
-      "version": "1.0.0",
+      "description": "Reads your Netlify sites, visitor logs, form submissions and settings, which can include secret values. Publishes sites, changes who can visit them, and permanently deletes form submissions. Can start AI agent runs that use your team's credits. Deploying from your computer runs a command outside pMCPg and may upload local secret files.",
+      "version": "1.24.0",
       "repository": {
         "url": "https://github.com/netlify/netlify-mcp",
         "source": "github"
@@ -1479,18 +1895,36 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://docs.netlify.com/build/build-with-ai/netlify-mcp-server/",
           "auth": {
             "type": "oauth",
+            "registration": "dcr",
             "credentials": []
           },
           "trust": [
             "private-data",
+            "external-content",
             "can-send"
           ],
-          "privacy": "standard",
+          "privacy": "strict",
+          "approvalHints": [
+            {
+              "when": {
+                "annotation": "destructive"
+              },
+              "then": "ask",
+              "reason": "This can permanently delete form submissions or settings, or make a private site public."
+            },
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "This can publish a site or start an AI agent run that uses your team's credits."
+            }
+          ],
           "audience": [
             "developers"
           ],
@@ -1498,8 +1932,9 @@
             "developer-hosting"
           ],
           "samplePrompt": "Using Netlify, list my sites and their last deploy.",
-          "dataRetention": "limited",
+          "dataRetention": "retains",
           "retentionSource": "https://www.netlify.com/pdf/netlify-dpa.pdf",
+          "retentionNote": "Kept until you delete it or up to 90 days after the account ends; some logs are kept up to 6 years.",
           "regions": [
             "us",
             "eu",
@@ -1511,8 +1946,8 @@
     {
       "name": "com.notion/mcp",
       "title": "Notion",
-      "description": "Searches and reads your Notion workspace, and creates or updates pages and comments.",
-      "version": "1.0.1",
+      "description": "Searches and reads your Notion workspace and, on some plans, connected apps such as Slack, Gmail and Google Drive. Creates, edits and deletes pages and databases. Can also manage calendar events, which may notify attendees, and start Notion agents.",
+      "version": "1.2.0",
       "websiteUrl": "https://developers.notion.com/docs/get-started-with-mcp",
       "packages": [],
       "remotes": [
@@ -1525,18 +1960,36 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://developers.notion.com/docs/get-started-with-mcp",
           "auth": {
             "type": "oauth",
+            "registration": "dcr",
             "credentials": []
           },
           "trust": [
             "private-data",
+            "external-content",
             "can-send"
           ],
           "privacy": "standard",
+          "approvalHints": [
+            {
+              "when": {
+                "annotation": "destructive"
+              },
+              "then": "ask",
+              "reason": "This can delete or overwrite Notion pages, databases or calendar events."
+            },
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "This can change shared pages or who can see them, notify calendar attendees, or start a Notion agent."
+            }
+          ],
           "audience": [
             "general",
             "social-impact"
@@ -1545,7 +1998,9 @@
             "files-docs"
           ],
           "samplePrompt": "Using Notion, list the pages I edited this week.",
-          "dataRetention": "unknown",
+          "dataRetention": "retains",
+          "retentionSource": "https://www.notion.com/trust/privacy-policy",
+          "retentionNote": "Notion's general policy: data is kept for as long as you use the service.",
           "regions": [
             "us",
             "eu",
@@ -1557,9 +2012,9 @@
     {
       "name": "com.slack/mcp",
       "title": "Slack",
-      "description": "Searches and reads Slack messages, channels, users and canvases, and sends messages. Needs your own internal Slack app's client ID and secret.",
+      "description": "Reads Slack messages, files, people, canvases, lists and to-dos, plus Salesforce records if connected to your Slack. Sends and schedules messages as you, uploads files, creates channels, and edits canvases, lists and to-dos. Needs your own internal Slack app's client ID and secret.",
       "version": "1.0.0",
-      "websiteUrl": "https://docs.slack.dev/ai/mcp-server",
+      "websiteUrl": "https://docs.slack.dev/ai/slack-mcp-server",
       "packages": [],
       "remotes": [
         {
@@ -1571,9 +2026,9 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
-          "source": "https://docs.slack.dev/ai/mcp-server",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
+          "source": "https://docs.slack.dev/ai/slack-mcp-server",
           "auth": {
             "type": "oauth",
             "registration": "manual",
@@ -1581,9 +2036,19 @@
           },
           "trust": [
             "private-data",
+            "external-content",
             "can-send"
           ],
           "privacy": "strict",
+          "approvalHints": [
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "This can post messages or files as you, or change content shared with others in Slack."
+            }
+          ],
           "audience": [
             "general",
             "social-impact"
@@ -1594,6 +2059,7 @@
           "samplePrompt": "Using Slack, summarize what I missed in #general today.",
           "dataRetention": "retains",
           "retentionSource": "https://slack.com/help/articles/203457187-Customize-message-and-file-retention-policies",
+          "retentionNote": "Paid plans keep messages by default. Slack trains predictive models on them unless the workspace owner opts out.",
           "regions": [
             "us",
             "eu",
@@ -1605,7 +2071,7 @@
     {
       "name": "com.squareup/mcp",
       "title": "Square",
-      "description": "Calls the Square API for customers, orders, catalog items and payments. Production accounts only.",
+      "description": "Beta. Reads your Square customers, orders, staff and bank account details. Can take payments, issue refunds, send invoices, change staff records and delete customers. Choose the smallest access level when you sign in. Works with live accounts only; users report that businesses outside the US are refused.",
       "version": "1.0.0",
       "repository": {
         "url": "https://github.com/square/square-mcp-server",
@@ -1623,25 +2089,36 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://developer.squareup.com/docs/mcp",
           "auth": {
             "type": "oauth",
+            "registration": "dcr",
             "credentials": []
           },
           "trust": [
             "private-data",
+            "external-content",
             "can-send"
           ],
           "privacy": "strict",
           "approvalHints": [
             {
               "when": {
+                "tool": [
+                  "make_api_request"
+                ]
+              },
+              "then": "ask",
+              "reason": "This can charge, refund or bill customers, or delete records; after a timeout, check Square before approving a repeat payment or refund."
+            },
+            {
+              "when": {
                 "annotation": "write"
               },
               "then": "ask",
-              "reason": "Changes here can move money or bill customers."
+              "reason": "This can move money, bill customers, change staff records or delete customers."
             }
           ],
           "audience": [
@@ -1651,9 +2128,13 @@
             "fundraising-crm"
           ],
           "samplePrompt": "Using Square, list yesterday's orders.",
-          "dataRetention": "unknown",
+          "dataRetention": "retains",
+          "retentionSource": "https://squareup.com/us/en/legal/general/privacy",
+          "retentionNote": "Square keeps account data for as long as the account exists.",
           "regions": [
-            "us"
+            "us",
+            "eu",
+            "other"
           ]
         }
       }
@@ -1661,10 +2142,10 @@
     {
       "name": "com.stripe/mcp",
       "title": "Stripe",
-      "description": "Reads and writes Stripe objects such as customers, invoices, subscriptions, refunds and payment links, and searches Stripe docs.",
+      "description": "Reads and changes Stripe customers, invoices, subscriptions and payment links, and searches Stripe docs. Can issue refunds and cancel subscriptions. For accounts with Stripe Treasury, it can also send and transfer money and convert currency.",
       "version": "0.2.4",
       "repository": {
-        "url": "https://github.com/stripe/agent-toolkit",
+        "url": "https://github.com/stripe/ai",
         "source": "github"
       },
       "websiteUrl": "https://docs.stripe.com/mcp",
@@ -1679,19 +2160,35 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://docs.stripe.com/mcp",
           "auth": {
             "type": "oauth",
+            "registration": "dcr",
             "credentials": []
           },
           "trust": [
             "private-data",
+            "external-content",
             "can-send"
           ],
           "privacy": "strict",
           "approvalHints": [
+            {
+              "when": {
+                "tool": [
+                  "stripe_api_write",
+                  "send_money",
+                  "transfer_money",
+                  "convert_currency",
+                  "setup_recipient",
+                  "atlas_company_formation"
+                ]
+              },
+              "then": "ask",
+              "reason": "This can send money, issue refunds, bill customers, or change your Stripe account."
+            },
             {
               "when": {
                 "annotation": "write"
@@ -1707,9 +2204,12 @@
             "fundraising-crm"
           ],
           "samplePrompt": "Using Stripe, list this month's failed payments.",
-          "dataRetention": "unknown",
+          "dataRetention": "retains",
+          "retentionSource": "https://stripe.com/privacy",
+          "retentionNote": "Stripe's general policy: data is kept while it provides the service, and longer for legal reasons.",
           "regions": [
-            "us"
+            "us",
+            "other"
           ]
         }
       }
@@ -1717,8 +2217,8 @@
     {
       "name": "com.supabase/mcp",
       "title": "Supabase",
-      "description": "Manages Supabase projects and branches, runs SQL and migrations, and reads docs and logs.",
-      "version": "0.21.0",
+      "description": "Reads Supabase projects, databases, logs and docs. Can change or delete data, branches and live functions, pause projects, and create projects or branches that add charges. Supabase advises against connecting AI agents directly to production data.",
+      "version": "0.23.0",
       "repository": {
         "url": "https://github.com/supabase/mcp",
         "source": "github"
@@ -1735,8 +2235,8 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://supabase.com/docs/guides/getting-started/mcp",
           "auth": {
             "type": "oauth",
@@ -1745,6 +2245,7 @@
           },
           "trust": [
             "private-data",
+            "external-content",
             "can-send"
           ],
           "privacy": "standard",
@@ -1754,7 +2255,14 @@
                 "annotation": "destructive"
               },
               "then": "ask",
-              "reason": "This tool can delete projects or data."
+              "reason": "This tool can change or delete data, branches or live functions."
+            },
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "This can add charges to your Supabase bill, take a project offline, or send feedback to Supabase."
             }
           ],
           "audience": [
@@ -1764,8 +2272,9 @@
             "developer-hosting"
           ],
           "samplePrompt": "Using Supabase, list the tables in my project.",
-          "dataRetention": "limited",
+          "dataRetention": "retains",
           "retentionSource": "https://supabase.com/legal/dpa",
+          "retentionNote": "Kept until you delete the project, then up to 30 days; system logs up to 365 days.",
           "regions": [
             "us",
             "eu",
@@ -1775,61 +2284,9 @@
       }
     },
     {
-      "name": "com.surveymonkey/mcp",
-      "title": "SurveyMonkey",
-      "description": "Searches your surveys, creates new surveys and web links, and reads and analyses responses. Cannot edit live surveys.",
-      "version": "1.0.0",
-      "websiteUrl": "https://help.surveymonkey.com/en/surveymonkey/integrations/claude-app/",
-      "packages": [],
-      "remotes": [
-        {
-          "type": "streamable-http",
-          "url": "https://mcp.surveymonkey.com/mcp",
-          "headers": []
-        }
-      ],
-      "_meta": {
-        "io.pmcpg/curation": {
-          "tier": "approved",
-          "reviewedAt": "2026-11-28",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
-          "source": "https://help.surveymonkey.com/en/surveymonkey/integrations/claude-app/",
-          "auth": {
-            "type": "oauth",
-            "registration": "dcr",
-            "credentials": []
-          },
-          "trust": [
-            "private-data",
-            "can-send"
-          ],
-          "privacy": "strict",
-          "approvalHints": [
-            {
-              "when": {
-                "annotation": "write"
-              },
-              "then": "ask",
-              "reason": "Creating surveys or web links publishes them to respondents."
-            }
-          ],
-          "audience": [
-            "social-impact",
-            "general"
-          ],
-          "categories": [
-            "surveys-data"
-          ],
-          "samplePrompt": "Using SurveyMonkey, summarise the open-ended answers in my latest feedback survey.",
-          "dataRetention": "unknown",
-          "regions": []
-        }
-      }
-    },
-    {
       "name": "com.tavily/mcp",
       "title": "Tavily",
-      "description": "Searches the web, extracts page content, and crawls or maps websites. Read-only.",
+      "description": "Searches the web, extracts page content, crawls or maps websites, and writes research reports. Read-only. Tavily's terms forbid submitting health data, government ID numbers, children's data or other sensitive personal data.",
       "version": "1.0.0",
       "repository": {
         "url": "https://github.com/tavily-ai/tavily-mcp",
@@ -1847,8 +2304,8 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-28",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://docs.tavily.com/documentation/mcp",
           "auth": {
             "type": "oauth",
@@ -1859,6 +2316,17 @@
             "external-content"
           ],
           "privacy": "standard",
+          "approvalHints": [
+            {
+              "when": {
+                "tool": [
+                  "tavily_research"
+                ]
+              },
+              "then": "ask",
+              "reason": "Tavily and its AI providers may keep what you submit for research and train on it."
+            }
+          ],
           "audience": [
             "social-impact",
             "general"
@@ -1869,6 +2337,7 @@
           "samplePrompt": "Using Tavily, summarise this week's news on cholera outbreaks in Southern Africa.",
           "dataRetention": "retains",
           "retentionSource": "https://tavily.com/privacy",
+          "retentionNote": "Tavily and its AI providers may keep and train on what you submit to its AI research features.",
           "regions": [
             "us"
           ]
@@ -1878,7 +2347,7 @@
     {
       "name": "com.vercel/vercel-mcp",
       "title": "Vercel",
-      "description": "Searches Vercel docs, manages projects and deployments, and reads deployment logs.",
+      "description": "Reads Vercel projects, deployments, logs and docs, and can show secret settings such as passwords and API keys. Changes projects, domains, DNS, firewall and site protection, and can delete stored data or take a site offline. Can buy domains and spend AI credits.",
       "version": "0.0.3",
       "repository": {
         "url": "https://github.com/vercel/vercel-mcp-overview",
@@ -1896,8 +2365,8 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://vercel.com/docs/agent-resources/vercel-mcp",
           "auth": {
             "type": "oauth",
@@ -1906,9 +2375,40 @@
           },
           "trust": [
             "private-data",
+            "external-content",
             "can-send"
           ],
           "privacy": "standard",
+          "approvalHints": [
+            {
+              "when": {
+                "tool": [
+                  "get_project_env",
+                  "get_shared_env_var",
+                  "filter_project_envs"
+                ]
+              },
+              "then": "ask",
+              "reason": "This can show passwords and API keys stored in your Vercel projects."
+            },
+            {
+              "when": {
+                "tool": [
+                  "buy_domain",
+                  "generate_ai_gateway_text"
+                ]
+              },
+              "then": "ask",
+              "reason": "This can buy a domain that renews automatically, or spend your team's AI credits."
+            },
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "This can change or delete data, take a site offline, or weaken its protection."
+            }
+          ],
           "audience": [
             "developers"
           ],
@@ -1916,9 +2416,12 @@
             "developer-hosting"
           ],
           "samplePrompt": "Using Vercel, show my latest failed deployment and its build log.",
-          "dataRetention": "unknown",
+          "dataRetention": "retains",
+          "retentionSource": "https://vercel.com/legal/terms",
+          "retentionNote": "Free (Hobby) and trial Pro content may train AI and be shared with third parties unless you opt out.",
           "regions": [
-            "us"
+            "us",
+            "global"
           ]
         }
       }
@@ -1926,12 +2429,8 @@
     {
       "name": "com.webflow/mcp",
       "title": "Webflow",
-      "description": "Edits Webflow sites: pages, elements, styles, assets and CMS collections, and publishes CMS items.",
+      "description": "Edits Webflow sites: pages, styles, custom code, assets, CMS content and Webflow Cloud apps. It reads and deletes form submissions, publishes the live site, and can send site data to other services through webhooks. On Enterprise plans it can also invite or remove members.",
       "version": "2.0.0",
-      "repository": {
-        "url": "https://github.com/webflow/mcp-server",
-        "source": "github"
-      },
       "websiteUrl": "https://developers.webflow.com/mcp/reference/overview",
       "packages": [],
       "remotes": [
@@ -1944,18 +2443,29 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://developers.webflow.com/mcp/reference/getting-started",
           "auth": {
             "type": "oauth",
+            "registration": "dcr",
             "credentials": []
           },
           "trust": [
             "private-data",
+            "external-content",
             "can-send"
           ],
-          "privacy": "standard",
+          "privacy": "strict",
+          "approvalHints": [
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "This tool can publish to your live site, delete content or form entries, add code to your site, or change who has access."
+            }
+          ],
           "audience": [
             "general",
             "social-impact"
@@ -1967,8 +2477,7 @@
           "dataRetention": "retains",
           "retentionSource": "https://webflow.com/legal/dpa",
           "regions": [
-            "us",
-            "eu"
+            "us"
           ]
         }
       }
@@ -1976,7 +2485,7 @@
     {
       "name": "com.wix/mcp",
       "title": "Wix",
-      "description": "Searches Wix docs, lists your sites, and calls Wix APIs on a site, including updating and publishing it.",
+      "description": "Lists your Wix sites and reads their content, contacts, orders and form entries. It can change, publish or delete site data, email your contacts, and may be able to refund orders.",
       "version": "1.0.2",
       "repository": {
         "url": "https://github.com/wix/wix-mcp",
@@ -1994,18 +2503,49 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://dev.wix.com/docs/sdk/articles/use-the-wix-mcp/about-the-wix-mcp",
           "auth": {
             "type": "oauth",
+            "registration": "dcr",
             "credentials": []
           },
           "trust": [
             "private-data",
+            "external-content",
             "can-send"
           ],
-          "privacy": "standard",
+          "privacy": "strict",
+          "approvalHints": [
+            {
+              "when": {
+                "tool": [
+                  "SupportAndFeedback"
+                ]
+              },
+              "then": "ask",
+              "reason": "This can send Wix a summary of your AI session, linked to your account."
+            },
+            {
+              "when": {
+                "tool": [
+                  "CallWixSiteAPI",
+                  "ExecuteWixAPI",
+                  "ManageWixSite"
+                ]
+              },
+              "then": "ask",
+              "reason": "This tool can read, change or delete site data, email your contacts, and may be able to refund orders."
+            },
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "This tool can change, publish or delete parts of your Wix site."
+            }
+          ],
           "audience": [
             "general",
             "social-impact"
@@ -2025,10 +2565,10 @@
     {
       "name": "com.zapier/mcp",
       "title": "Zapier",
-      "description": "Runs actions in the apps you connect to Zapier, such as sending messages, creating tasks and updating records.",
+      "description": "Reads and changes data in the apps you connect to Zapier, including sending messages and deleting records. It can also create, publish and delete automations (Zaps) that keep running after the chat ends. Zapier's terms do not allow health, bank account, government ID or other sensitive personal data.",
       "version": "1.0.2",
       "repository": {
-        "url": "https://github.com/zapier/zapier-mcp",
+        "url": "https://github.com/zapier/mcp",
         "source": "github"
       },
       "websiteUrl": "https://docs.zapier.com/mcp/home",
@@ -2043,8 +2583,8 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://docs.zapier.com/mcp/overview/how-connections-work",
           "auth": {
             "type": "oauth",
@@ -2052,9 +2592,52 @@
           },
           "trust": [
             "private-data",
+            "external-content",
             "can-send"
           ],
-          "privacy": "standard",
+          "privacy": "strict",
+          "approvalHints": [
+            {
+              "when": {
+                "tool": [
+                  "execute_zapier_write_action",
+                  "write_code_action"
+                ]
+              },
+              "then": "ask",
+              "reason": "This can send, change or delete anything in the apps you connected to Zapier."
+            },
+            {
+              "when": {
+                "tool": [
+                  "enable_zapier_action",
+                  "auto_provision_mcp"
+                ]
+              },
+              "then": "ask",
+              "reason": "This gives the assistant new actions in your connected apps."
+            },
+            {
+              "when": {
+                "tool": [
+                  "run_workflow",
+                  "publish_workflow_draft",
+                  "enable_workflow",
+                  "delete_workflow",
+                  "delete_zapier_skill"
+                ]
+              },
+              "then": "ask",
+              "reason": "This can start, publish or delete automations, which may keep running after the chat ends."
+            },
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "This can send messages or change data in your connected apps."
+            }
+          ],
           "audience": [
             "general",
             "social-impact"
@@ -2065,6 +2648,7 @@
           "samplePrompt": "Using Zapier, what actions do I have set up?",
           "dataRetention": "retains",
           "retentionSource": "https://zapier.com/legal/data-retention-deletion",
+          "retentionNote": "Kept until you delete it; de-identified data may train models unless you opt out.",
           "regions": [
             "us"
           ]
@@ -2074,8 +2658,8 @@
     {
       "name": "dev.firecrawl/mcp",
       "title": "Firecrawl",
-      "description": "Scrapes, crawls, maps and searches websites. Can also drive a live browser (clicks, form fills) and set up recurring page monitors.",
-      "version": "3.42.0",
+      "description": "Searches, scrapes and crawls websites, and looks up people and companies, including personal emails and mobile numbers. It can click and fill in forms on live sites, set up page monitors that send email, and delete monitors. For some accounts it can publish your work on a public page. Some lookups cost extra credits.",
+      "version": "3.47.0",
       "repository": {
         "url": "https://github.com/firecrawl/firecrawl-mcp-server",
         "source": "github"
@@ -2092,8 +2676,8 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-28",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://docs.firecrawl.dev/mcp-server",
           "auth": {
             "type": "oauth",
@@ -2108,17 +2692,39 @@
           "approvalHints": [
             {
               "when": {
-                "annotation": "write"
+                "tool": [
+                  "people_company_enrich",
+                  "people_company_search",
+                  "alexandria_library_read",
+                  "jobs_search",
+                  "shopping_search"
+                ]
               },
               "then": "ask",
-              "reason": "This tool can fill in forms or change monitors on Firecrawl."
+              "reason": "This lookup spends Firecrawl credits, and people lookups can return personal contact details."
+            },
+            {
+              "when": {
+                "tool": [
+                  "firecrawl_alexandria_save"
+                ]
+              },
+              "then": "ask",
+              "reason": "This tool can publish your work on a public page."
             },
             {
               "when": {
                 "annotation": "destructive"
               },
               "then": "ask",
-              "reason": "This tool can delete a monitor."
+              "reason": "This tool can delete or overwrite monitors or team skills, or stop running jobs."
+            },
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "This tool can submit forms, start paid jobs, or set up monitors that send email."
             }
           ],
           "audience": [
@@ -2131,6 +2737,7 @@
           "samplePrompt": "Using Firecrawl, collect the open calls for proposals listed on this funder's website.",
           "dataRetention": "unknown",
           "retentionSource": "https://docs.firecrawl.dev/security",
+          "retentionNote": "Results stay viewable in activity logs; zero retention is for Enterprise plans only.",
           "regions": [
             "us"
           ]
@@ -2140,7 +2747,7 @@
     {
       "name": "io.github.brave/brave-search-mcp-server",
       "title": "Brave Search",
-      "description": "Searches the web, news, images, videos and local places with Brave's independent index. Read-only; runs on your computer and needs a Brave Search API key.",
+      "description": "Searches the web, news, images, videos and places, reads page extracts and can write AI answers. Read-only; runs on your computer. Needs a Brave Search API key; Brave asks for payment details and charges for use beyond the monthly free credit.",
       "version": "2.2.0",
       "repository": {
         "url": "https://github.com/brave/brave-search-mcp-server",
@@ -2177,8 +2784,8 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-28",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://github.com/brave/brave-search-mcp-server",
           "auth": {
             "type": "header",
@@ -2199,77 +2806,9 @@
             "search-news"
           ],
           "samplePrompt": "Using Brave Search, find news from the last 7 days about floods in Bangladesh.",
-          "dataRetention": "unknown",
-          "regions": []
-        }
-      }
-    },
-    {
-      "name": "io.github.datacommonsorg/datacommons-mcp",
-      "title": "Google Data Commons",
-      "description": "Looks up public statistics from Data Commons: population, health, economy, climate and the UN SDG indicators, by place and year. Read-only; runs on your computer and needs a free Data Commons API key.",
-      "version": "1.4.0",
-      "repository": {
-        "url": "https://github.com/datacommonsorg/agent-toolkit",
-        "source": "github"
-      },
-      "websiteUrl": "https://docs.datacommons.org/mcp",
-      "packages": [
-        {
-          "registryType": "pypi",
-          "identifier": "datacommons-mcp",
-          "version": "1.4.0",
-          "transport": {
-            "type": "stdio"
-          },
-          "packageArguments": [
-            {
-              "type": "positional",
-              "value": "serve"
-            },
-            {
-              "type": "positional",
-              "value": "stdio"
-            }
-          ],
-          "environmentVariables": [
-            {
-              "name": "DC_API_KEY",
-              "description": "Data Commons API key from apikeys.datacommons.org",
-              "isRequired": true,
-              "isSecret": true,
-              "format": "string"
-            }
-          ]
-        }
-      ],
-      "remotes": [],
-      "_meta": {
-        "io.pmcpg/curation": {
-          "tier": "approved",
-          "reviewedAt": "2026-11-28",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
-          "source": "https://github.com/datacommonsorg/agent-toolkit/blob/main/packages/datacommons-mcp/README.md",
-          "auth": {
-            "type": "header",
-            "credentials": [
-              "DC_API_KEY"
-            ]
-          },
-          "trust": [
-            "local",
-            "external-content"
-          ],
-          "privacy": "standard",
-          "audience": [
-            "social-impact",
-            "general"
-          ],
-          "categories": [
-            "open-data-research"
-          ],
-          "samplePrompt": "Using Data Commons, compare under-5 mortality in Kenya, Uganda and Tanzania since 2010.",
-          "dataRetention": "unknown",
+          "dataRetention": "limited",
+          "retentionSource": "https://api-dashboard.search.brave.com/documentation/resources/privacy-notice",
+          "retentionNote": "Search queries are kept for up to 90 days.",
           "regions": []
         }
       }
@@ -2277,10 +2816,10 @@
     {
       "name": "io.github.getsentry/sentry-mcp",
       "title": "Sentry",
-      "description": "Searches Sentry errors and performance data, reads docs, and helps triage issues.",
-      "version": "0.51.0",
+      "description": "Searches Sentry errors and performance data, and reads docs. If you grant access, it can change issues, projects, team access, alerts and dashboards, and permanently delete some of them. Outsiders can write error text, so check any command or install it suggests before running it.",
+      "version": "4.9.0",
       "repository": {
-        "url": "https://github.com/getsentry/sentry-mcp",
+        "url": "https://github.com/getsentry/toolkit",
         "source": "github"
       },
       "websiteUrl": "https://mcp.sentry.dev",
@@ -2295,18 +2834,36 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://mcp.sentry.dev/",
           "auth": {
             "type": "oauth",
+            "registration": "cimd",
             "credentials": []
           },
           "trust": [
             "private-data",
+            "external-content",
             "can-send"
           ],
           "privacy": "standard",
+          "approvalHints": [
+            {
+              "when": {
+                "annotation": "destructive"
+              },
+              "then": "ask",
+              "reason": "This can delete alerts, dashboards or monitors, and a deleted dashboard cannot be restored."
+            },
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "This can change projects or team access, post comments, or create alerts that send Slack messages or email."
+            }
+          ],
           "audience": [
             "developers"
           ],
@@ -2326,8 +2883,8 @@
     {
       "name": "io.github.github/github-mcp-server",
       "title": "GitHub",
-      "description": "Reads repositories, code, issues, pull requests and Actions, and creates or updates issues, pull requests and comments. Uses a personal access token as a Bearer header.",
-      "version": "2.3.0",
+      "description": "Reads repositories, code, issues, pull requests and Actions. It can post issues and comments, change code, merge pull requests, and delete files and whole repositories. Sign in with a fine-grained personal access token (sent as a Bearer header) limited to the repositories you need, without delete permission.",
+      "version": "2.4.2",
       "repository": {
         "url": "https://github.com/github/github-mcp-server",
         "source": "github"
@@ -2351,8 +2908,8 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://github.com/github/github-mcp-server",
           "auth": {
             "type": "header",
@@ -2366,6 +2923,22 @@
             "can-send"
           ],
           "privacy": "standard",
+          "approvalHints": [
+            {
+              "when": {
+                "annotation": "destructive"
+              },
+              "then": "ask",
+              "reason": "This can delete or overwrite files, or delete a whole repository."
+            },
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "This can change code, merge pull requests or post text that anyone can read in a public repository."
+            }
+          ],
           "audience": [
             "developers"
           ],
@@ -2383,13 +2956,13 @@
     {
       "name": "io.github.mapbox/mcp-server",
       "title": "Mapbox",
-      "description": "Geocodes addresses, searches places, and computes directions, travel-time areas and distance matrices; also draws static maps. Read-only.",
-      "version": "0.18.1",
+      "description": "Finds addresses and places, works out directions, travel times and distances, and draws maps. It can send feedback to Mapbox that cannot be withdrawn. Newer versions can also add to or overwrite map data in your Mapbox account.",
+      "version": "0.20.1",
       "repository": {
         "url": "https://github.com/mapbox/mcp-server",
         "source": "github"
       },
-      "websiteUrl": "https://github.com/mapbox/mcp-server/blob/main/docs/hosted-mcp-guide.md",
+      "websiteUrl": "https://docs.mapbox.com/location-ai/mcp-servers/mcp-server/",
       "packages": [],
       "remotes": [
         {
@@ -2401,8 +2974,8 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-28",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://github.com/mapbox/mcp-server",
           "auth": {
             "type": "oauth",
@@ -2410,9 +2983,36 @@
             "credentials": []
           },
           "trust": [
-            "external-content"
+            "external-content",
+            "can-send"
           ],
           "privacy": "standard",
+          "approvalHints": [
+            {
+              "when": {
+                "tool": [
+                  "feedback_tool",
+                  "report_tool"
+                ]
+              },
+              "then": "ask",
+              "reason": "This sends text to Mapbox, and a report cannot be read back or withdrawn."
+            },
+            {
+              "when": {
+                "annotation": "destructive"
+              },
+              "then": "ask",
+              "reason": "This tool can overwrite or delete map data in your Mapbox account."
+            },
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "This tool can send text to Mapbox or change your Mapbox account."
+            }
+          ],
           "audience": [
             "social-impact",
             "general"
@@ -2421,8 +3021,9 @@
             "maps"
           ],
           "samplePrompt": "Using Mapbox, show which of our 12 clinic addresses are within 30 minutes' drive of Gulu.",
-          "dataRetention": "limited",
+          "dataRetention": "unknown",
           "retentionSource": "https://www.mapbox.com/legal/privacy/",
+          "retentionNote": "IP addresses are kept 30 days; no fixed period is given for searches or locations.",
           "regions": [
             "us"
           ]
@@ -2432,7 +3033,7 @@
     {
       "name": "io.github.planetlabs/planet-mcp",
       "title": "Planet",
-      "description": "Searches Planet's satellite imagery and can create or change imagery orders and subscriptions on your Planet account. Runs on your computer.",
+      "description": "Searches Planet's satellite imagery and reads your saved areas, orders and delivery destinations. Can place orders that may be billed, cancel orders, create or delete saved areas, and change where images are delivered. Runs on your computer and may save files there. Planet calls it experimental and says to keep tool approvals on.",
       "version": "0.4.0",
       "repository": {
         "url": "https://github.com/planetlabs/planet-mcp",
@@ -2463,8 +3064,8 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-28",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://github.com/planetlabs/planet-mcp",
           "auth": {
             "type": "header",
@@ -2474,6 +3075,7 @@
           },
           "trust": [
             "local",
+            "private-data",
             "external-content",
             "can-send"
           ],
@@ -2484,7 +3086,7 @@
                 "annotation": "write"
               },
               "then": "ask",
-              "reason": "Orders and subscriptions can be billed to your Planet account."
+              "reason": "This can place an order billed to your Planet account, cancel an order, delete saved areas, or change where images are delivered."
             }
           ],
           "audience": [
@@ -2504,8 +3106,8 @@
     {
       "name": "io.github.upstash/context7",
       "title": "Context7",
-      "description": "Fetches current documentation and code examples for software libraries. Read-only; an optional API key raises rate limits.",
-      "version": "4.9.1",
+      "description": "Fetches current documentation and code examples for software libraries. Read-only. Results are third-party text, so decline any install or shell command they suggest. Searches are stored by the operator, Upstash, whose terms forbid sensitive personal or health data.",
+      "version": "4.9.20",
       "repository": {
         "url": "https://github.com/upstash/context7",
         "source": "github"
@@ -2522,8 +3124,8 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://github.com/upstash/context7",
           "auth": {
             "type": "none",
@@ -2540,7 +3142,9 @@
             "developer-hosting"
           ],
           "samplePrompt": "Using Context7, show the current docs for Hono middleware.",
-          "dataRetention": "unknown",
+          "dataRetention": "retains",
+          "retentionSource": "https://context7.com/docs/security/data-privacy",
+          "retentionNote": "Search queries are stored anonymously for benchmarking; API logs are kept 30 days.",
           "regions": [
             "us",
             "eu"
@@ -2551,7 +3155,7 @@
     {
       "name": "net.surveycto/mcp",
       "title": "SurveyCTO",
-      "description": "Builds and fixes SurveyCTO XLSForms from a spreadsheet you upload, and searches the SurveyCTO help docs. Does not read your server or submissions. Public beta, no sign-in.",
+      "description": "Builds and fixes SurveyCTO XLSForms from a spreadsheet you upload, and searches the SurveyCTO help docs. Does not read your server or submissions. Public beta, no sign-in. Remove real names and case lists from a form before you upload it.",
       "version": "0.1.1",
       "repository": {
         "url": "https://github.com/surveycto/surveycto-agent-skill",
@@ -2569,8 +3173,8 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-28",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://github.com/surveycto/surveycto-agent-skill/blob/develop/references/mcp.md",
           "auth": {
             "type": "none",
@@ -2591,6 +3195,7 @@
           "toolsHash": "94a9457aaff92ec92d093b47dc2c91e9aef5de69d98c3e98f50241e0faade453",
           "dataRetention": "limited",
           "retentionSource": "https://github.com/surveycto/surveycto-agent-skill/blob/develop/references/mcp.md",
+          "retentionNote": "Uploaded forms are kept for a session of up to 24 hours.",
           "regions": []
         }
       }
@@ -2598,7 +3203,7 @@
     {
       "name": "org.openalex/openalex",
       "title": "OpenAlex",
-      "description": "Searches scholarly works, authors, institutions and funders in OpenAlex. Read-only; queries use your OpenAlex account's API budget.",
+      "description": "Searches scholarly works, authors, institutions and funders in OpenAlex. It can also claim your public author profile and correct it, including removing works or your ORCID. Queries use your OpenAlex account's API budget.",
       "version": "0.5.0",
       "repository": {
         "url": "https://github.com/ourresearch/openalex-mcp-server",
@@ -2616,8 +3221,8 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "approved",
-          "reviewedAt": "2026-11-27",
-          "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
           "source": "https://github.com/ourresearch/openalex-mcp-server",
           "auth": {
             "type": "oauth",
@@ -2628,6 +3233,22 @@
             "external-content"
           ],
           "privacy": "standard",
+          "approvalHints": [
+            {
+              "when": {
+                "annotation": "destructive"
+              },
+              "then": "ask",
+              "reason": "This can add or remove works, or change your name or ORCID, on your public author profile."
+            },
+            {
+              "when": {
+                "annotation": "write"
+              },
+              "then": "ask",
+              "reason": "This can claim or change your public OpenAlex author profile."
+            }
+          ],
           "audience": [
             "social-impact",
             "general"
@@ -2638,6 +3259,7 @@
           "samplePrompt": "Using OpenAlex, find the most cited 2025 papers on community health workers.",
           "dataRetention": "limited",
           "retentionSource": "https://openalex.org/OpenAlex_privacy_policy.pdf",
+          "retentionNote": "Searches are logged with your API key for 3 months. Account data is kept until you delete the account.",
           "regions": []
         }
       }
@@ -2645,7 +3267,7 @@
     {
       "name": "org.washai/pulse",
       "title": "WASH AI Pulse",
-      "description": "Searches water, sanitation and hygiene (WASH) news, research from OpenAlex, ReliefWeb humanitarian updates and WASH jobs. Read-only; needs a free WASH AI account. 60 calls an hour.",
+      "description": "Searches water, sanitation and hygiene (WASH) news, research from OpenAlex, ReliefWeb humanitarian updates and WASH jobs. Read-only; needs a free WASH AI account. Limits: 60 searches an hour and 1,000 a day.",
       "version": "1.0.0",
       "websiteUrl": "https://washai.org/pulse",
       "packages": [],
@@ -2659,9 +3281,9 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "baobab-built",
-          "reviewedAt": "2026-11-28",
-          "reviewedBy": "baobab-tech (Baobab Tech repos + live 401/RFC 9728 check, 2026-11-28)",
-          "source": "https://washai.org/pulse",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
+          "source": "https://washai.org/llms.txt",
           "auth": {
             "type": "oauth",
             "registration": "dcr",
@@ -2679,19 +3301,15 @@
             "search-news"
           ],
           "samplePrompt": "Using WASH AI Pulse, find this month's research on faecal sludge management in East Africa.",
-          "dataRetention": "limited",
-          "retentionSource": "https://washai.org/privacy",
-          "retentionNote": "Keeps only your search queries. No documents, files or conversations.",
-          "regions": [
-            "eu"
-          ]
+          "dataRetention": "unknown",
+          "regions": []
         }
       }
     },
     {
       "name": "org.washai/washai",
       "title": "WASH AI",
-      "description": "Searches and reads the WASH AI knowledge base, including your organisation's private documents, and answers questions with sources. Read-only.",
+      "description": "Searches and reads the WASH AI knowledge base, including your organisation's private documents, and answers questions with sources. Read-only. Data is stored in the EU, but some processing can happen outside it.",
       "version": "1.0.0",
       "websiteUrl": "https://app.washai.org/mcp",
       "packages": [],
@@ -2705,9 +3323,9 @@
       "_meta": {
         "io.pmcpg/curation": {
           "tier": "baobab-built",
-          "reviewedAt": "2026-11-28",
-          "reviewedBy": "baobab-tech (Baobab Tech repos + live 401/RFC 9728 check, 2026-11-28)",
-          "source": "https://app.washai.org/mcp",
+          "reviewedAt": "2026-12-26",
+          "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
+          "source": "https://washai.org/llms.txt",
           "auth": {
             "type": "oauth",
             "registration": "dcr",

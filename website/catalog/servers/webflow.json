@@ -1,12 +1,8 @@
 {
   "name": "com.webflow/mcp",
   "title": "Webflow",
-  "description": "Edits Webflow sites: pages, elements, styles, assets and CMS collections, and publishes CMS items.",
+  "description": "Edits Webflow sites: pages, styles, custom code, assets, CMS content and Webflow Cloud apps. It reads and deletes form submissions, publishes the live site, and can send site data to other services through webhooks. On Enterprise plans it can also invite or remove members.",
   "version": "2.0.0",
-  "repository": {
-    "url": "https://github.com/webflow/mcp-server",
-    "source": "github"
-  },
   "websiteUrl": "https://developers.webflow.com/mcp/reference/overview",
   "remotes": [
     {
@@ -18,18 +14,20 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-27",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "source": "https://developers.webflow.com/mcp/reference/getting-started",
       "auth": {
         "type": "oauth",
+        "registration": "dcr",
         "credentials": []
       },
       "trust": [
         "private-data",
+        "external-content",
         "can-send"
       ],
-      "privacy": "standard",
+      "privacy": "strict",
       "audience": [
         "general",
         "social-impact"
@@ -37,12 +35,20 @@
       "categories": [
         "communications"
       ],
+      "approvalHints": [
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "This tool can publish to your live site, delete content or form entries, add code to your site, or change who has access."
+        }
+      ],
       "samplePrompt": "Using Webflow, list the CMS collections on my site.",
       "dataRetention": "retains",
       "retentionSource": "https://webflow.com/legal/dpa",
       "regions": [
-        "us",
-        "eu"
+        "us"
       ]
     }
   }

@@ -85,7 +85,16 @@ describe("presets", () => {
     ["destructive", DESTRUCTIVE, [], [], "allow", "ask", "ask"],
     ["unannotated (spec: destructive)", undefined, [], [], "allow", "ask", "ask"],
     ["read-only, can-send server", READ, ["can-send"], [], "allow", "allow", "ask"],
-    ["read-only, can-send, after external", READ, ["can-send"], ["external-content"], "allow", "ask", "ask"],
+    [
+      "read-only, can-send, after external",
+      READ,
+      ["can-send"],
+      ["external-content"],
+      "allow",
+      "allow",
+      "ask",
+    ],
+    ["write, can-send, after external", WRITE, ["can-send"], ["external-content"], "allow", "ask", "ask"],
     ["write, can-send, after private-data", WRITE, ["can-send"], ["private-data"], "allow", "allow", "ask"],
     [
       "read-only, external server, after external",

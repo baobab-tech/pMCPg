@@ -1,7 +1,7 @@
 {
   "name": "com.hubspot/mcp",
   "title": "HubSpot",
-  "description": "Reads and writes CRM records such as contacts, companies, deals and tickets. Needs an MCP connector created in HubSpot's developer settings.",
+  "description": "Reads and changes CRM records, and reads emails, call transcripts and customer conversations. Can enroll contacts in email sequences, publish landing pages, schedule social posts and delete contact segments. Needs an MCP connector created in HubSpot's developer settings.",
   "version": "1.0.0",
   "websiteUrl": "https://developers.hubspot.com/mcp",
   "remotes": [
@@ -14,8 +14,8 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-27",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server",
       "auth": {
         "type": "oauth",
@@ -24,9 +24,31 @@
       },
       "trust": [
         "private-data",
+        "external-content",
         "can-send"
       ],
       "privacy": "strict",
+      "approvalHints": [
+        {
+          "when": {
+            "tool": [
+              "manage_sequence_enrollments",
+              "manage_social_posts",
+              "manage_landing_page",
+              "manage_segment"
+            ]
+          },
+          "then": "ask",
+          "reason": "This can email contacts, publish pages or social posts, or delete contact segments."
+        },
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "This can change CRM records, email contacts, or publish content."
+        }
+      ],
       "audience": [
         "general",
         "social-impact"
@@ -35,7 +57,9 @@
         "fundraising-crm"
       ],
       "samplePrompt": "Using HubSpot, list the contacts added this week.",
-      "dataRetention": "unknown",
+      "dataRetention": "retains",
+      "retentionSource": "https://legal.hubspot.com/dpa",
+      "retentionNote": "CRM data is kept while the subscription is active.",
       "regions": [
         "us",
         "eu",
