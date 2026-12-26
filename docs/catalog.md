@@ -1,8 +1,8 @@
 # Catalog
 
-> **Coming soon.** The catalog is not built yet and is not part of 0.1. For now, add a server by its URL, paste a command, or import it from your AI apps. `pmcpg catalog search` prints a "coming soon" note and makes no network request. The plan below stays as the design.
+Browse it in the web UI under Servers. `pmcpg catalog search` still prints a "coming soon" note and makes no request.
 
-The catalog is a public, read-only list of MCP servers and presets. You will browse it in the web UI or with `pmcpg catalog search`.
+The catalog is a public, read-only list of MCP servers and presets.
 
 - **Server entries** list what each server does, how to install or reach it, which credentials it needs, and a suggested trust level.
 - **Presets** are profile templates. Pick one, and the gateway lists the servers it needs and walks you through signing in to each. A preset becomes an ordinary profile you can change.
@@ -64,7 +64,8 @@ A maintainer reviews, signs and merges; see "Signing" below.
 ## What an approval covers
 
 - **Packages** are approved at one exact version. `npm` runs as `npx -y name@version`, `pypi` as `uvx name==version`, `oci` as `docker run -i --rm image:version`. An `mcpb` bundle is checked against `fileSha256` before install. A new version needs a new review.
-- **Remote servers** are approved per operator and URL; the operator can change its tools at any time. `toolsHash` records the tool list seen at review (`catalogToolsHash` in `src/catalog/tools-hash.ts`: sha256 over the sorted pin hashes). The gateway compares it on first connect, and tool pinning takes over after that.
+- **Remote servers** are approved per operator and URL; the operator can change its tools at any time. `toolsHash` records the tool list seen at review (`catalogToolsHash` in `src/catalog/tools-hash.ts`: sha256 over the sorted pin hashes). The web UI compares it with the server's current list and shows a note when they differ. It blocks nothing; tool pinning holds changes made after you connect.
+- **Approval hints** apply to any server you run whose URL or package command matches an entry, including servers added by hand. Only `ask` hints count. They are read from the saved or bundled catalog, also when the catalog is turned off. The `open` preset skips them.
 
 ## Signing
 
@@ -72,7 +73,6 @@ The file is signed with Ed25519 over its exact bytes. The `.sig` file holds the 
 
 - The private key lives in the signer's OS keychain (`private-mcp-gateway` / `catalog/signing-key`), never on Vercel or in the repository.
 - The gateway binary holds the public keys in `CATALOG_PUBLIC_KEYS` (`src/catalog/key.ts`) and accepts a file signed by any of them.
-- The key shipped today is a placeholder with no private key, so no catalog verifies until it is replaced.
 
 To make the production key (once, on the signing machine):
 

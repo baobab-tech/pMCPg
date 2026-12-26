@@ -1,7 +1,7 @@
 {
   "name": "com.make/mcp-server",
   "title": "Make",
-  "description": "Runs your Make scenarios as tools, and on paid plans views and changes scenarios, connections and data stores.",
+  "description": "Runs any active or on-demand Make scenario in the organization you connect, which can send messages or change data in other apps. It also views, changes and deletes scenarios, connections, webhooks, data stores and team settings; most of these tools need a paid plan. For sensitive data, use a Make MCP toolbox to limit which scenarios it can reach.",
   "version": "2.0.0",
   "repository": {
     "url": "https://github.com/integromat/make-skills",
@@ -18,8 +18,8 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-27",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "source": "https://developers.make.com/mcp-server",
       "auth": {
         "type": "oauth",
@@ -27,9 +27,26 @@
       },
       "trust": [
         "private-data",
+        "external-content",
         "can-send"
       ],
       "privacy": "standard",
+      "approvalHints": [
+        {
+          "when": {
+            "annotation": "destructive"
+          },
+          "then": "ask",
+          "reason": "This can delete scenarios, data stores or their records, which cannot be recovered."
+        },
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "This can run or change a scenario that sends messages or changes data in connected apps, or invite people to your organization."
+        }
+      ],
       "audience": [
         "general",
         "social-impact"
@@ -40,6 +57,7 @@
       "samplePrompt": "Using Make, list my active scenarios.",
       "dataRetention": "limited",
       "retentionSource": "https://help.make.com/scenario-history",
+      "retentionNote": "Run data is kept for a number of days set by your plan, unless Keep data confidential is on.",
       "regions": [
         "us",
         "eu"

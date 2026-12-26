@@ -1,7 +1,7 @@
 {
   "name": "com.neon/mcp",
   "title": "Neon",
-  "description": "Manages Neon projects, branches and computes, and runs SQL and migrations.",
+  "description": "Runs SQL and changes or deletes Neon projects, databases, sign-in users and stored files. Can also deploy functions, change spending limits, send test emails and show database passwords. Neon recommends it for development and testing only, not with production or personal data.",
   "version": "2.0.0",
   "repository": {
     "url": "https://github.com/neondatabase/mcp-server-neon",
@@ -18,8 +18,8 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-27",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "source": "https://neon.com/docs/ai/neon-mcp-server",
       "auth": {
         "type": "oauth",
@@ -30,14 +30,42 @@
         "private-data",
         "can-send"
       ],
-      "privacy": "standard",
+      "privacy": "strict",
       "approvalHints": [
+        {
+          "when": {
+            "tool": [
+              "get_connection_string",
+              "get_realtime_secret",
+              "list_postgres_roles",
+              "get_postgres_role"
+            ]
+          },
+          "then": "ask",
+          "reason": "This tool can return a database password or secret."
+        },
+        {
+          "when": {
+            "tool": [
+              "call_api"
+            ]
+          },
+          "then": "ask",
+          "reason": "This tool can reach any part of the Neon API, including deleting projects or changing spending limits."
+        },
         {
           "when": {
             "annotation": "destructive"
           },
           "then": "ask",
           "reason": "This tool can delete projects or data."
+        },
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "This can create or change Neon resources, send an email or send feedback text to Neon."
         }
       ],
       "audience": [

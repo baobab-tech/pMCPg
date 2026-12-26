@@ -4,8 +4,10 @@ import { afterAll, beforeAll, describe, expect, spyOn, test } from "bun:test";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { CATALOG_NO_KEY, CATALOG_OFF } from "../../src/catalog/service.ts";
+import { CATALOG_NO_KEY, CATALOG_OFF, CatalogService } from "../../src/catalog/service.ts";
 import { type Gateway, startGateway } from "../../src/gateway/runtime.ts";
+import { signWithTestKey, TEST_CATALOG_PUBLIC_KEY } from "../fixtures/catalog-keys.ts";
+import { sampleCatalog } from "../fixtures/catalog-sample.ts";
 
 let gw: Gateway;
 const fetchSpy = spyOn(globalThis, "fetch");
@@ -26,6 +28,21 @@ describe("gateway catalog", () => {
     const v = await gw.handle.catalog();
     expect(v.source).toBe("snapshot");
     expect(v.error).not.toBe(CATALOG_NO_KEY);
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  test("reviewed() gives the bundled entries with the catalog turned off, without a request", async () => {
+    const bytes = new TextEncoder().encode(JSON.stringify(sampleCatalog()));
+    const sig = await signWithTestKey(bytes);
+    const service = new CatalogService({
+      dir: join(mkdtempSync(join(tmpdir(), "pmcpg-reviewed-")), "catalog"),
+      enabled: () => false,
+      keys: [TEST_CATALOG_PUBLIC_KEY],
+      snapshot: async () => ({ bytes, sig }),
+      now: () => new Date("2026-12-01T00:00:00Z"),
+    });
+    expect((await service.view()).entries).toEqual([]);
+    expect((await service.reviewed()).map((e) => e.name)).toContain("app.linear/linear");
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 

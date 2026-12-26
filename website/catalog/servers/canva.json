@@ -1,7 +1,7 @@
 {
   "name": "com.canva.mcp/mcp",
   "title": "Canva",
-  "description": "Searches, creates, edits, resizes and exports your Canva designs, uploads assets and reads comments. Brand kits, templates and autofill need Canva Pro.",
+  "description": "Searches, creates, edits, resizes and exports your Canva designs, uploads assets, and reads and posts comments. It can permanently delete pages and publish brand templates to your organization. Brand kits, templates and autofill need a paid Canva plan.",
   "version": "1.0.0",
   "websiteUrl": "https://www.canva.dev/docs/apps/mcp/",
   "remotes": [
@@ -14,8 +14,8 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-28",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "source": "https://www.canva.dev/docs/apps/mcp/",
       "auth": {
         "type": "oauth",
@@ -24,9 +24,39 @@
       },
       "trust": [
         "private-data",
+        "external-content",
         "can-send"
       ],
       "privacy": "standard",
+      "approvalHints": [
+        {
+          "when": {
+            "tool": [
+              "merge-designs"
+            ]
+          },
+          "then": "ask",
+          "reason": "This tool can permanently delete pages from a design."
+        },
+        {
+          "when": {
+            "tool": [
+              "comment-on-design",
+              "reply-to-comment",
+              "publish-brand-template"
+            ]
+          },
+          "then": "ask",
+          "reason": "This posts a comment that others with access to the design can see, or publishes a template to your organization."
+        },
+        {
+          "when": {
+            "annotation": "destructive"
+          },
+          "then": "ask",
+          "reason": "This tool can delete or overwrite your designs."
+        }
+      ],
       "audience": [
         "social-impact",
         "general"
@@ -35,8 +65,14 @@
         "communications"
       ],
       "samplePrompt": "Using Canva, make three Instagram post drafts announcing our volunteer day.",
-      "dataRetention": "unknown",
-      "regions": []
+      "dataRetention": "retains",
+      "retentionSource": "https://www.canva.com/policies/privacy-policy/",
+      "retentionNote": "Kept with no fixed end date. Canva may train its AI on your content; check your privacy settings.",
+      "regions": [
+        "us",
+        "eu",
+        "other"
+      ]
     }
   }
 }

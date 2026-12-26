@@ -1,8 +1,8 @@
 {
   "name": "com.supabase/mcp",
   "title": "Supabase",
-  "description": "Manages Supabase projects and branches, runs SQL and migrations, and reads docs and logs.",
-  "version": "0.21.0",
+  "description": "Reads Supabase projects, databases, logs and docs. Can change or delete data, branches and live functions, pause projects, and create projects or branches that add charges. Supabase advises against connecting AI agents directly to production data.",
+  "version": "0.23.0",
   "repository": {
     "url": "https://github.com/supabase/mcp",
     "source": "github"
@@ -18,8 +18,8 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-27",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "source": "https://supabase.com/docs/guides/getting-started/mcp",
       "auth": {
         "type": "oauth",
@@ -28,6 +28,7 @@
       },
       "trust": [
         "private-data",
+        "external-content",
         "can-send"
       ],
       "privacy": "standard",
@@ -37,7 +38,14 @@
             "annotation": "destructive"
           },
           "then": "ask",
-          "reason": "This tool can delete projects or data."
+          "reason": "This tool can change or delete data, branches or live functions."
+        },
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "This can add charges to your Supabase bill, take a project offline, or send feedback to Supabase."
         }
       ],
       "audience": [
@@ -47,8 +55,9 @@
         "developer-hosting"
       ],
       "samplePrompt": "Using Supabase, list the tables in my project.",
-      "dataRetention": "limited",
+      "dataRetention": "retains",
       "retentionSource": "https://supabase.com/legal/dpa",
+      "retentionNote": "Kept until you delete the project, then up to 30 days; system logs up to 365 days.",
       "regions": [
         "us",
         "eu",

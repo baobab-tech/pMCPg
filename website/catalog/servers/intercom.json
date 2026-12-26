@@ -1,7 +1,7 @@
 {
   "name": "com.intercom/mcp",
   "title": "Intercom",
-  "description": "Searches and reads conversations, contacts and companies, adds internal notes, and manages Help Center articles. US workspaces; EU uses mcp.eu.intercom.com.",
+  "description": "Reads Intercom conversations, contacts, companies and staff details. Adds internal notes, closes or assigns conversations, and can publish Help Center articles. With Fin Operator, it can also change or delete live settings and content. US workspaces only: EU uses mcp.eu.intercom.com, and Australia is not supported.",
   "version": "1.0.0",
   "websiteUrl": "https://developers.intercom.com/docs/guides/mcp",
   "remotes": [
@@ -14,8 +14,8 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-27",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "source": "https://developers.intercom.com/docs/guides/mcp",
       "auth": {
         "type": "oauth",
@@ -24,9 +24,26 @@
       },
       "trust": [
         "private-data",
+        "external-content",
         "can-send"
       ],
       "privacy": "strict",
+      "approvalHints": [
+        {
+          "when": {
+            "annotation": "destructive"
+          },
+          "then": "ask",
+          "reason": "This can change or delete live Intercom settings and content, and some changes cannot be undone."
+        },
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "This can change customer conversations, publish a public Help Center article, or send feedback to Intercom."
+        }
+      ],
       "audience": [
         "general"
       ],
@@ -35,12 +52,11 @@
         "fundraising-crm"
       ],
       "samplePrompt": "Using Intercom, summarize the open conversations from today.",
-      "dataRetention": "limited",
-      "retentionSource": "https://www.intercom.com/legal/data-processing-agreement",
+      "dataRetention": "retains",
+      "retentionSource": "https://www.intercom.com/legal/terms-and-policies",
+      "retentionNote": "Kept while you are a customer, and may be used to train Intercom's AI models.",
       "regions": [
-        "us",
-        "eu",
-        "other"
+        "us"
       ]
     }
   }

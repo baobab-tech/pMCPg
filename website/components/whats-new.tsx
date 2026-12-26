@@ -9,6 +9,17 @@ const link = "text-brand underline underline-offset-3";
 // Plain-words entries by version, newest first. A release without an entry here shows its release-note
 // titles instead, so the list never stops at an old version. Add a line here when you want better words.
 const PLAIN: Record<string, React.ReactNode[]> = {
+  "0.1.10": [
+    <>
+      Every connector in the{" "}
+      <Link href="/catalog/" className={link}>
+        catalog
+      </Link>{" "}
+      went through a security review. Descriptions now say what each one can delete, send or spend.
+    </>,
+    <>pMCPg asks you before risky calls to catalog connectors, like showing a password, moving money or deleting data.</>,
+    <>Find a connection by name on the Connections page.</>,
+  ],
   "0.1.9": [
     <>Sign-ins stay signed in after your computer sleeps. pMCPg no longer loses a refresh around sleep and wake.</>,
     <>

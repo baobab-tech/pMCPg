@@ -1,8 +1,8 @@
 {
   "name": "io.github.github/github-mcp-server",
   "title": "GitHub",
-  "description": "Reads repositories, code, issues, pull requests and Actions, and creates or updates issues, pull requests and comments. Uses a personal access token as a Bearer header.",
-  "version": "2.3.0",
+  "description": "Reads repositories, code, issues, pull requests and Actions. It can post issues and comments, change code, merge pull requests, and delete files and whole repositories. Sign in with a fine-grained personal access token (sent as a Bearer header) limited to the repositories you need, without delete permission.",
+  "version": "2.4.2",
   "repository": {
     "url": "https://github.com/github/github-mcp-server",
     "source": "github"
@@ -25,8 +25,8 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-27",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "source": "https://github.com/github/github-mcp-server",
       "auth": {
         "type": "header",
@@ -40,6 +40,22 @@
         "can-send"
       ],
       "privacy": "standard",
+      "approvalHints": [
+        {
+          "when": {
+            "annotation": "destructive"
+          },
+          "then": "ask",
+          "reason": "This can delete or overwrite files, or delete a whole repository."
+        },
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "This can change code, merge pull requests or post text that anyone can read in a public repository."
+        }
+      ],
       "audience": [
         "developers"
       ],

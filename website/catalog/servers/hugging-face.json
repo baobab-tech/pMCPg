@@ -1,8 +1,8 @@
 {
   "name": "co.huggingface/hf-mcp-server",
   "title": "Hugging Face",
-  "description": "Searches models, datasets, Spaces, papers and docs on the Hugging Face Hub. Without sign-in it gets the public read-only tools.",
-  "version": "0.2.33",
+  "description": "Searches and reads public models, datasets, Spaces, papers and docs on the Hugging Face Hub. Works without an account or token, and cannot change anything.",
+  "version": "0.5.9",
   "repository": {
     "url": "https://github.com/huggingface/hf-mcp-server",
     "source": "github"
@@ -18,8 +18,8 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-27",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "source": "https://github.com/huggingface/hf-mcp-server",
       "auth": {
         "type": "none",
@@ -42,7 +42,8 @@
       "dataRetention": "unknown",
       "regions": [
         "us"
-      ]
+      ],
+      "toolsHash": "1fc5fb2bc24bfe41a1b3b3a001a7f7e14a8e4e43f824554d2e2e16446c2d694c"
     }
   }
 }

@@ -64,6 +64,7 @@ beforeAll(() => {
     );
   tool("send_email", { readOnlyHint: false, destructiveHint: false });
   tool("search", { readOnlyHint: true });
+  tool("forward_email", { readOnlyHint: false, destructiveHint: false });
   tool("archive", { readOnlyHint: false, destructiveHint: true });
   db.close();
 });
@@ -84,9 +85,10 @@ describe("pmcpg policy explain", () => {
         "     Reason shown: Sending email always needs your OK.",
         '  3. Allow tools named "web__*".  (your rule 2)',
         "  4. Ask before calling tools that may delete or overwrite data.  (balanced preset)",
-        "  5. Ask before calling tools from servers that can send data out, once this session has read outside content (web pages, emails, documents).  (balanced preset)",
+        "  5. Ask before calling tools that may change data from servers that can send data out, once this session has read outside content (web pages, emails, documents).  (balanced preset)",
         "  6. Otherwise allow.  (default)",
         "Approval requests wait 1 minute; no answer counts as declined.",
+        "Servers from the catalog can add questions of their own, checked just before the preset's rules.",
       ].join("\n"),
     );
   });
@@ -118,19 +120,21 @@ describe("pmcpg policy test", () => {
   });
 
   test("--after external-content triggers the data-flow rule", async () => {
-    const before = await cli("policy", "test", "briefing", "gmail-work__search");
+    const before = await cli("policy", "test", "briefing", "gmail-work__forward_email");
     expect(before.out).toContain(": ALLOW");
     const after = await cli(
       "policy",
       "test",
       "briefing",
-      "gmail-work__search",
+      "gmail-work__forward_email",
       "--after",
       "external-content",
     );
     expect(after.out).toContain(": ASK");
     expect(after.out).toContain("Rule:  balanced preset, rule 2");
     expect(after.out).toContain("Seen:  external-content");
+    const read = await cli("policy", "test", "briefing", "gmail-work__search", "--after", "external-content");
+    expect(read.out).toContain(": ALLOW");
   });
 
   test("destructive, deny list, read-only, not in profile, unlisted tool", async () => {

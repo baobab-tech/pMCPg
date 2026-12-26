@@ -2,7 +2,7 @@
   "name": "com.felt/mcp",
   "title": "Felt",
   "version": "1.0.0",
-  "description": "Lists, reads and renders your Felt maps and layers, and can create, edit, share or delete maps, layers and annotations. Needs a Felt Business or Enterprise plan.",
+  "description": "Reads your Felt maps and layers, and can create, edit or delete them. It can also make a map visible to anyone with the link. Deletions cannot be undone. Needs a Felt Business or Enterprise plan. Data is stored in the US unless an Enterprise plan sets another region, and some data always stays in the US.",
   "websiteUrl": "https://developers.felt.com/ai-agents-and-mcp",
   "remotes": [
     {
@@ -14,8 +14,8 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-28",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "privacy": "standard",
       "audience": [
         "social-impact",
@@ -38,22 +38,45 @@
       "approvalHints": [
         {
           "when": {
-            "annotation": "write"
+            "tool": [
+              "set_map_sharing",
+              "share_map"
+            ]
           },
           "then": "ask",
-          "reason": "Changes are saved to maps everyone with access can see."
+          "reason": "This can make a map visible to anyone with the link."
+        },
+        {
+          "when": {
+            "tool": [
+              "delete_map",
+              "remove_layer",
+              "delete_annotation",
+              "edit_features"
+            ]
+          },
+          "then": "ask",
+          "reason": "This deletes or changes map data and cannot be undone."
         },
         {
           "when": {
             "annotation": "destructive"
           },
           "then": "ask",
-          "reason": "This tool can delete maps, layers or annotations."
+          "reason": "This tool can delete maps, layers or annotations, which cannot be undone."
+        },
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "Changes are saved to maps everyone with access can see."
         }
       ],
       "samplePrompt": "Using Felt, make a map of our 2025 project sites from this spreadsheet.",
       "dataRetention": "retains",
-      "retentionSource": "https://help.felt.com/terms-and-policy/privacy-policy",
+      "retentionSource": "https://help.felt.com/legal/privacy-policy",
+      "retentionNote": "Personal data is kept up to 12 months after the account closes, with legal exceptions.",
       "regions": [
         "us",
         "eu",

@@ -1,9 +1,9 @@
 {
   "name": "com.slack/mcp",
   "title": "Slack",
-  "description": "Searches and reads Slack messages, channels, users and canvases, and sends messages. Needs your own internal Slack app's client ID and secret.",
+  "description": "Reads Slack messages, files, people, canvases, lists and to-dos, plus Salesforce records if connected to your Slack. Sends and schedules messages as you, uploads files, creates channels, and edits canvases, lists and to-dos. Needs your own internal Slack app's client ID and secret.",
   "version": "1.0.0",
-  "websiteUrl": "https://docs.slack.dev/ai/mcp-server",
+  "websiteUrl": "https://docs.slack.dev/ai/slack-mcp-server",
   "remotes": [
     {
       "type": "streamable-http",
@@ -14,9 +14,9 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-27",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
-      "source": "https://docs.slack.dev/ai/mcp-server",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
+      "source": "https://docs.slack.dev/ai/slack-mcp-server",
       "auth": {
         "type": "oauth",
         "registration": "manual",
@@ -24,9 +24,19 @@
       },
       "trust": [
         "private-data",
+        "external-content",
         "can-send"
       ],
       "privacy": "strict",
+      "approvalHints": [
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "This can post messages or files as you, or change content shared with others in Slack."
+        }
+      ],
       "audience": [
         "general",
         "social-impact"
@@ -37,6 +47,7 @@
       "samplePrompt": "Using Slack, summarize what I missed in #general today.",
       "dataRetention": "retains",
       "retentionSource": "https://slack.com/help/articles/203457187-Customize-message-and-file-retention-policies",
+      "retentionNote": "Paid plans keep messages by default. Slack trains predictive models on them unless the workspace owner opts out.",
       "regions": [
         "us",
         "eu",

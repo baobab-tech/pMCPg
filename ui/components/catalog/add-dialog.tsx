@@ -235,6 +235,18 @@ export function CatalogAddDialog({
             ))}
           </fieldset>
 
+          {entry.asksFirst.length > 0 && (
+            <div className="grid gap-1 text-sm">
+              <p className="font-medium">When pMCPg asks you first</p>
+              <ul className="list-disc pl-5 text-muted-foreground">
+                {entry.asksFirst.map((r) => (
+                  <li key={r}>{r}</li>
+                ))}
+              </ul>
+              <p className="text-xs text-muted-foreground">Not used where approvals are set to never ask.</p>
+            </div>
+          )}
+
           <fieldset className="grid gap-2">
             <legend className="mb-1 flex items-center gap-1.5 text-sm font-medium">
               <ShieldCheckIcon className="size-4 text-muted-foreground" />

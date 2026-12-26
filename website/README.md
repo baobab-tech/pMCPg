@@ -15,6 +15,7 @@ The signed MCP server catalog served at `/catalog/v1/catalog.json`, and the `/ca
 
 - Sources: `catalog/servers/<slug>.json` (one entry each) and `catalog/presets/<id>.json`, checked against `src/catalog/schema.ts`.
 - `bun run catalog:import <registry-name>` writes a draft entry from the official MCP Registry. Maintainer only; the gateway never calls the registry.
+- `bun run catalog:outdated` lists entries whose version, URL, package or status differs from the official MCP Registry, and when the signed catalog expires. It changes nothing.
 - `bun run catalog:build` validates the sources, bumps `serial`, sets `expires` 90 days out and writes `public/catalog/v1/catalog.json`. Run it before committing, never on Vercel.
 - `prebuild` (`scripts/check-catalog.ts`) fails the build when `catalog.json` does not match the sources. It also checks `catalog.json.sig` against `CATALOG_PUBLIC_KEYS`: a warning while `CATALOG_KEY_IS_PLACEHOLDER` is true, an error after.
 

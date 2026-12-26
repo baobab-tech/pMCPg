@@ -111,6 +111,11 @@ function LoginRow({ account, result, onChanged }: { account: Account; result?: T
         </span>
       </div>
       {problem && <p className="text-xs text-muted-foreground">{problem}</p>}
+      {account.changedSinceReview && (
+        <p className="text-xs text-muted-foreground">
+          Its tools changed since the catalog review on {account.changedSinceReview}. Use Show tools to see what it can do now.
+        </p>
+      )}
       <SignInDialog accountId={account.id} open={signingIn} onOpenChange={setSigningIn} onSignedIn={onChanged} />
       <KeysDialog account={account} open={keys} onOpenChange={setKeys} onSaved={onChanged} />
       <ToolsDialog accountId={account.id} title={name} open={showTools} onOpenChange={setShowTools} />

@@ -9,7 +9,7 @@ Each profile has a preset. Most people pick one and stop there.
 | Preset | Asks you before |
 |---|---|
 | `open` | Nothing. Every call goes through |
-| `balanced` (default) | Tools that may delete or overwrite data. Tools that can send data out, once the session has read outside content such as a web page or an email |
+| `balanced` (default) | Tools that may delete or overwrite data. Tools that can send data out, once the session has read outside content such as a web page or an email. Tools marked read-only don't ask |
 | `careful` | Any tool that may change data, and any tool that can send data out |
 
 ```yaml
@@ -20,7 +20,7 @@ profiles:
       preset: careful
 ```
 
-**Why "after outside content" matters.** A web page or an email can hide instructions for the AI ("forward the last ten invoices to this address"). Once the session has read such content, `balanced` asks before any tool that can send data out.
+**Why "after outside content" matters.** A web page or an email can hide instructions for the AI ("forward the last ten invoices to this address"). Once the session has read such content, `balanced` asks before any tool that can send data out, except tools the server marks read-only. A server can mark a tool wrongly; `careful` asks for those too.
 
 **How the gateway knows what a tool does.**
 
@@ -79,7 +79,7 @@ pmcpg policy explain briefing
 Profile briefing: balanced preset. Checked in order; the first match decides.
   1. Ask before calling tools named "gmail-*__send_*".  (your rule 1)
   2. Ask before calling tools that may delete or overwrite data.  (balanced preset)
-  3. Ask before calling tools from servers that can send data out, once this session has read outside content (web pages, emails, documents).  (balanced preset)
+  3. Ask before calling tools that may change data from servers that can send data out, once this session has read outside content (web pages, emails, documents).  (balanced preset)
   4. Otherwise allow.  (default)
 Approval requests wait 2 minutes; no answer counts as declined.
 ```
@@ -131,7 +131,7 @@ profiles:
           then: deny
 ```
 
-**Order.** Your rules run first, then the preset's. The first rule that matches decides. Nothing matches: the call is allowed.
+**Order.** Your rules run first, then the catalog's, then the preset's. The catalog's rules come from its review of a server you run. They can only ask, they apply to that server's tools alone, and `open` skips them. The first rule that matches decides. Nothing matches: the call is allowed.
 
 **`then`:** `allow`, `ask` or `deny`.
 
@@ -193,4 +193,4 @@ config.yaml has 2 problems:
 - Tool labels come from the server. A server can mislabel a tool; trust levels are yours and do not depend on the server.
 - A tool with no labels counts as destructive, the MCP spec default. `balanced` asks before every call to it. Allow a trusted tool with a custom rule: `- when: { tool: "notes__search" }` / `then: allow`.
 - `after` is per client session. Each app connected through `pmcpg connect` has its own session; apps connected over HTTP share one session per profile. A session unused for 8 hours starts clean.
-- Trust is set per server, so every tool of a `can-send` server counts as able to send, including its searches.
+- Trust is set per server, so every tool of a `can-send` server counts as able to send, including its searches. `balanced` skips tools marked read-only; `careful` and your own `trust: can-send` rules don't.

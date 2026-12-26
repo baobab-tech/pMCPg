@@ -1,7 +1,7 @@
 {
   "name": "com.asana/mcp",
   "title": "Asana",
-  "description": "Reads and searches Asana work, and creates and manages tasks and projects. Needs an MCP app registered in Asana's developer console.",
+  "description": "Reads and searches Asana tasks, projects and comments. Creates and changes work, up to 50 items at once, posts comments and status updates, and can delete tasks and permanently delete records. Needs an MCP app registered in Asana's developer console.",
   "version": "2.0.0",
   "websiteUrl": "https://developers.asana.com/docs/using-asanas-mcp-server",
   "remotes": [
@@ -14,8 +14,8 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-27",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "source": "https://developers.asana.com/docs/integrating-with-asanas-mcp-server",
       "auth": {
         "type": "oauth",
@@ -24,9 +24,29 @@
       },
       "trust": [
         "private-data",
+        "external-content",
         "can-send"
       ],
       "privacy": "standard",
+      "approvalHints": [
+        {
+          "when": {
+            "tool": [
+              "delete_task",
+              "delete_record"
+            ]
+          },
+          "then": "ask",
+          "reason": "This deletes a task with its subtasks, or permanently deletes a record."
+        },
+        {
+          "when": {
+            "annotation": "destructive"
+          },
+          "then": "ask",
+          "reason": "This can delete or overwrite work in Asana."
+        }
+      ],
       "audience": [
         "general",
         "social-impact"

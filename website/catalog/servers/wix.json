@@ -1,7 +1,7 @@
 {
   "name": "com.wix/mcp",
   "title": "Wix",
-  "description": "Searches Wix docs, lists your sites, and calls Wix APIs on a site, including updating and publishing it.",
+  "description": "Lists your Wix sites and reads their content, contacts, orders and form entries. It can change, publish or delete site data, email your contacts, and may be able to refund orders.",
   "version": "1.0.2",
   "repository": {
     "url": "https://github.com/wix/wix-mcp",
@@ -18,24 +18,55 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-27",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "source": "https://dev.wix.com/docs/sdk/articles/use-the-wix-mcp/about-the-wix-mcp",
       "auth": {
         "type": "oauth",
+        "registration": "dcr",
         "credentials": []
       },
       "trust": [
         "private-data",
+        "external-content",
         "can-send"
       ],
-      "privacy": "standard",
+      "privacy": "strict",
       "audience": [
         "general",
         "social-impact"
       ],
       "categories": [
         "communications"
+      ],
+      "approvalHints": [
+        {
+          "when": {
+            "tool": [
+              "SupportAndFeedback"
+            ]
+          },
+          "then": "ask",
+          "reason": "This can send Wix a summary of your AI session, linked to your account."
+        },
+        {
+          "when": {
+            "tool": [
+              "CallWixSiteAPI",
+              "ExecuteWixAPI",
+              "ManageWixSite"
+            ]
+          },
+          "then": "ask",
+          "reason": "This tool can read, change or delete site data, email your contacts, and may be able to refund orders."
+        },
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "This tool can change, publish or delete parts of your Wix site."
+        }
       ],
       "samplePrompt": "Using Wix, list my sites.",
       "dataRetention": "unknown",

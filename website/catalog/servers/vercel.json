@@ -1,7 +1,7 @@
 {
   "name": "com.vercel/vercel-mcp",
   "title": "Vercel",
-  "description": "Searches Vercel docs, manages projects and deployments, and reads deployment logs.",
+  "description": "Reads Vercel projects, deployments, logs and docs, and can show secret settings such as passwords and API keys. Changes projects, domains, DNS, firewall and site protection, and can delete stored data or take a site offline. Can buy domains and spend AI credits.",
   "version": "0.0.3",
   "repository": {
     "url": "https://github.com/vercel/vercel-mcp-overview",
@@ -18,8 +18,8 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-27",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "source": "https://vercel.com/docs/agent-resources/vercel-mcp",
       "auth": {
         "type": "oauth",
@@ -28,9 +28,40 @@
       },
       "trust": [
         "private-data",
+        "external-content",
         "can-send"
       ],
       "privacy": "standard",
+      "approvalHints": [
+        {
+          "when": {
+            "tool": [
+              "get_project_env",
+              "get_shared_env_var",
+              "filter_project_envs"
+            ]
+          },
+          "then": "ask",
+          "reason": "This can show passwords and API keys stored in your Vercel projects."
+        },
+        {
+          "when": {
+            "tool": [
+              "buy_domain",
+              "generate_ai_gateway_text"
+            ]
+          },
+          "then": "ask",
+          "reason": "This can buy a domain that renews automatically, or spend your team's AI credits."
+        },
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "This can change or delete data, take a site offline, or weaken its protection."
+        }
+      ],
       "audience": [
         "developers"
       ],
@@ -38,9 +69,12 @@
         "developer-hosting"
       ],
       "samplePrompt": "Using Vercel, show my latest failed deployment and its build log.",
-      "dataRetention": "unknown",
+      "dataRetention": "retains",
+      "retentionSource": "https://vercel.com/legal/terms",
+      "retentionNote": "Free (Hobby) and trial Pro content may train AI and be shared with third parties unless you opt out.",
       "regions": [
-        "us"
+        "us",
+        "global"
       ]
     }
   }

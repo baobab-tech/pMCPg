@@ -3,6 +3,7 @@
 // GET never fetches; only POST /catalog/refresh contacts the catalog URL.
 import type { Hono } from "hono";
 import { z } from "zod";
+import { reviewRules } from "../catalog/reviewed.ts";
 import { curation, type Entry, EntryName } from "../catalog/schema.ts";
 import { entrySlug, entryToConfig } from "../catalog/to-config.ts";
 import {
@@ -16,6 +17,7 @@ import {
 } from "../core/config.ts";
 import { resolveProfile } from "../core/profiles.ts";
 import type { GatewayHandle } from "../gateway/handle.ts";
+import { describeRule } from "../policy/decide.ts";
 
 /** What the add flow needs from createUiApi: the same account builder the manual add uses. */
 export interface CatalogDeps {
@@ -119,6 +121,8 @@ function entryView(cfg: Config, e: Entry) {
     tier: cur.tier,
     auth: { type: cur.auth.type, registration: cur.auth.registration ?? null },
     trust: cur.trust,
+    /** Why pMCPg asks first on this server's calls, one sentence per rule. */
+    asksFirst: reviewRules(e).map((r) => r.reason ?? describeRule(r)),
     privacy: cur.privacy,
     audience: cur.audience,
     categories: cur.categories,

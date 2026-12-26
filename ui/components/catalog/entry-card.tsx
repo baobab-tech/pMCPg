@@ -15,7 +15,7 @@ export function TierBadge({ entry }: { entry: Pick<CatalogEntry, "tier"> }) {
   );
 }
 
-/** One catalog entry: name, one line, tier, sign-in type, trust in plain words, Add. */
+/** One catalog entry: name, two lines of description, tier, sign-in type, trust in plain words, Add. */
 export function EntryCard({ entry, onAdd }: { entry: CatalogEntry; onAdd: () => void }) {
   const local = entry.available && entry.kind === "package";
   return (
@@ -29,7 +29,7 @@ export function EntryCard({ entry, onAdd }: { entry: CatalogEntry; onAdd: () => 
             <span className="truncate">{entry.title}</span>
             <TierBadge entry={entry} />
           </p>
-          <p className="truncate text-muted-foreground" title={entry.description}>
+          <p className="line-clamp-2 text-muted-foreground" title={entry.description}>
             {entry.description}
           </p>
         </div>

@@ -2,7 +2,7 @@
   "name": "ai.parallel/task-mcp",
   "title": "Parallel Task",
   "version": "1.0.0",
-  "description": "Runs deep web research and bulk enrichment jobs on Parallel, then reads their status and results. Each job is billed to your Parallel account.",
+  "description": "Runs long web research reports and fills in details for lists of people or organisations. Each job is billed to your Parallel account. This is Parallel's older server; it points new users to its main one. Do not submit donor, staff or beneficiary data: Parallel requires a signed agreement before it handles personal data.",
   "websiteUrl": "https://docs.parallel.ai/integrations/mcp/task-mcp",
   "remotes": [
     {
@@ -14,8 +14,8 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-28",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "privacy": "standard",
       "audience": [
         "social-impact",
@@ -37,6 +37,16 @@
       "approvalHints": [
         {
           "when": {
+            "tool": [
+              "createDeepResearch",
+              "createTaskGroup"
+            ]
+          },
+          "then": "ask",
+          "reason": "This is billed to your Parallel account. One list can start many paid jobs, and Parallel's spend limit does not stop them."
+        },
+        {
+          "when": {
             "annotation": "write"
           },
           "then": "ask",
@@ -46,6 +56,7 @@
       "samplePrompt": "Using Parallel Task, research the 10 largest funders of WASH programmes in East Africa.",
       "dataRetention": "retains",
       "retentionSource": "https://docs.parallel.ai/resources/faqs",
+      "retentionNote": "May be used to train Parallel's models unless you have an enterprise zero-retention plan.",
       "regions": [
         "us"
       ]

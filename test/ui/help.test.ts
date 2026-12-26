@@ -81,6 +81,7 @@ describe("diagnose", () => {
     clientId: null,
     skills: "off",
     state,
+    changedSinceReview: null,
     tools: 3,
     profiles: ["all"],
     ...extra,

@@ -1,10 +1,10 @@
 {
   "name": "com.zapier/mcp",
   "title": "Zapier",
-  "description": "Runs actions in the apps you connect to Zapier, such as sending messages, creating tasks and updating records.",
+  "description": "Reads and changes data in the apps you connect to Zapier, including sending messages and deleting records. It can also create, publish and delete automations (Zaps) that keep running after the chat ends. Zapier's terms do not allow health, bank account, government ID or other sensitive personal data.",
   "version": "1.0.2",
   "repository": {
-    "url": "https://github.com/zapier/zapier-mcp",
+    "url": "https://github.com/zapier/mcp",
     "source": "github"
   },
   "websiteUrl": "https://docs.zapier.com/mcp/home",
@@ -18,8 +18,8 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-27",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "source": "https://docs.zapier.com/mcp/overview/how-connections-work",
       "auth": {
         "type": "oauth",
@@ -27,9 +27,52 @@
       },
       "trust": [
         "private-data",
+        "external-content",
         "can-send"
       ],
-      "privacy": "standard",
+      "privacy": "strict",
+      "approvalHints": [
+        {
+          "when": {
+            "tool": [
+              "execute_zapier_write_action",
+              "write_code_action"
+            ]
+          },
+          "then": "ask",
+          "reason": "This can send, change or delete anything in the apps you connected to Zapier."
+        },
+        {
+          "when": {
+            "tool": [
+              "enable_zapier_action",
+              "auto_provision_mcp"
+            ]
+          },
+          "then": "ask",
+          "reason": "This gives the assistant new actions in your connected apps."
+        },
+        {
+          "when": {
+            "tool": [
+              "run_workflow",
+              "publish_workflow_draft",
+              "enable_workflow",
+              "delete_workflow",
+              "delete_zapier_skill"
+            ]
+          },
+          "then": "ask",
+          "reason": "This can start, publish or delete automations, which may keep running after the chat ends."
+        },
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "This can send messages or change data in your connected apps."
+        }
+      ],
       "audience": [
         "general",
         "social-impact"
@@ -40,6 +83,7 @@
       "samplePrompt": "Using Zapier, what actions do I have set up?",
       "dataRetention": "retains",
       "retentionSource": "https://zapier.com/legal/data-retention-deletion",
+      "retentionNote": "Kept until you delete it; de-identified data may train models unless you opt out.",
       "regions": [
         "us"
       ]

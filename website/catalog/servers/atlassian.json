@@ -1,13 +1,13 @@
 {
   "name": "com.atlassian/atlassian-mcp-server",
   "title": "Atlassian (Jira and Confluence)",
-  "description": "Searches and reads Jira and Confluence, and creates or updates work items, pages and comments.",
+  "description": "Reads and changes Jira, Confluence, Bitbucket, Loom and other Atlassian content, including customer requests and staff details. It can share pages publicly, change who has access, merge code and, if an admin allows it, permanently delete Jira items. Some searches use paid Rovo credits.",
   "version": "2.0.0",
   "repository": {
     "url": "https://github.com/atlassian/atlassian-mcp-server",
     "source": "github"
   },
-  "websiteUrl": "https://support.atlassian.com/atlassian-rovo-mcp-server/",
+  "websiteUrl": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/",
   "remotes": [
     {
       "type": "streamable-http",
@@ -18,18 +18,46 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-27",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
-      "source": "https://support.atlassian.com/atlassian-rovo-mcp-server/docs/getting-started-with-the-atlassian-remote-mcp-server/",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
+      "source": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/",
       "auth": {
         "type": "oauth",
+        "registration": "cimd",
         "credentials": []
       },
       "trust": [
         "private-data",
+        "external-content",
         "can-send"
       ],
       "privacy": "standard",
+      "approvalHints": [
+        {
+          "when": {
+            "tool": [
+              "executeDestructive",
+              "executeWrite"
+            ]
+          },
+          "then": "ask",
+          "reason": "This can run any Atlassian tool that changes or deletes content, including public sharing and permanent deletion."
+        },
+        {
+          "when": {
+            "annotation": "destructive"
+          },
+          "then": "ask",
+          "reason": "This can permanently delete or overwrite Atlassian content, such as Jira items, comments and attachments."
+        },
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "This can share pages publicly, change who has access, merge code or post comments others see."
+        }
+      ],
       "audience": [
         "general",
         "developers"
@@ -39,7 +67,9 @@
         "files-docs"
       ],
       "samplePrompt": "Using Jira, list my open issues.",
-      "dataRetention": "unknown",
+      "dataRetention": "retains",
+      "retentionSource": "https://www.atlassian.com/trust/ai/data-contribution/faqs",
+      "retentionNote": "Free and Standard plans share content to improve Atlassian AI by default; admins can opt out of in-app data.",
       "regions": [
         "global",
         "us",

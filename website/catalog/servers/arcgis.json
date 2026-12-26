@@ -2,7 +2,7 @@
   "name": "com.arcgis/location-services-mcp",
   "title": "ArcGIS Location Services",
   "version": "1.0.0",
-  "description": "Geocodes and reverse-geocodes addresses, plans routes and service areas, looks up elevation and demographics, and draws static maps. Read-only; calls may be billed to your ArcGIS account.",
+  "description": "Finds addresses and coordinates, plans routes and service areas, looks up elevation and demographics, and draws static maps. Read-only; calls may be billed to your ArcGIS account. Demographics need a pay-as-you-go account.",
   "websiteUrl": "https://developers.arcgis.com/ai/mcp-arcgis-location-services/",
   "remotes": [
     {
@@ -11,7 +11,7 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer followed by an ArcGIS API key with the location-service privileges you need",
+          "description": "Bearer followed by an ArcGIS API key. When creating the key, choose 'Private application with selected privileges' and tick only the location services you need, never 'all owner privileges'. Keys last up to 1 year, so renew yours before it expires.",
           "isRequired": true,
           "isSecret": true
         }
@@ -21,8 +21,8 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-28",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "privacy": "standard",
       "audience": [
         "social-impact",

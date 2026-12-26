@@ -1,7 +1,7 @@
 {
   "name": "com.box/mcp",
   "title": "Box",
-  "description": "Searches, reads and uploads Box files and folders, and runs Box AI. An admin creates the client ID and secret in the Box Admin Console.",
+  "description": "Searches, reads, uploads and organizes Box files and folders, adds comments, and runs Box AI. If an admin turns it on, it can also replace files, create public links and invite people outside your organization. An admin creates the client ID and secret in the Box Admin Console.",
   "version": "1.0.0",
   "websiteUrl": "https://developer.box.com/guides/box-mcp/",
   "remotes": [
@@ -14,9 +14,9 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-27",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-27)",
-      "source": "https://developer.box.com/guides/box-mcp/remote/",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
+      "source": "https://developer.box.com/guides/box-mcp/setup",
       "auth": {
         "type": "oauth",
         "registration": "manual",
@@ -24,9 +24,26 @@
       },
       "trust": [
         "private-data",
+        "external-content",
         "can-send"
       ],
       "privacy": "strict",
+      "approvalHints": [
+        {
+          "when": {
+            "annotation": "destructive"
+          },
+          "then": "ask",
+          "reason": "This can overwrite or remove Box files, folders or access."
+        },
+        {
+          "when": {
+            "annotation": "write"
+          },
+          "then": "ask",
+          "reason": "This can change Box files, create public links or give people outside your organization access."
+        }
+      ],
       "audience": [
         "general",
         "social-impact"

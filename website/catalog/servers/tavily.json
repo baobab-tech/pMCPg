@@ -2,7 +2,7 @@
   "name": "com.tavily/mcp",
   "title": "Tavily",
   "version": "1.0.0",
-  "description": "Searches the web, extracts page content, and crawls or maps websites. Read-only.",
+  "description": "Searches the web, extracts page content, crawls or maps websites, and writes research reports. Read-only. Tavily's terms forbid submitting health data, government ID numbers, children's data or other sensitive personal data.",
   "repository": {
     "url": "https://github.com/tavily-ai/tavily-mcp",
     "source": "github"
@@ -18,8 +18,8 @@
   "_meta": {
     "io.pmcpg/curation": {
       "tier": "approved",
-      "reviewedAt": "2026-11-28",
-      "reviewedBy": "baobab-tech (vendor docs read 2026-11-28)",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "baobab-tech (AI-assisted security review 2026-12-26)",
       "privacy": "standard",
       "audience": [
         "social-impact",
@@ -34,12 +34,24 @@
       "trust": [
         "external-content"
       ],
+      "approvalHints": [
+        {
+          "when": {
+            "tool": [
+              "tavily_research"
+            ]
+          },
+          "then": "ask",
+          "reason": "Tavily and its AI providers may keep what you submit for research and train on it."
+        }
+      ],
       "categories": [
         "search-news"
       ],
       "samplePrompt": "Using Tavily, summarise this week's news on cholera outbreaks in Southern Africa.",
       "dataRetention": "retains",
       "retentionSource": "https://tavily.com/privacy",
+      "retentionNote": "Tavily and its AI providers may keep and train on what you submit to its AI research features.",
       "regions": [
         "us"
       ]
