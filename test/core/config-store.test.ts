@@ -116,6 +116,7 @@ describe("looksLikeRawSecret", () => {
     ["X_ANYTHING", "AKIAABCDEFGHIJKLMNOP"],
     ["RANDOM", "aB3dE5fG7hJ9kL1mN3pQ5rS7tU9vW1xY"],
     ["X-Api-Key", "prefix-{{vault:k}}-0123456789abcdef"],
+    ["API_TOKEN", "/abcdefgh12345678"],
   ])("%s=%s is a secret", (name, value) => {
     expect(looksLikeRawSecret(name, value)).toBe(true);
   });
@@ -126,6 +127,9 @@ describe("looksLikeRawSecret", () => {
     ["AUTH_URL", "https://example.com/oauth"],
     ["TOKEN_TYPE", "bearer"],
     ["PATH", "/usr/local/bin:/usr/bin"],
+    ["QUICKBOOKS_TOKEN_STORE_PATH", "/Users/me/.local/share/qbo/tokens.env"],
+    ["GOOGLE_APPLICATION_CREDENTIALS", "~/keys/service-account.json"],
+    ["SECRET_FILE", "C:\\Users\\me\\secret.txt"],
     ["X-Team", "eng"],
   ])("%s=%s is not", (name, value) => {
     expect(looksLikeRawSecret(name, value)).toBe(false);

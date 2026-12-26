@@ -113,6 +113,8 @@ const SENSITIVE_NAME =
 const KNOWN_TOKEN =
   /(?:sk-[\w-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}|xox[abprs]-[\w-]{10,}|AKIA[0-9A-Z]{16}|AIza[\w-]{30,}|glpat-[\w-]{20,}|eyJ[\w-]{8,}\.[\w-]{8,}\.)/;
 const AUTH_SCHEME = /^(?:bearer|basic|token|digest)\b\s*/i;
+/** Absolute file path with at least two segments: `/a/b`, `~/a/b`, `C:\\a\\b`. Names a file, never holds a secret. */
+const FILE_PATH = /^(?:~?\/[^/\s]+\/[^\s]*|[A-Za-z]:[\\/][^\\/\s]+[\\/][^\s]*)$/;
 
 const MOVE_TO_VAULT =
   "looks like a secret in plain text; enter it in the web UI (Servers, then the account) so it is kept in the vault, or use a vault:<key> reference";
@@ -231,7 +233,13 @@ export function looksLikeRawSecret(name: string, value: string): boolean {
   if (KNOWN_TOKEN.test(rest)) return true;
   const bare = rest.replace(AUTH_SCHEME, "");
   if (/^(?:proxy-)?authorization$/i.test(name)) return bare !== "";
-  if (SENSITIVE_NAME.test(name) && bare.length >= 8 && !/\s/.test(bare) && !/^[a-z]+:\/\//i.test(bare))
+  if (
+    SENSITIVE_NAME.test(name) &&
+    bare.length >= 8 &&
+    !/\s/.test(bare) &&
+    !/^[a-z]+:\/\//i.test(bare) &&
+    !FILE_PATH.test(bare)
+  )
     return true;
   // Long random-looking string: mixed case and digits, no path or URL shape.
   return (
