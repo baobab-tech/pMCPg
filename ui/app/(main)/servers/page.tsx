@@ -1,6 +1,6 @@
 "use client";
 
-import { DownloadIcon, GlobeIcon, LibraryIcon, KeyRoundIcon, LogInIcon, MonitorIcon, PencilIcon, PlusIcon, Trash2Icon, WrenchIcon } from "lucide-react";
+import { DownloadIcon, GlobeIcon, LibraryIcon, KeyRoundIcon, LogInIcon, MonitorIcon, PencilIcon, PlusIcon, SearchIcon, Trash2Icon, WrenchIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
@@ -252,6 +252,7 @@ function ServersInner() {
   const [signIn, setSignIn] = useState<string>();
   const [starter, setStarter] = useState<string>();
   const [fromCatalog, setFromCatalog] = useState<Starter["entry"]>();
+  const [query, setQuery] = useState("");
   const starters = useStarters();
   const { advanced } = useView();
   const pickStarter = (s: Starter) => {
@@ -263,6 +264,13 @@ function ServersInner() {
   useEffect(() => {
     if (params.get("add")) setAdding(true);
   }, [params]);
+
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const shown = (data ?? []).filter((s) => {
+    const labels = (accounts.data ?? []).filter((a) => a.server === s.id).map((a) => a.label ?? "");
+    const text = [s.id, s.name, s.target, ...s.accounts, ...labels].join(" ").toLowerCase();
+    return words.every((w) => text.includes(w));
+  });
 
   const add = (
     <Button onClick={() => setAdding(true)}>
@@ -324,9 +332,28 @@ function ServersInner() {
         </EmptyState>
       ) : (
         <div className="grid gap-3">
-          {data.map((s) => (
+          <div className="relative">
+            <SearchIcon className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={advanced ? "Find a server by name, address or login" : "Find a connection"}
+              aria-label={advanced ? "Find a server" : "Find a connection"}
+              className="pl-8"
+            />
+          </div>
+          {shown.map((s) => (
             <ServerCard key={s.id} server={s} servers={data} accounts={accounts.data ?? []} onChanged={reloadAll} />
           ))}
+          {shown.length === 0 && (
+            <p className="text-sm text-muted-foreground">
+              Nothing matches "{query.trim()}".{" "}
+              <Button variant="link" size="sm" className="h-auto px-0" onClick={() => setQuery("")}>
+                Clear search
+              </Button>
+            </p>
+          )}
         </div>
       )}
 
